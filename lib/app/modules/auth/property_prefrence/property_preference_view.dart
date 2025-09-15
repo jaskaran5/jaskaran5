@@ -1,0 +1,318 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gate_01/app/common/internationalization/translation_keys.dart';
+import 'package:gate_01/app/common/widgets/app_text.dart';
+import 'package:gate_01/app/common/widgets/app_text_field.dart';
+import 'package:gate_01/app/common/widgets/common_success_view.dart';
+import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:gate_01/app/common/widgets/custom_button.dart';
+import 'package:gate_01/app/common/widgets/custom_property_view.dart';
+import 'package:gate_01/app/common/widgets/custom_toggle_button.dart';
+import 'package:gate_01/app/data/values/assets.dart';
+import 'package:gate_01/app/data/values/styles/app_colors.dart';
+import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:get/get.dart';
+
+import '../../../common/widgets/custom_property_tile.dart';
+
+class PropertyPreferenceView extends StatelessWidget {
+  const PropertyPreferenceView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppbarWidget(
+        title: TranslationKeys.propertyPreference.tr,
+        actions: [
+          AppText(
+            text: TranslationKeys.skip.tr,
+            fontSize: Dimens.twelve,
+            fontWeight: FontWeight.w500,
+            maxLines: 1,
+            color: AppColors.colorD6FF41,
+          ),
+          Transform.rotate(
+            angle: -math.pi / 2,
+            child: SvgPicture.asset(
+              Assets.arrowDown,
+              height: Dimens.fifteen,
+              width: Dimens.fifteen,
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomPropertyView(
+                heading: TranslationKeys.areYouLookingTo.tr,
+                list: [
+                  {'title': 'Buy', 'isSelected': true},
+                  {'title': 'Rent'},
+                ],
+              ),
+              Divider(
+                color: AppColors.colorWhite.withValues(alpha: .06),
+                thickness: Dimens.two,
+              ),
+
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: Dimens.eighteen,
+                  children: [
+                    AppText(
+                      text: TranslationKeys.preferredLocationCity.tr,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 1,
+                    ),
+                    AppTextField(
+                      controller: TextEditingController(),
+                      text: TranslationKeys.searchLocation.tr,
+                      suffixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.search,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                    ),
+                    Wrap(
+                      spacing: Dimens.twelve,
+                      runSpacing: Dimens.twelve,
+                      crossAxisAlignment: WrapCrossAlignment.start,
+                      alignment: WrapAlignment.start,
+                      runAlignment: WrapAlignment.start,
+                      children: [
+                        CustomPropertyTile(
+                          title: 'Pembroke Pines',
+                          isFromLocation: true,
+                          onRemove: (id) {},
+                        ),
+                        CustomPropertyTile(
+                          title: 'Toledo',
+                          isFromLocation: true,
+                          onRemove: (id) {},
+                        ),
+                        CustomPropertyTile(
+                          title: 'Naperville',
+                          isFromLocation: true,
+                          onRemove: (id) {},
+                        ),
+                        CustomPropertyTile(
+                          title: 'Austin',
+                          isFromLocation: true,
+                          onRemove: (id) {},
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                color: AppColors.colorWhite.withValues(alpha: .06),
+                thickness: Dimens.two,
+              ),
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: Dimens.eighteen,
+                  children: [
+                    AppText(
+                      text: TranslationKeys.yourBudgetRange.tr,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 1,
+                    ),
+                    RangeSlider(
+                      min: 0,
+                      max: 10,
+                      values: RangeValues(4, 8),
+                      onChanged: (value) {},
+                      activeColor: AppColors.colorD6FF41,
+                      inactiveColor: AppColors.colorWhite.withValues(
+                        alpha: .38,
+                      ),
+                    ),
+                    Row(
+                      spacing: Dimens.eighteen,
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: Dimens.edgeInsetsSH14V15,
+                            decoration: BoxDecoration(
+                              color: AppColors.color1C1C20,
+                              borderRadius: BorderRadius.circular(
+                                Dimens.twelve,
+                              ),
+                              border: Border.all(
+                                color: AppColors.colorWhite.withValues(
+                                  alpha: .06,
+                                ),
+                                width: Dimens.one,
+                              ),
+                            ),
+                            child: AppText(
+                              text: '\$120',
+                              fontWeight: FontWeight.w600,
+                              fontSize: Dimens.twelve,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            padding: Dimens.edgeInsetsSH14V15,
+                            decoration: BoxDecoration(
+                              color: AppColors.color1C1C20,
+                              borderRadius: BorderRadius.circular(
+                                Dimens.twelve,
+                              ),
+                              border: Border.all(
+                                color: AppColors.colorWhite.withValues(
+                                  alpha: .06,
+                                ),
+                                width: Dimens.one,
+                              ),
+                            ),
+                            child: AppText(
+                              text: '\$150',
+                              fontWeight: FontWeight.w600,
+                              fontSize: Dimens.twelve,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Divider(
+                color: AppColors.colorWhite.withValues(alpha: .06),
+                thickness: Dimens.two,
+              ),
+              CustomPropertyView(
+                heading: TranslationKeys.typeOfProperty.tr,
+                list: [
+                  {'title': 'Apartment'},
+                  {'title': 'House'},
+                  {'title': 'Villa'},
+                  {'title': 'Studio'},
+                  {'title': 'Townhouse'},
+                  {'title': 'Commercial'},
+                  {'title': 'Land'},
+                ],
+              ),
+              Divider(
+                color: AppColors.colorWhite.withValues(alpha: .06),
+                thickness: Dimens.two,
+              ),
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: Dimens.eighteen,
+                  children: [
+                    AppText(
+                      text: TranslationKeys.preferredSizeRange.tr,
+                      fontWeight: FontWeight.w600,
+                      maxLines: 1,
+                    ),
+                    CustomToggleButton(
+                      isSqftSelected: true,
+                      onToggle: (value) {},
+                    ),
+                    RangeSlider(
+                      min: 0,
+                      max: 10,
+                      values: RangeValues(4, 8),
+                      onChanged: (value) {},
+                      activeColor: AppColors.colorD6FF41,
+                      inactiveColor: AppColors.colorWhite.withValues(
+                        alpha: .38,
+                      ),
+                    ),
+                    Row(
+                      spacing: Dimens.eighteen,
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: Dimens.edgeInsetsSH14V15,
+                            decoration: BoxDecoration(
+                              color: AppColors.color1C1C20,
+                              borderRadius: BorderRadius.circular(
+                                Dimens.twelve,
+                              ),
+                              border: Border.all(
+                                color: AppColors.colorWhite.withValues(
+                                  alpha: .06,
+                                ),
+                                width: Dimens.one,
+                              ),
+                            ),
+                            child: AppText(
+                              text: '\$120 sqft',
+                              fontWeight: FontWeight.w600,
+                              fontSize: Dimens.twelve,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            padding: Dimens.edgeInsetsSH14V15,
+                            decoration: BoxDecoration(
+                              color: AppColors.color1C1C20,
+                              borderRadius: BorderRadius.circular(
+                                Dimens.twelve,
+                              ),
+                              border: Border.all(
+                                color: AppColors.colorWhite.withValues(
+                                  alpha: .06,
+                                ),
+                                width: Dimens.one,
+                              ),
+                            ),
+                            child: AppText(
+                              text: '\$150 sqft',
+                              fontWeight: FontWeight.w600,
+                              fontSize: Dimens.twelve,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: CustomButton(
+                  onTapButton: () {
+                    Get.to(
+                      CommonSuccessView(
+                        successSvgPath: Assets.profileCompleted,
+                        title: TranslationKeys.profileCompleted.tr,
+                        subtitle:
+                            TranslationKeys.youCanStartExploringProperties.tr,
+                        redirectionViewPath: Routes.dashBoardView,
+                      ),
+                    );
+                  },
+                  buttonTitle: TranslationKeys.submit.tr,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

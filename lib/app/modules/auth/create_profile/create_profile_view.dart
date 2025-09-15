@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gate_01/app/common/internationalization/translation_keys.dart';
+import 'package:gate_01/app/common/widgets/app_text.dart';
+import 'package:gate_01/app/common/widgets/app_text_field.dart';
+import 'package:gate_01/app/common/widgets/common_phone_field.dart';
+import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:gate_01/app/common/widgets/custom_button.dart';
+import 'package:gate_01/app/common/widgets/custom_drop_down.dart';
+import 'package:gate_01/app/common/widgets/search_location_common_view.dart';
+import 'package:gate_01/app/data/values/assets.dart';
+import 'package:gate_01/app/data/values/styles/app_colors.dart';
+import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:gate_01/app/modules/auth/create_profile/create_profile_controller.dart';
+import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:get/get.dart';
+
+class CreateProfileView extends GetView<CreateProfileController> {
+  const CreateProfileView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppbarWidget(title: TranslationKeys.completeProfile.tr),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Padding(
+            padding: Dimens.edgeInsets24,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  Assets.uploadProfile,
+                  alignment: Alignment.center,
+                  height: Dimens.hundredFourteen,
+                  width: Dimens.hundredFourteen,
+                ),
+                Dimens.boxH10,
+                AppText(
+                  text: TranslationKeys.uploadImage.tr,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.colorD6FF41,
+                ),
+                Dimens.boxH28,
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: Dimens.twentyFour,
+                  children: [
+                    AppTextField(
+                      controller: controller.firstName,
+                      text: TranslationKeys.firstName.tr,
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.user,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                    ),
+                    AppTextField(
+                      controller: controller.lastName,
+                      text: TranslationKeys.lastName.tr,
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.user,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                    ),
+                    CommonPhoneFields(
+                      onCountryCodeChange: (selectedCountry) {},
+                      selectedCountry: controller.selectedCountry,
+                      phoneNumberController: controller.mobileNumber,
+                    ),
+                    SearchLocationCommonField(
+                      controller: controller.location,
+                      hintText: TranslationKeys.location.tr,
+                      onSelect: (locationModel) {},
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.location,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                      suffixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.gps,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                    ),
+                    CustomDropDown<String>(
+                      selectedItem: 'Male',
+                      title: TranslationKeys.gender.tr,
+                      prefix: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(Assets.gender),
+                      ),
+                      onChanged: (value) {},
+                      items: ['Male', 'Female'],
+                      itemBuilder: (context, item, isDisabled, isSelected) =>
+                          Padding(
+                            padding: Dimens.edgeInsets14,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
+                              children: [
+                                AppText(
+                                  text: item,
+                                  maxLines: 1,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                SvgPicture.asset(
+                                  isSelected
+                                      ? Assets.seletedRadio
+                                      : Assets.unSelectedRadio,
+                                  height: Dimens.fifteen,
+                                  width: Dimens.fifteen,
+                                ),
+                              ],
+                            ),
+                          ),
+                    ),
+                    AppTextField(
+                      controller: controller.aboutMe,
+                      text: TranslationKeys.aboutMe.tr,
+                      maxLines: 3,
+                      maxLength: 200,
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14.copyWith(
+                          bottom: Get.height * .07,
+                        ),
+                        child: SvgPicture.asset(
+                          Assets.user,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
+                        ),
+                      ),
+                    ),
+                    CustomButton(
+                      onTapButton: () {
+                        Get.toNamed(Routes.choosePlanView);
+                      },
+                      buttonTitle: TranslationKeys.continueWord.tr,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
