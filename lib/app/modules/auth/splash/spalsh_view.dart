@@ -26,7 +26,7 @@ class _SplashViewState extends State<SplashView> {
       ),
     );
     Future.delayed(Duration(milliseconds: 750), () {
-      Get.offAllNamed(Routes.onBoardView);
+      Get.offAllNamed(Routes.dashBoardView);
     });
   }
 

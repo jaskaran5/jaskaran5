@@ -1,14 +1,20 @@
-enum BottomTabs {
-  home,
-  groups,
-  payment,
-  wallet,
-  profile,
+import 'package:gate_01/app/data/values/assets.dart';
+
+extension SvgSelectedExtension on String {
+  String selectedSvg(int index) {
+    switch (index) {
+      case 0:
+        return Assets.selectedHome;
+      case 1:
+        return Assets.selectedMap;
+      case 2:
+        return Assets.selectedHeart;
+      case 3:
+        return Assets.selectedSetting;
+      default:
+        return this;
+    }
+  }
 }
 
-
-enum SocialLoginType {
-  google,
-  apple,
-  facebook,
-}
+enum SocialLoginType { google, apple, facebook }
