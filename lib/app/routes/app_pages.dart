@@ -5,7 +5,7 @@ import 'package:gate_01/app/modules/auth/forgot_password/views/otp_view.dart';
 import 'package:gate_01/app/modules/auth/login/login_binding.dart';
 import 'package:gate_01/app/modules/auth/login/login_view.dart';
 import 'package:gate_01/app/modules/auth/onboard/get_start_view.dart';
-import 'package:gate_01/app/modules/auth/onboard/onBoard_view.dart';
+import 'package:gate_01/app/modules/auth/onboard/on_board_view.dart';
 import 'package:gate_01/app/modules/auth/onboard/onboard_binding.dart';
 import 'package:gate_01/app/modules/auth/payment_method/payment_method_binding.dart';
 import 'package:gate_01/app/modules/auth/payment_method/payment_method_view.dart';
@@ -21,6 +21,7 @@ import '../modules/auth/create_profile/create_profile_binding.dart';
 import '../modules/auth/create_profile/create_profile_view.dart';
 import '../modules/auth/property_prefrence/property_preference_view.dart';
 import '../modules/auth/splash/spalsh_view.dart';
+import '../modules/dashboard/views/notification_view.dart';
 
 part 'app_routes.dart';
 
@@ -115,6 +116,12 @@ abstract class AppPages {
       name: Routes.dashBoardView,
       page: () => const DashboardView(),
       binding: DashBoardBindings(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.notificationView,
+      page: () => const NotificationView(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),

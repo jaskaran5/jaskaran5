@@ -68,4 +68,9 @@ class TranslationKeys {
   static const String likes = 'likes';
   static const String settings = 'settings';
   static const String map = 'map';
+  static const String hello = 'hello';
+  static const String findYourPerfectProperty = 'findYourPerfectProperty';
+  static const String searchProperty = 'searchProperty';
+  static const String likedProperties = 'likedProperties';
+  static const String notifications = 'notifications';
 }

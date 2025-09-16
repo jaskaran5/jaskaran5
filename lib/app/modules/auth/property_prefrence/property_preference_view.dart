@@ -16,7 +16,7 @@ import 'package:gate_01/app/data/values/styles/dimens.dart';
 import 'package:gate_01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
-import '../../../common/widgets/custom_property_tile.dart';
+import '../../../common/widgets/custom_property_select_tile.dart';
 
 class PropertyPreferenceView extends StatelessWidget {
   const PropertyPreferenceView({super.key});
@@ -92,22 +92,22 @@ class PropertyPreferenceView extends StatelessWidget {
                       alignment: WrapAlignment.start,
                       runAlignment: WrapAlignment.start,
                       children: [
-                        CustomPropertyTile(
+                        CustomPropertySelectTile(
                           title: 'Pembroke Pines',
                           isFromLocation: true,
                           onRemove: (id) {},
                         ),
-                        CustomPropertyTile(
+                        CustomPropertySelectTile(
                           title: 'Toledo',
                           isFromLocation: true,
                           onRemove: (id) {},
                         ),
-                        CustomPropertyTile(
+                        CustomPropertySelectTile(
                           title: 'Naperville',
                           isFromLocation: true,
                           onRemove: (id) {},
                         ),
-                        CustomPropertyTile(
+                        CustomPropertySelectTile(
                           title: 'Austin',
                           isFromLocation: true,
                           onRemove: (id) {},

@@ -46,7 +46,11 @@ class MyApp extends StatelessWidget {
             theme: ThemeData(
               fontFamily: Constants.primaryFontFamily,
               scaffoldBackgroundColor: AppColors.color121214,
-              useMaterial3: true,
+              useMaterial3: false,
+              bottomNavigationBarTheme: BottomNavigationBarThemeData(
+                backgroundColor: AppColors.color121214,
+                type: BottomNavigationBarType.fixed,
+              )
             ),
             themeMode: ThemeMode.dark,
             initialRoute: AppPages.initialRoute,

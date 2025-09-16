@@ -77,20 +77,23 @@ class CustomAppbarWidget extends PreferredSize {
           spacing: actions != null ? 0.0 : Dimens.fifty,
           mainAxisAlignment: actions != null
               ? MainAxisAlignment.spaceBetween
+              : showBackButton != true
+              ? MainAxisAlignment.center
               : MainAxisAlignment.start,
           children: [
-            InkWell(
-              onTap:
-                  onBackPress ??
-                  () {
-                    Get.back();
-                  },
-              child: SvgPicture.asset(
-                Assets.back,
-                height: Dimens.fortyOne,
-                width: Dimens.fortyOne,
+            if (showBackButton)
+              InkWell(
+                onTap:
+                    onBackPress ??
+                    () {
+                      Get.back();
+                    },
+                child: SvgPicture.asset(
+                  Assets.back,
+                  height: Dimens.fortyOne,
+                  width: Dimens.fortyOne,
+                ),
               ),
-            ),
 
             Padding(
               padding: centerTitle

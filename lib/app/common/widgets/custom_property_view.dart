@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:gate_01/app/common/widgets/custom_property_tile.dart';
+import 'package:gate_01/app/common/widgets/custom_property_select_tile.dart';
 import 'package:gate_01/app/data/values/styles/dimens.dart';
 
 import 'app_text.dart';
@@ -31,7 +31,7 @@ class CustomPropertyView extends StatelessWidget {
             runAlignment: WrapAlignment.start,
             children: list
                 .map(
-                  (e) => CustomPropertyTile(
+                  (e) => CustomPropertySelectTile(
                     title: e['title'],
                     image: e['image'],
                     isSelected: e['isSelected'] ?? false,

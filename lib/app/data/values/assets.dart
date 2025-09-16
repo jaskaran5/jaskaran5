@@ -6,11 +6,13 @@ class Assets {
   static const String arrowDown = 'assets/icons/arrow_down.svg';
   static const String arrowUpward = 'assets/icons/arrow_upward.svg';
   static const String back = 'assets/icons/back.svg';
+  static const String bell = 'assets/icons/bell.svg';
   static const String check = 'assets/icons/check.svg';
   static const String eye = 'assets/icons/eye.svg';
   static const String eyeSlash = 'assets/icons/eye_slash.svg';
   static const String fb = 'assets/icons/fb.svg';
   static const String fbLarge = 'assets/icons/fb_large.svg';
+  static const String filter = 'assets/icons/filter.svg';
   static const String flagFrance = 'assets/icons/Flag_France.svg';
   static const String flagGermn = 'assets/icons/Flag_germn.svg';
   static const String flagUs = 'assets/icons/flag_us.svg';
@@ -25,6 +27,10 @@ class Assets {
   static const String lock = 'assets/icons/lock.svg';
   static const String login = 'assets/images/login.png';
   static const String map = 'assets/icons/map.svg';
+  static const String notification = 'assets/icons/notification.svg';
+  static const String postLiked = 'assets/icons/post_liked.svg';
+  static const String postShare = 'assets/icons/post_share.svg';
+  static const String postUnLiked = 'assets/icons/post_un_liked.svg';
   static const String privacySuccess = 'assets/icons/privacy_success.svg';
   static const String profileCompleted = 'assets/icons/profile_completed.svg';
   static const String search = 'assets/icons/search.svg';

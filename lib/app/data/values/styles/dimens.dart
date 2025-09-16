@@ -42,6 +42,7 @@ abstract class Dimens {
   static final double fortyOne = 41.sp;
   static final double fortyFour = 44.sp;
   static final double fortySix = 46.sp;
+  static final double fortyEight = 48.sp;
   static final double fifty = 50.sp;
   static final double fiftyThree = 53.sp;
   static final double fiftyFour = 54.sp;
@@ -113,6 +114,7 @@ abstract class Dimens {
   /// >>>>>>>Static paddings >>>>>>>.
   static const EdgeInsets edgeInsets0 = EdgeInsets.zero;
   static final EdgeInsets edgeInsets8 = EdgeInsets.all(eight);
+  static final EdgeInsets edgeInsets6 = EdgeInsets.all(six);
 
   static final EdgeInsets edgeInsets12 = EdgeInsets.all(twelve);
   static final EdgeInsets edgeInsets14 = EdgeInsets.all(fourteen);
@@ -124,14 +126,22 @@ abstract class Dimens {
   static final EdgeInsets edgeInsetsSH24V10 = EdgeInsets.symmetric(
     horizontal: twentyFour,
     vertical: ten,
-  );  static final EdgeInsets edgeInsetsSH20 = EdgeInsets.symmetric(
+  );
+  static final EdgeInsets edgeInsetsSH16V20 = EdgeInsets.symmetric(
+    horizontal: sixteen,
+    vertical: twenty,
+  );
+  static final EdgeInsets edgeInsetsSH8 = EdgeInsets.symmetric(
+    horizontal: eight,
+  );
+  static final EdgeInsets edgeInsetsSH20 = EdgeInsets.symmetric(
     horizontal: twenty,
-
   );
   static final EdgeInsets edgeInsetsSH14V15 = EdgeInsets.symmetric(
     horizontal: fourteen,
     vertical: fifteen,
-  );  static final EdgeInsets edgeInsetsSH18V6 = EdgeInsets.symmetric(
+  );
+  static final EdgeInsets edgeInsetsSH18V6 = EdgeInsets.symmetric(
     horizontal: eighteen,
     vertical: six,
   );

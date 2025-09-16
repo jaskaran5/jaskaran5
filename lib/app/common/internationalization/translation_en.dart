@@ -73,4 +73,9 @@ var en = <String, String>{
   TranslationKeys.likes: 'Likes',
   TranslationKeys.settings: 'Settings',
   TranslationKeys.map: 'Map',
+  TranslationKeys.hello: 'Hello',
+  TranslationKeys.findYourPerfectProperty: 'Find your\nperfect property!',
+  TranslationKeys.searchProperty: 'Search Property',
+  TranslationKeys.likedProperties: 'Like Properties',
+  TranslationKeys.notifications: 'Notifications',
 };

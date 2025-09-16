@@ -16,47 +16,45 @@ class BottomNavBarView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Container(
-        padding: Dimens.edgeInsets20,
-        decoration: BoxDecoration(
-          color: AppColors.color121214,
-          border: Border(
-            top: BorderSide(color: AppColors.color26272C, width: Dimens.one),
-          ),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(Dimens.forty),
-            topRight: Radius.circular(Dimens.forty),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: .2),
-              offset: Offset(-6, 0),
-              blurRadius: Dimens.twentyEight,
-            ),
-          ],
+    return Container(
+      padding: Dimens.edgeInsets20,
+      decoration: BoxDecoration(
+        color: AppColors.color121214,
+        border: Border(
+          top: BorderSide(color: AppColors.color26272C, width: Dimens.one),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _navItem(
-              svg: Assets.homeSvg,
-              label: TranslationKeys.home.tr,
-              index: 0,
-            ),
-            _navItem(svg: Assets.map, label: TranslationKeys.map.tr, index: 1),
-            _navItem(
-              svg: Assets.heart,
-              label: TranslationKeys.likes.tr,
-              index: 2,
-            ),
-            _navItem(
-              svg: Assets.setting,
-              label: TranslationKeys.settings.tr,
-              index: 3,
-            ),
-          ],
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(Dimens.forty),
+          topRight: Radius.circular(Dimens.forty),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: .2),
+            offset: Offset(-6, 0),
+            blurRadius: Dimens.twentyEight,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _navItem(
+            svg: Assets.homeSvg,
+            label: TranslationKeys.home.tr,
+            index: 0,
+          ),
+          _navItem(svg: Assets.map, label: TranslationKeys.map.tr, index: 1),
+          _navItem(
+            svg: Assets.heart,
+            label: TranslationKeys.likes.tr,
+            index: 2,
+          ),
+          _navItem(
+            svg: Assets.setting,
+            label: TranslationKeys.settings.tr,
+            index: 3,
+          ),
+        ],
       ),
     );
   }

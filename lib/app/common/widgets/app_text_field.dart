@@ -173,8 +173,8 @@ class AppTextField extends StatelessWidget {
               focusedErrorBorder: border,
               constraints: textFieldWidth != null && texFieldHeight != null
                   ? BoxConstraints(
-                      minWidth: textFieldWidth!,
-                      minHeight: texFieldHeight!,
+                maxWidth: textFieldWidth!,
+                      maxHeight: texFieldHeight!,
                     )
                   : null,
             ),

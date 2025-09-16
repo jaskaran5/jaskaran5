@@ -1,10 +1,155 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gate_01/app/common/internationalization/translation_keys.dart';
+import 'package:gate_01/app/common/widgets/app_text_field.dart';
+import 'package:gate_01/app/common/widgets/custom_property_tile.dart';
+import 'package:gate_01/app/data/values/assets.dart';
+import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:get/get.dart';
+
+import '../../../common/widgets/app_text.dart';
+import '../../../common/widgets/custom_cache_network_image.dart';
+import '../../../data/values/constants.dart';
+import '../../../data/values/styles/app_colors.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: SafeArea(
+        child: Padding(
+          padding: Dimens.edgeInsets20,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Dimens.twelve,
+                      children: [
+                        CustomCacheNetworkImage(
+                          img:
+                              'https://previews.123rf.com/images/gekaskr/gekaskr1206/gekaskr120600047/13903877-cute-little-girl-smiling-in-a-park-close-up.jpg',
+                          size: Dimens.fortyEight,
+                          imageRadius: Dimens.eight,
+                        ),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: Dimens.eleven,
+                          children: [
+                            RichText(
+                              maxLines: 2,
+                              textAlign: TextAlign.start,
+                              text: TextSpan(
+                                text: "${TranslationKeys.hello.tr},",
+                                style: TextStyle(
+                                  color: AppColors.colorA4A4A4,
+                                  fontFamily: Constants.primaryFontFamily,
+                                  fontSize: Dimens.sixteen,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: "Caren!",
+                                    style: TextStyle(
+                                      fontFamily: Constants.primaryFontFamily,
+                                      fontSize: Dimens.sixteen,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            AppText(
+                              text: '6391 Elgin St. Celina, Delaware',
+                              fontSize: Dimens.twelve,
+                              color: AppColors.colorWhite.withValues(alpha: .6),
+                              maxLines: 1,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(Routes.notificationView);
+                    },
+                    child: SvgPicture.asset(
+                      Assets.notification,
+                      height: Dimens.forty,
+                      width: Dimens.forty,
+                    ),
+                  ),
+                ],
+              ),
+              Dimens.boxH24,
+              AppText(
+                text: TranslationKeys.findYourPerfectProperty.tr,
+                fontWeight: FontWeight.w700,
+                fontSize: Dimens.twentyFour,
+                textAlign: TextAlign.start,
+                maxLines: 2,
+              ),
+              Dimens.boxH24,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: Dimens.ten,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: AppTextField(
+                      controller: TextEditingController(),
+
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(Assets.search),
+                      ),
+                      text: TranslationKeys.searchProperty.tr,
+                    ),
+                  ),
+                  SvgPicture.asset(Assets.filter),
+                ],
+              ),
+
+              Expanded(
+                child: ListView.builder(
+                  padding: Dimens.edgeInsets0.copyWith(
+                    top: Dimens.twentyFour,
+                    bottom: Dimens.fifty,
+                  ),
+                  itemCount: 10,
+                  physics: AlwaysScrollableScrollPhysics(),
+                  itemBuilder: (context, index) => Padding(
+                    padding: Dimens.edgeInsets0.copyWith(
+                      bottom: Dimens.eighteen,
+                    ),
+                    child: CustomPropertyTile(
+                      imageUrl:
+                          'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                      title: 'The east apartment',
+                      subTitle: '4517 Washington Ave. Manchester',
+                      price: '\$150',
+                      priceType: 'sqft',
+                      onTapLike: () {},
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

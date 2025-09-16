@@ -9,13 +9,18 @@ class DashboardView extends GetView<DashBoardController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
-      bottomNavigationBar: Obx(
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: Obx(
         () => BottomNavBarView(
           controller.selectedIndex.value,
           controller.changeTabIndex,
         ),
       ),
+      body: Obx(() {
+        return controller.viewsList(
+          selectedIndex: controller.selectedIndex.value,
+        );
+      }),
     );
   }
 }
