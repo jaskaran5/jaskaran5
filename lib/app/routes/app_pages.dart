@@ -14,6 +14,7 @@ import 'package:gate_01/app/modules/auth/signup/sign_up_view.dart';
 import 'package:gate_01/app/modules/auth/susbcription/choose_plan_view.dart';
 import 'package:gate_01/app/modules/dashboard/dashboard_bindings.dart';
 import 'package:gate_01/app/modules/dashboard/dashboard_view.dart';
+import 'package:gate_01/app/modules/property/property_detail_view.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 
@@ -122,6 +123,12 @@ abstract class AppPages {
     GetPage(
       name: Routes.notificationView,
       page: () => const NotificationView(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.propertyDetailView,
+      page: () => PropertyDetailView(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),

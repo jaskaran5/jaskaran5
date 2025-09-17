@@ -70,50 +70,50 @@ class CustomAppbarWidget extends PreferredSize {
       child: Container(
         padding: Dimens.edgeInsets14,
         color: backgroundColor ?? AppColors.color121214,
-        child: Row(
-          mainAxisSize: centerTitle != true
-              ? MainAxisSize.min
-              : MainAxisSize.max,
-          spacing: actions != null ? 0.0 : Dimens.fifty,
-          mainAxisAlignment: actions != null
-              ? MainAxisAlignment.spaceBetween
-              : showBackButton != true
-              ? MainAxisAlignment.center
-              : MainAxisAlignment.start,
-          children: [
-            if (showBackButton)
-              InkWell(
-                onTap:
-                    onBackPress ??
-                    () {
-                      Get.back();
-                    },
-                child: SvgPicture.asset(
-                  Assets.back,
-                  height: Dimens.fortyOne,
-                  width: Dimens.fortyOne,
-                ),
-              ),
+        child: titleWidget ?? Row(
+                mainAxisSize: centerTitle != true
+                    ? MainAxisSize.min
+                    : MainAxisSize.max,
+                spacing: actions != null ? 0.0 : Dimens.fifty,
+                mainAxisAlignment: actions != null
+                    ? MainAxisAlignment.spaceBetween
+                    : showBackButton != true
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.start,
+                children: [
+                  if (showBackButton)
+                    InkWell(
+                      onTap:
+                          onBackPress ??
+                          () {
+                            Get.back();
+                          },
+                      child: SvgPicture.asset(
+                        Assets.back,
+                        height: Dimens.fortyOne,
+                        width: Dimens.fortyOne,
+                      ),
+                    ),
 
-            Padding(
-              padding: centerTitle
-                  ? Dimens.edgeInsets0.copyWith(left: Dimens.twenty)
-                  : Dimens.edgeInsets0,
-              child: AppText(
-                text: title ?? '',
-                fontWeight: FontWeight.w700,
-                fontSize: Dimens.twenty,
-                maxLines: 1,
-                textAlign: TextAlign.center,
+                  Padding(
+                    padding: centerTitle
+                        ? Dimens.edgeInsets0.copyWith(left: Dimens.twenty)
+                        : Dimens.edgeInsets0,
+                    child: AppText(
+                      text: title ?? '',
+                      fontWeight: FontWeight.w700,
+                      fontSize: Dimens.twenty,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  if (actions != null)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: actions ?? [Dimens.box0],
+                    ),
+                ],
               ),
-            ),
-            if (actions != null)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: actions ?? [Dimens.box0],
-              ),
-          ],
-        ),
       ),
     );
   }

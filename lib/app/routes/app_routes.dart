@@ -16,4 +16,5 @@ abstract class Routes {
   static final String dashBoardView = '/DashBoardView';
   static final String homeView = '/homeView';
   static final String notificationView = '/NotificationView';
+  static final String propertyDetailView = '/PropertyDetailView';
 }

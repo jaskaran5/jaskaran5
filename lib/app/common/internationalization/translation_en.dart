@@ -78,4 +78,6 @@ var en = <String, String>{
   TranslationKeys.searchProperty: 'Search Property',
   TranslationKeys.likedProperties: 'Like Properties',
   TranslationKeys.notifications: 'Notifications',
+  TranslationKeys.viewDetail: 'View details',
+  TranslationKeys.sellerDetail: 'Seller Details',
 };

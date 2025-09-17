@@ -11,7 +11,8 @@ class CustomCacheNetworkImage extends StatelessWidget {
   final String img;
   final double size;
   final double? width;
-  final double imageRadius;
+  final double? height;
+  final double? imageRadius;
   final BorderRadiusGeometry? imageBorderRadius;
   final BoxFit? fit;
   final BoxBorder? imageBorder;
@@ -19,9 +20,10 @@ class CustomCacheNetworkImage extends StatelessWidget {
   const CustomCacheNetworkImage({
     super.key,
     required this.img,
-    required this.size,
+    this.size = 0.0,
     this.width,
-    required this.imageRadius,
+    this.height,
+    this.imageRadius,
     this.imageBorderRadius,
     this.fit,
     this.imageBorder,
@@ -31,8 +33,8 @@ class CustomCacheNetworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return (img.isEmpty)
         ? Container(
-            height: size,
-            width: size,
+            height:height?? size,
+            width:width?? size,
             padding: Dimens.edgeInsets0,
             decoration: BoxDecoration(
               borderRadius:
@@ -40,23 +42,24 @@ class CustomCacheNetworkImage extends StatelessWidget {
             ),
             child: SvgPicture.asset(
               Assets.user,
-              height: size,
-              width: size,
+              height:height?? size/2,
+              width:width?? size/2,
               fit: BoxFit.cover,
             ),
           )
         : CachedNetworkImage(
             imageUrl: img,
-            height: size,
+            height: height ?? size,
             width: width ?? size,
             fit: BoxFit.cover,
             imageBuilder: (context, imageProvider) => Container(
-              height: size,
+              height: height ?? size,
               width: width ?? size,
               decoration: BoxDecoration(
                 border: imageBorder,
                 borderRadius:
-                    imageBorderRadius ?? BorderRadius.circular(imageRadius),
+                    imageBorderRadius ??
+                    BorderRadius.circular(imageRadius ?? 0),
                 image: DecorationImage(
                   image: imageProvider,
                   fit: fit ?? BoxFit.cover,
@@ -65,13 +68,15 @@ class CustomCacheNetworkImage extends StatelessWidget {
             ),
             progressIndicatorBuilder: (context, url, downloadProgress) {
               return ClipRRect(
-                borderRadius: BorderRadius.circular(imageRadius),
+                borderRadius:
+                    imageBorderRadius ??
+                    BorderRadius.circular(imageRadius ?? 0),
                 child: Shimmer.fromColors(
                   baseColor: AppColors.color313136,
                   highlightColor: AppColors.color121214,
                   child: Container(
-                    width: size,
-                    height: size,
+                    width:height?? size,
+                    height:width?? size,
                     decoration: BoxDecoration(
                       color: Colors.grey.shade300,
                       borderRadius: imageBorderRadius,
@@ -81,12 +86,13 @@ class CustomCacheNetworkImage extends StatelessWidget {
               );
             },
             errorWidget: (context, url, error) => Container(
-              height: size,
+              height:height?? size,
               width: width ?? size,
               decoration: BoxDecoration(
                 color: AppColors.colorWhite,
                 borderRadius:
-                    imageBorderRadius ?? BorderRadius.circular(imageRadius),
+                    imageBorderRadius ??
+                    BorderRadius.circular(imageRadius ?? 0),
                 border: Border.all(
                   color: Colors.transparent,
                   width: Dimens.one,

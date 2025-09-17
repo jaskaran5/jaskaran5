@@ -134,14 +134,19 @@ class HomeView extends StatelessWidget {
                     padding: Dimens.edgeInsets0.copyWith(
                       bottom: Dimens.eighteen,
                     ),
-                    child: CustomPropertyTile(
-                      imageUrl:
-                          'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                      title: 'The east apartment',
-                      subTitle: '4517 Washington Ave. Manchester',
-                      price: '\$150',
-                      priceType: 'sqft',
-                      onTapLike: () {},
+                    child: InkWell(
+                      onTap: () {
+                        Get.toNamed(Routes.propertyDetailView);
+                      },
+                      child: CustomPropertyTile(
+                        imageUrl:
+                            'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                        title: 'The east apartment',
+                        subTitle: '4517 Washington Ave. Manchester',
+                        price: '\$150',
+                        priceType: 'sqft',
+                        onTapLike: () {},
+                      ),
                     ),
                   ),
                 ),
