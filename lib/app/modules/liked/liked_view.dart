@@ -4,8 +4,8 @@ import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:gate_01/app/data/values/styles/app_colors.dart';
 import 'package:get/get.dart';
 
-import '../../../common/widgets/custom_property_tile.dart';
-import '../../../data/values/styles/dimens.dart';
+import '../../common/widgets/custom_property_tile.dart';
+import '../../data/values/styles/dimens.dart';
 
 class LikedView extends StatelessWidget {
   const LikedView({super.key});

@@ -8,10 +8,10 @@ import 'package:gate_01/app/data/values/styles/dimens.dart';
 import 'package:gate_01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
-import '../../../common/widgets/app_text.dart';
-import '../../../common/widgets/custom_cache_network_image.dart';
-import '../../../data/values/constants.dart';
-import '../../../data/values/styles/app_colors.dart';
+import '../../common/widgets/app_text.dart';
+import '../../common/widgets/custom_cache_network_image.dart';
+import '../../data/values/constants.dart';
+import '../../data/values/styles/app_colors.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});

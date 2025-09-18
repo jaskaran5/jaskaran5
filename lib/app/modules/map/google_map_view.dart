@@ -4,15 +4,15 @@ import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:gate_01/app/common/widgets/custom_map_view_tile.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
-import '../../../common/widgets/app_text.dart';
-import '../../../common/widgets/app_text_field.dart';
-import '../../../common/widgets/custom_cache_network_image.dart';
-import '../../../data/values/assets.dart';
-import '../../../data/values/constants.dart';
-import '../../../data/values/styles/app_colors.dart';
-import '../../../data/values/styles/dimens.dart';
-import '../../../routes/app_pages.dart';
+import '../../common/internationalization/translation_keys.dart';
+import '../../common/widgets/app_text.dart';
+import '../../common/widgets/app_text_field.dart';
+import '../../common/widgets/custom_cache_network_image.dart';
+import '../../data/values/assets.dart';
+import '../../data/values/constants.dart';
+import '../../data/values/styles/app_colors.dart';
+import '../../data/values/styles/dimens.dart';
+import '../../routes/app_pages.dart';
 
 class GoogleMapView extends StatelessWidget {
   const GoogleMapView({super.key});

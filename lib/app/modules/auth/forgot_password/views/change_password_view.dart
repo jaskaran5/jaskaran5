@@ -3,13 +3,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gate_01/app/modules/auth/forgot_password/forgot_password_controller.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
-import '../../../common/widgets/app_text_field.dart';
-import '../../../common/widgets/common_success_view.dart';
-import '../../../common/widgets/custom_app_bar_widget.dart';
-import '../../../common/widgets/custom_button.dart';
-import '../../../data/values/assets.dart';
-import '../../../data/values/styles/dimens.dart';
+import '../../../../common/internationalization/translation_keys.dart';
+import '../../../../common/widgets/app_text_field.dart';
+import '../../../../common/widgets/common_success_view.dart';
+import '../../../../common/widgets/custom_app_bar_widget.dart';
+import '../../../../common/widgets/custom_button.dart';
+import '../../../../data/values/assets.dart';
+import '../../../../data/values/styles/dimens.dart';
 
 class ChangePasswordView extends GetView<ForgotPasswordController> {
   const ChangePasswordView({super.key});

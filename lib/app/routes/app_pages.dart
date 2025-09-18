@@ -26,7 +26,7 @@ import '../modules/auth/splash/spalsh_view.dart';
 import '../modules/dashboard/views/filter_view.dart';
 import '../modules/dashboard/views/notification_view.dart';
 import '../modules/settings/setting_bindings.dart';
-import '../modules/settings/views/change_password_view.dart';
+import '../modules/auth/forgot_password/views/change_password_view.dart';
 import '../modules/settings/views/contact_us_view.dart';
 import '../modules/settings/views/my_profile_view.dart';
 
