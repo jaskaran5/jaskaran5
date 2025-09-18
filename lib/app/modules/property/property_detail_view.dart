@@ -26,229 +26,232 @@ class PropertyDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.only(
-                bottomLeft: Radius.circular(Dimens.twenty),
-                bottomRight: Radius.circular(Dimens.twenty),
-              ),
-              child: Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  CustomCacheNetworkImage(
-                    img:
-                        'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                    size: Get.height * .4,
-                    width: Get.width,
-                    fit: BoxFit.cover,
-                    imageBorderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(Dimens.twenty),
-                      bottomRight: Radius.circular(Dimens.twenty),
+      body: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(Dimens.twenty),
+                  bottomRight: Radius.circular(Dimens.twenty),
+                ),
+                child: Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    CustomCacheNetworkImage(
+                      img:
+                          'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                      size: Get.height * .4,
+                      width: Get.width,
+                      fit: BoxFit.cover,
+                      imageBorderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(Dimens.twenty),
+                        bottomRight: Radius.circular(Dimens.twenty),
+                      ),
                     ),
-                  ),
-                  SafeArea(
-                    child: Padding(
-                      padding: Dimens.edgeInsets20,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              Get.back();
-                            },
-                            child: SvgPicture.asset(
-                              Assets.lightBack,
-                              height: Dimens.fortyOne,
-                              width: Dimens.fortyOne,
+                    SafeArea(
+                      child: Padding(
+                        padding: Dimens.edgeInsets20,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                Get.back();
+                              },
+                              child: SvgPicture.asset(
+                                Assets.lightBack,
+                                height: Dimens.fortyOne,
+                                width: Dimens.fortyOne,
+                              ),
                             ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: Dimens.eight,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    Get.back();
+                                  },
+                                  child: SvgPicture.asset(
+                                    Assets.postShare,
+                                    height: Dimens.fortyOne,
+                                    width: Dimens.fortyOne,
+                                  ),
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    Get.back();
+                                  },
+                                  child: SvgPicture.asset(
+                                    Assets.postUnLiked,
+                                    height: Dimens.fortyOne,
+                                    width: Dimens.fortyOne,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildImageGallery(
+                      imageUrls: [
+                        'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                        'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                        'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                        'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                      ],
+                    ),
+                    Dimens.boxH20,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: AppText(
+                            text: 'Duplex apartment ',
+                            fontWeight: FontWeight.w700,
+
+                            fontSize: Dimens.twentyFour,
+                            textAlign: TextAlign.start,
+                            maxLines: 1,
                           ),
+                        ),
+                        AppText(
+                          text: '\$5,362',
+                          fontWeight: FontWeight.w700,
+                          fontSize: Dimens.eighteen,
+                          color: AppColors.colorD6FF41,
+                          maxLines: 1,
+                        ),
+                      ],
+                    ),
+                    Dimens.boxH8,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: Dimens.three,
+                      children: [
+                        Icon(
+                          Icons.location_on_rounded,
+                          color: AppColors.colorB6B6B6,
+                          size: Dimens.sixteen,
+                        ),
+                        AppText(
+                          text: 'Street Gistieng  no 12',
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.colorB6B6B6,
+                          textAlign: TextAlign.start,
+                          maxLines: 1,
+                        ),
+                      ],
+                    ),
+                    Dimens.boxH20,
+                    AppText(
+                      text:
+                          'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text',
+                      textAlign: TextAlign.start,
+                      color: AppColors.color999999,
+                    ),
+                    Dimens.boxH32,
+                    GridView(
+                      padding: Dimens.edgeInsets0,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: Dimens.fourteen,
+                        mainAxisSpacing: Dimens.fourteen,
+                        childAspectRatio:
+                            Dimens.oneHundredSixty / Dimens.seventyEight,
+                      ),
+                      children: propertyItems
+                          .map(
+                            (e) => propertyItemTile(
+                              title: e['title'] ?? '',
+                              subTitle: e['subTitle'] ?? '',
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    Dimens.boxH32,
+                    CustomCacheNetworkImage(
+                      img:
+                          'https://media.istockphoto.com/id/1139140649/vector/navigation-map-screen.jpg?s=612x612&w=0&k=20&c=xTOS-n0BjJj8GcA6bBQ8ltwdqh2sdPjXQPROY5na2Yw=',
+                      size: Dimens.oneHundredSeventy,
+                      width: Get.width,
+                      imageRadius: Dimens.ten,
+                      imageBorder: Border.all(
+                        color: AppColors.colorWhite.withValues(alpha: .24),
+                        width: Dimens.one,
+                      ),
+                    ),
+                    Dimens.boxH32,
+
+                    AppText(
+                      text: TranslationKeys.sellerDetail.tr,
+                      fontWeight: FontWeight.w600,
+                      fontSize: Dimens.sixteen,
+                      maxLines: 1,
+                      textAlign: TextAlign.start,
+                    ),
+                    Dimens.boxH8,
+                    Container(
+                      padding: Dimens.edgeInsets12,
+                      width: Get.width,
+                      decoration: BoxDecoration(
+                        color: AppColors.color1C1C20,
+                        borderRadius: BorderRadius.circular(Dimens.eighteen),
+                        border: Border.all(
+                          color: AppColors.color313136,
+                          width: Dimens.one,
+                        ),
+                      ),
+                      child: Column(
+                        spacing: Dimens.twentyFour,
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Row(
                             mainAxisSize: MainAxisSize.min,
-                            spacing: Dimens.eight,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            spacing: Dimens.twentyFour,
                             children: [
-                              InkWell(
-                                onTap: () {
-                                  Get.back();
-                                },
-                                child: SvgPicture.asset(
-                                  Assets.postShare,
-                                  height: Dimens.fortyOne,
-                                  width: Dimens.fortyOne,
-                                ),
+                              sellerDetailTile(
+                                title: 'Name',
+                                subTitle: 'Cameron Williamson',
                               ),
-                              InkWell(
-                                onTap: () {
-                                  Get.back();
-                                },
-                                child: SvgPicture.asset(
-                                  Assets.postUnLiked,
-                                  height: Dimens.fortyOne,
-                                  width: Dimens.fortyOne,
-                                ),
+                              sellerDetailTile(
+                                title: 'Contact Number',
+                                subTitle: '+1 9876543210',
                               ),
                             ],
+                          ),
+                          sellerDetailTile(
+                            title: 'Email',
+                            subTitle: 'cameron.w@gmail.com',
+                          ),
+                          sellerDetailTile(
+                            title: 'Address',
+                            subTitle:
+                                '4140 Parker Rd. Allentown, New Mexico 31134',
                           ),
                         ],
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: Dimens.edgeInsets20,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  buildImageGallery(
-                    imageUrls: [
-                      'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                      'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                      'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                      'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                    ],
-                  ),
-                  Dimens.boxH20,
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: AppText(
-                          text: 'Duplex apartment ',
-                          fontWeight: FontWeight.w700,
-
-                          fontSize: Dimens.twentyFour,
-                          textAlign: TextAlign.start,
-                          maxLines: 1,
-                        ),
-                      ),
-                      AppText(
-                        text: '\$5,362',
-                        fontWeight: FontWeight.w700,
-                        fontSize: Dimens.eighteen,
-                        color: AppColors.colorD6FF41,
-                        maxLines: 1,
-                      ),
-                    ],
-                  ),
-                  Dimens.boxH8,
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: Dimens.three,
-                    children: [
-                      Icon(
-                        Icons.location_on_rounded,
-                        color: AppColors.colorB6B6B6,
-                        size: Dimens.sixteen,
-                      ),
-                      AppText(
-                        text: 'Street Gistieng  no 12',
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.colorB6B6B6,
-                        textAlign: TextAlign.start,
-                        maxLines: 1,
-                      ),
-                    ],
-                  ),
-                  Dimens.boxH20,
-                  AppText(
-                    text:
-                        'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text',
-                    textAlign: TextAlign.start,
-                    color: AppColors.color999999,
-                  ),
-                  Dimens.boxH32,
-                  GridView(
-                    padding: Dimens.edgeInsets0,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: Dimens.fourteen,
-                      mainAxisSpacing: Dimens.fourteen,
-                      childAspectRatio:
-                          Dimens.oneHundredSixty / Dimens.seventyEight,
-                    ),
-                    children: propertyItems
-                        .map(
-                          (e) => propertyItemTile(
-                            title: e['title'] ?? '',
-                            subTitle: e['subTitle'] ?? '',
-                          ),
-                        )
-                        .toList(),
-                  ),
-                  Dimens.boxH32,
-                  CustomCacheNetworkImage(
-                    img:
-                        'https://media.istockphoto.com/id/1139140649/vector/navigation-map-screen.jpg?s=612x612&w=0&k=20&c=xTOS-n0BjJj8GcA6bBQ8ltwdqh2sdPjXQPROY5na2Yw=',
-                    size: Dimens.oneHundredSeventy,
-                    width: Get.width,
-                    imageRadius: Dimens.ten,
-                    imageBorder: Border.all(
-                      color: AppColors.colorWhite.withValues(alpha: .24),
-                      width: Dimens.one,
-                    ),
-                  ),
-                  Dimens.boxH32,
-
-                  AppText(
-                    text: TranslationKeys.sellerDetail.tr,
-                    fontWeight: FontWeight.w600,
-                    fontSize: Dimens.sixteen,
-                    maxLines: 1,
-                    textAlign: TextAlign.start,
-                  ),
-                  Dimens.boxH8,
-                  Container(
-                    padding: Dimens.edgeInsets12,
-                    width: Get.width,
-                    decoration: BoxDecoration(
-                      color: AppColors.color1C1C20,
-                      borderRadius: BorderRadius.circular(Dimens.eighteen),
-                      border: Border.all(
-                        color: AppColors.color313136,
-                        width: Dimens.one,
-                      ),
-                    ),
-                    child: Column(
-                      spacing: Dimens.twentyFour,
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          spacing: Dimens.twentyFour,
-                          children: [
-                            sellerDetailTile(
-                              title: 'Name',
-                              subTitle: 'Cameron Williamson',
-                            ),
-                            sellerDetailTile(
-                              title: 'Contact Number',
-                              subTitle: '+1 9876543210',
-                            ),
-                          ],
-                        ),
-                        sellerDetailTile(
-                          title: 'Email',
-                          subTitle: 'cameron.w@gmail.com',
-                        ),
-                        sellerDetailTile(
-                          title: 'Address',
-                          subTitle:
-                              '4140 Parker Rd. Allentown, New Mexico 31134',
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -1,0 +1,226 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gate_01/app/common/internationalization/translation_keys.dart';
+import 'package:gate_01/app/common/widgets/app_text.dart';
+import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:gate_01/app/common/widgets/custom_button.dart';
+import 'package:gate_01/app/common/widgets/custom_cache_network_image.dart';
+import 'package:gate_01/app/common/widgets/setting_tile.dart';
+import 'package:gate_01/app/data/values/assets.dart';
+import 'package:gate_01/app/data/values/styles/app_colors.dart';
+import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:get/get.dart';
+
+class SettingsView extends StatelessWidget {
+  const SettingsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppbarWidget(
+        title: TranslationKeys.settings.tr,
+        showBackButton: false,
+      ),
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Padding(
+            padding: Dimens.edgeInsets20.copyWith(bottom: Get.height * .1),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: Dimens.twenty,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Get.toNamed(Routes.myProfileView);
+                  },
+                  child: Column(
+                    children: [
+                      Center(
+                        child: Container(
+                          height: Dimens.ninety,
+                          width: Dimens.ninety,
+                          padding: Dimens.edgeInsets3,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.colorD6FF41,
+                              width: Dimens.one,
+                            ),
+                          ),
+                          child: CustomCacheNetworkImage(
+                            img:
+                                'https://media.istockphoto.com/id/879740942/photo/close-up-of-confident-male-teenage-student.jpg?s=612x612&w=0&k=20&c=LFvwwzGPjFKqOP-0NZwnimAsFZKzKkscyrj1-vluWJ8=',
+                            size: Dimens.eighty + Dimens.four,
+                            imageRadius: Dimens.eighty + Dimens.four,
+                          ),
+                        ),
+                      ),
+                      Dimens.boxH16,
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Dimens.one,
+                        children: [
+                          AppText(
+                            text: 'Cameron Williamson',
+                            fontWeight: FontWeight.w600,
+                            maxLines: 1,
+                          ),
+                          Icon(
+                            Icons.keyboard_arrow_right,
+                            size: Dimens.sixteen,
+                            color: AppColors.colorWhite,
+                          ),
+                        ],
+                      ),
+                      Dimens.boxH4,
+                      AppText(
+                        text: 'nathan.roberts@example.com',
+                        fontSize: Dimens.twelve,
+                        maxLines: 1,
+                        color: AppColors.colorWhite.withValues(alpha: .6),
+                      ),
+                    ],
+                  ),
+                ),
+
+                Dimens.box0,
+                GestureDetector(
+                  onTap: () {
+                    Get.toNamed(Routes.choosePlanView, arguments: true);
+                  },
+                  child: Container(
+                    padding: Dimens.edgeInsets14,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimens.eighteen),
+                      gradient: AppColors.subscriptionColor,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: .06),
+                          offset: Offset(0, 4),
+                          blurRadius: Dimens.eighteen,
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: Dimens.four,
+                            children: [
+                              SvgPicture.asset(
+                                Assets.subscription,
+                                height: Dimens.fortyEight,
+                                width: Dimens.fortyOne,
+                              ),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: Dimens.five,
+                                children: [
+                                  AppText(
+                                    text: TranslationKeys.subscription.tr,
+                                    textAlign: TextAlign.start,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.color121214,
+                                  ),
+                                  AppText(
+                                    text: '\$4.99/Month',
+                                    textAlign: TextAlign.start,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.color121214,
+                                    fontSize: Dimens.twelve,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: Dimens.one,
+                          children: [
+                            AppText(
+                              text: '27 ${TranslationKeys.daysLeft.tr}',
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.color121214,
+                              maxLines: 1,
+                            ),
+                            Icon(
+                              Icons.keyboard_arrow_right,
+                              size: Dimens.twentyFour,
+                              color: AppColors.color121214,
+                              weight: Dimens.ten,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                SettingTile(
+                  assetName: Assets.bell,
+                  title: TranslationKeys.notifications.tr,
+                  subTitle: TranslationKeys.setYourNotification.tr,
+                  toggleValue: true,
+                  onToggleChange: (value) {},
+                ),
+
+                SettingTile(
+                  assetName: Assets.changePass,
+                  title: TranslationKeys.changePassword.tr,
+                  subTitle: TranslationKeys.resetYourPassword.tr,
+                  onTap: () {
+                    Get.toNamed(Routes.changePasswordView);
+                  },
+                ),
+
+                SettingTile(
+                  assetName: Assets.document,
+                  title: TranslationKeys.termsAndCondition.tr,
+                  subTitle: TranslationKeys.viewTermsAndConditions.tr,
+                ),
+
+                SettingTile(
+                  assetName: Assets.calling,
+                  title: TranslationKeys.contactUs.tr,
+                  subTitle: TranslationKeys.reachOutSupportTeam.tr,
+                  onTap: () {
+                    Get.toNamed(Routes.contactUsView);
+                  },
+                ),
+
+                SettingTile(
+                  assetName: Assets.translator,
+                  title: TranslationKeys.language.tr,
+                  subTitle: TranslationKeys.changeLanguageSettings.tr,
+                  onTap: () {
+                    Get.toNamed(Routes.changeLanguageView);
+                  },
+                ),
+                SettingTile(
+                  assetName: Assets.card,
+                  title: TranslationKeys.paymentMethod.tr,
+                  subTitle: TranslationKeys.paymentMethodSettings.tr,
+                ),
+                CustomButton(
+                  onTapButton: () {
+                    Get.offAllNamed(Routes.loginView);
+                  },
+                  buttonTitle: TranslationKeys.logOut.tr,
+                  borderColor: AppColors.colorD6FF41,
+                  buttonTextColor: AppColors.colorD6FF41,
+                  backgroundColor: Colors.transparent,
+                  buttonTextWeight: FontWeight.w600,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

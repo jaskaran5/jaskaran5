@@ -16,6 +16,7 @@ class CustomCacheNetworkImage extends StatelessWidget {
   final BorderRadiusGeometry? imageBorderRadius;
   final BoxFit? fit;
   final BoxBorder? imageBorder;
+  final bool? isSvg;
 
   const CustomCacheNetworkImage({
     super.key,
@@ -27,14 +28,15 @@ class CustomCacheNetworkImage extends StatelessWidget {
     this.imageBorderRadius,
     this.fit,
     this.imageBorder,
+    this.isSvg,
   });
 
   @override
   Widget build(BuildContext context) {
     return (img.isEmpty)
         ? Container(
-            height:height?? size,
-            width:width?? size,
+            height: height ?? size,
+            width: width ?? size,
             padding: Dimens.edgeInsets0,
             decoration: BoxDecoration(
               borderRadius:
@@ -42,10 +44,16 @@ class CustomCacheNetworkImage extends StatelessWidget {
             ),
             child: SvgPicture.asset(
               Assets.user,
-              height:height?? size/2,
-              width:width?? size/2,
+              height: height ?? size / 2,
+              width: width ?? size / 2,
               fit: BoxFit.cover,
             ),
+          )
+        : isSvg != null
+        ? ClipRRect(
+            borderRadius:
+                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
+            child: SvgPicture.asset(img, width: size, height: size),
           )
         : CachedNetworkImage(
             imageUrl: img,
@@ -75,8 +83,8 @@ class CustomCacheNetworkImage extends StatelessWidget {
                   baseColor: AppColors.color313136,
                   highlightColor: AppColors.color121214,
                   child: Container(
-                    width:height?? size,
-                    height:width?? size,
+                    width: height ?? size,
+                    height: width ?? size,
                     decoration: BoxDecoration(
                       color: Colors.grey.shade300,
                       borderRadius: imageBorderRadius,
@@ -86,7 +94,7 @@ class CustomCacheNetworkImage extends StatelessWidget {
               );
             },
             errorWidget: (context, url, error) => Container(
-              height:height?? size,
+              height: height ?? size,
               width: width ?? size,
               decoration: BoxDecoration(
                 color: AppColors.colorWhite,

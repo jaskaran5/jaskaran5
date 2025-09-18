@@ -16,11 +16,15 @@ class AppTranslations extends Translations {
     Locale('de', 'DE'),
   ];
 
+   static LanguageModel defaultLanguage = AppTranslations.languageList.firstWhere(
+    (element) => element.label == 'English',
+  );
+
   /// language list.
   static final List<LanguageModel> languageList = [
-    LanguageModel(flag: Assets.flagUs, label: 'English', code: 'en'),
     LanguageModel(flag: Assets.flagFrance, label: 'French', code: 'fr'),
     LanguageModel(flag: Assets.flagGermn, label: 'German', code: 'de'),
+    LanguageModel(flag: Assets.flagUs, label: 'English', code: 'en'),
   ];
 
   /// used to update the language code .

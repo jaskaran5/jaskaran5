@@ -1,4 +1,3 @@
-
 import 'package:gate_01/app/common/internationalization/translation_keys.dart';
 
 var en = <String, String>{
@@ -80,4 +79,30 @@ var en = <String, String>{
   TranslationKeys.notifications: 'Notifications',
   TranslationKeys.viewDetail: 'View details',
   TranslationKeys.sellerDetail: 'Seller Details',
+  TranslationKeys.subscription: 'Subscription ',
+  TranslationKeys.setYourNotification: 'Set your notification settings ',
+  TranslationKeys.resetYourPassword: 'Reset your password',
+  TranslationKeys.changePassword: 'Change Password',
+  TranslationKeys.viewTermsAndConditions: 'View our terms and conditions',
+  TranslationKeys.contactUs: 'Contact Us',
+  TranslationKeys.reachOutSupportTeam: 'Reach out to our support team',
+  TranslationKeys.language: 'Language',
+  TranslationKeys.changeLanguageSettings: 'Change language settings',
+  TranslationKeys.paymentMethodSettings: 'Payment method settings',
+  TranslationKeys.logOut: 'Logout',
+  TranslationKeys.messageSubmitSuccess: 'Message Submitted',
+  TranslationKeys.editProfile: 'Edit Profile',
+  TranslationKeys.update: 'Update',
+  TranslationKeys.daysLeft: 'days left',
+  TranslationKeys.message: 'Message',
+  TranslationKeys.subject: 'Subject',
+  TranslationKeys.oldPassword: 'Old Password',
+  TranslationKeys.phoneNumber: 'Phone Number',
+  TranslationKeys.homeAddress: 'Home Address',
+  TranslationKeys.addNew: 'Add New',
+  TranslationKeys.addNewDebit: 'Add new debit/credit card',
+  TranslationKeys.changeLanguage: 'Change Language',
+  TranslationKeys.search: 'Search',
+  TranslationKeys.filter: 'Filters',
+  TranslationKeys.reset: 'Reset',
 };

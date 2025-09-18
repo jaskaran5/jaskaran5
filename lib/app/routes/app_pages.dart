@@ -15,6 +15,7 @@ import 'package:gate_01/app/modules/auth/susbcription/choose_plan_view.dart';
 import 'package:gate_01/app/modules/dashboard/dashboard_bindings.dart';
 import 'package:gate_01/app/modules/dashboard/dashboard_view.dart';
 import 'package:gate_01/app/modules/property/property_detail_view.dart';
+import 'package:gate_01/app/modules/settings/views/change_language_view.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 
@@ -22,7 +23,12 @@ import '../modules/auth/create_profile/create_profile_binding.dart';
 import '../modules/auth/create_profile/create_profile_view.dart';
 import '../modules/auth/property_prefrence/property_preference_view.dart';
 import '../modules/auth/splash/spalsh_view.dart';
+import '../modules/dashboard/views/filter_view.dart';
 import '../modules/dashboard/views/notification_view.dart';
+import '../modules/settings/setting_bindings.dart';
+import '../modules/settings/views/change_password_view.dart';
+import '../modules/settings/views/contact_us_view.dart';
+import '../modules/settings/views/my_profile_view.dart';
 
 part 'app_routes.dart';
 
@@ -129,6 +135,40 @@ abstract class AppPages {
     GetPage(
       name: Routes.propertyDetailView,
       page: () => PropertyDetailView(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.myProfileView,
+      page: () => MyProfileView(),
+      transition: transition,
+      binding: SettingBindings(),
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.changeLanguageView,
+      page: () => ChangeLanguageView(),
+      binding: SettingBindings(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.changePasswordView,
+      page: () => ChangePasswordView(),
+      binding: ForgotPasswordBinding(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.filterView,
+      page: () => FilterView(),
+      transition: transition,
+      transitionDuration: transitionDuration,
+    ),
+    GetPage(
+      name: Routes.contactUsView,
+      page: () => ContactUsView(),
+      binding: SettingBindings(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),

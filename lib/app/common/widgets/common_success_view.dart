@@ -29,6 +29,8 @@ class _CommonSuccessViewState extends State<CommonSuccessView> {
     Future.delayed(Duration(seconds: 2), () {
       if (widget.redirectionViewPath.isNotEmpty) {
         Get.offNamed(widget.redirectionViewPath);
+      } else {
+        Get.close(2);
       }
     });
   }
@@ -37,31 +39,34 @@ class _CommonSuccessViewState extends State<CommonSuccessView> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SvgPicture.asset(
-                widget.successSvgPath,
-                height: Dimens.oneHundredEightyTwo,
-                width: Dimens.oneHundredEightyTwo,
-              ),
-              Dimens.boxH34,
-              AppText(
-                text: widget.title,
-                fontSize: Dimens.thirty,
-                fontWeight: FontWeight.w700,
-                maxLines: 1,
-              ),
-              Dimens.boxH16,
-              AppText(
-                text: widget.subtitle,
-                fontSize: Dimens.sixteen,
-                fontWeight: FontWeight.w500,
-                color: AppColors.colorA2A2A2,
-              ),
-            ],
+        child: Padding(
+          padding: Dimens.edgeInsets20,
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  widget.successSvgPath,
+                  height: Dimens.oneHundredEightyTwo,
+                  width: Dimens.oneHundredEightyTwo,
+                ),
+                Dimens.boxH34,
+                AppText(
+                  text: widget.title,
+                  fontSize: Dimens.thirty,
+                  fontWeight: FontWeight.w700,
+                  maxLines: 1,
+                ),
+                Dimens.boxH16,
+                AppText(
+                  text: widget.subtitle,
+                  fontSize: Dimens.sixteen,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.colorA2A2A2,
+                ),
+              ],
+            ),
           ),
         ),
       ),

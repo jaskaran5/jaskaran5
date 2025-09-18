@@ -20,8 +20,15 @@ class CreateProfileView extends GetView<CreateProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isFromEdit = Get.arguments != null && Get.arguments is bool
+        ? Get.arguments
+        : false;
     return Scaffold(
-      appBar: CustomAppbarWidget(title: TranslationKeys.completeProfile.tr),
+      appBar: CustomAppbarWidget(
+        title: isFromEdit
+            ? TranslationKeys.editProfile.tr
+            : TranslationKeys.completeProfile.tr,
+      ),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -146,9 +153,15 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     ),
                     CustomButton(
                       onTapButton: () {
-                        Get.toNamed(Routes.choosePlanView);
+                        if (isFromEdit) {
+                          Get.close(2);
+                        } else {
+                          Get.toNamed(Routes.choosePlanView);
+                        }
                       },
-                      buttonTitle: TranslationKeys.continueWord.tr,
+                      buttonTitle: isFromEdit
+                          ? TranslationKeys.update.tr
+                          : TranslationKeys.continueWord.tr,
                     ),
                   ],
                 ),

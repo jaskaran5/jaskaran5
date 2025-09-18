@@ -22,6 +22,7 @@ class CustomButton extends StatelessWidget {
     this.buttonTextSize,
     this.borderRadius,
     this.child,
+    this.buttonTextWeight,
   });
 
   final String? buttonTitle;
@@ -31,6 +32,7 @@ class CustomButton extends StatelessWidget {
   final VoidCallback? onTapButton;
   final bool isDisable, isLoading;
   final Widget? child;
+  final FontWeight? buttonTextWeight;
   final EdgeInsetsGeometry? buttonPadding;
 
   @override
@@ -62,7 +64,7 @@ class CustomButton extends StatelessWidget {
                     style: TextStyle(
                       fontSize: buttonTextSize ?? Dimens.sixteen,
                       color: buttonTextColor ?? AppColors.color070C0F,
-                      fontWeight: FontWeight.w700,
+                      fontWeight:buttonTextWeight ?? FontWeight.w700,
                       fontFamily: Constants.primaryFontFamily,
                     ),
                     maxLines: 1,

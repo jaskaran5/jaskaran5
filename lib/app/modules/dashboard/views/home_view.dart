@@ -118,7 +118,12 @@ class HomeView extends StatelessWidget {
                       text: TranslationKeys.searchProperty.tr,
                     ),
                   ),
-                  SvgPicture.asset(Assets.filter),
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(Routes.filterView);
+                    },
+                    child: SvgPicture.asset(Assets.filter),
+                  ),
                 ],
               ),
 

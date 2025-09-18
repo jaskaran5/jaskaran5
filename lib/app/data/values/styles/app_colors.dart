@@ -21,4 +21,13 @@ abstract class AppColors {
   static const Color color151517 = Color(0xFF151517);
   static const Color colorB6B6B6 = Color(0xFFB6B6B6);
   static const Color color999999 = Color(0xFF999999);
+  static const Color colorC3DC4C = Color(0xFFC3DC4C);
+  static const Color colorE5F9B2 = Color(0xFFE5F9B2);
+  static const Color color85DF49 = Color(0xFF85DF49);
+  static const Color colorE3E3E3 = Color(0xFFE3E3E3);
+  static const Color colorE4E4E4= Color(0xFFE4E4E4);
+
+  static const LinearGradient subscriptionColor = LinearGradient(
+    colors: [colorC3DC4C, colorE5F9B2, color85DF49],
+  );
 }

@@ -21,17 +21,16 @@ class LogInView extends GetView<LogInController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Container(
-          constraints: BoxConstraints(minHeight: context.height),
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(Assets.login),
-              fit: BoxFit.cover,
+      body: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(Assets.login),
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          child: SafeArea(
-            bottom: false,
             child: Padding(
               padding: Dimens.edgeInsets24,
               child: Column(
@@ -153,7 +152,9 @@ class LogInView extends GetView<LogInController> {
                   ),
                   Dimens.boxH20,
                   CustomButton(
-                    onTapButton: () {},
+                    onTapButton: () {
+                      Get.offAllNamed(Routes.dashBoardView);
+                    },
                     buttonTitle: TranslationKeys.signIn.tr,
                   ),
                   Dimens.boxH34,

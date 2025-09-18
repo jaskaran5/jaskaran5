@@ -7,7 +7,12 @@ class Assets {
   static const String arrowUpward = 'assets/icons/arrow_upward.svg';
   static const String back = 'assets/icons/back.svg';
   static const String bell = 'assets/icons/bell.svg';
+  static const String call = 'assets/icons/call.svg';
+  static const String calling = 'assets/icons/calling.svg';
+  static const String card = 'assets/icons/card.svg';
+  static const String changePass = 'assets/icons/change_pass.svg';
   static const String check = 'assets/icons/check.svg';
+  static const String document = 'assets/icons/document.svg';
   static const String eye = 'assets/icons/eye.svg';
   static const String eyeSlash = 'assets/icons/eye_slash.svg';
   static const String fb = 'assets/icons/fb.svg';
@@ -27,6 +32,8 @@ class Assets {
   static const String lock = 'assets/icons/lock.svg';
   static const String login = 'assets/images/login.png';
   static const String map = 'assets/icons/map.svg';
+  static const String message = 'assets/icons/message.svg';
+  static const String messageSuccess = 'assets/icons/message_success.svg';
   static const String notification = 'assets/icons/notification.svg';
   static const String postLiked = 'assets/icons/post_liked.svg';
   static const String postShare = 'assets/icons/post_share.svg';
@@ -43,6 +50,10 @@ class Assets {
   static const String setting = 'assets/icons/setting.svg';
   static const String sms = 'assets/icons/sms.svg';
   static const String splash = 'assets/icons/splash.svg';
+  static const String subject = 'assets/icons/subject.svg';
+  static const String subscription = 'assets/icons/subscription.svg';
+  static const String translator = 'assets/icons/translator.svg';
+  static const String trash = 'assets/icons/trash.svg';
   static const String unSelectedRadio = 'assets/icons/un_selected_radio.svg';
   static const String unselected = 'assets/icons/unselected.svg';
   static const String uploadProfile = 'assets/icons/upload_profile.svg';

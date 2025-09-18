@@ -17,4 +17,9 @@ abstract class Routes {
   static final String homeView = '/homeView';
   static final String notificationView = '/NotificationView';
   static final String propertyDetailView = '/PropertyDetailView';
+  static final String myProfileView = '/MyProfileView';
+  static final String changeLanguageView = '/ChangeLanguageView';
+  static final String changePasswordView = '/ChangePasswordView';
+  static final String filterView = '/FilterView';
+  static final String contactUsView = '/ContactUsView';
 }

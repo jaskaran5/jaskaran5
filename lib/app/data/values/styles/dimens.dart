@@ -113,11 +113,13 @@ abstract class Dimens {
 
   /// >>>>>>>Static paddings >>>>>>>.
   static const EdgeInsets edgeInsets0 = EdgeInsets.zero;
+  static final EdgeInsets edgeInsets3 = EdgeInsets.all(three);
   static final EdgeInsets edgeInsets8 = EdgeInsets.all(eight);
   static final EdgeInsets edgeInsets6 = EdgeInsets.all(six);
 
   static final EdgeInsets edgeInsets12 = EdgeInsets.all(twelve);
   static final EdgeInsets edgeInsets14 = EdgeInsets.all(fourteen);
+  static final EdgeInsets edgeInsets16 = EdgeInsets.all(sixteen);
   static final EdgeInsets edgeInsets18 = EdgeInsets.all(eighteen);
 
   static final EdgeInsets edgeInsets20 = EdgeInsets.all(twenty);
