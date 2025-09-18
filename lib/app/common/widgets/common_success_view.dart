@@ -46,10 +46,27 @@ class _CommonSuccessViewState extends State<CommonSuccessView> {
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
               children: [
-                SvgPicture.asset(
-                  widget.successSvgPath,
-                  height: Dimens.oneHundredEightyTwo,
-                  width: Dimens.oneHundredEightyTwo,
+                Container(
+                  height: Dimens.oneHundredFifty,
+                  width: Dimens.oneHundredFifty,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.colorD6FF41.withValues(alpha: .06),
+                        blurRadius: Dimens.twenty,
+                      ),
+                      BoxShadow(
+                        color: AppColors.colorD6FF41.withValues(alpha: .08),
+                        blurRadius: Dimens.twenty,
+                      ),
+                    ],
+                  ),
+                  child: SvgPicture.asset(
+                    widget.successSvgPath,
+                    height: Dimens.ninety,
+                    width: Dimens.ninety,
+                  ),
                 ),
                 Dimens.boxH34,
                 AppText(

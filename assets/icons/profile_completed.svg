@@ -5,25 +5,4 @@
 <g filter="url(#filter1_d_210_7970)">
 <path d="M119.381 163C122.771 163 126.162 162.58 129.129 161.74C127.433 159.64 125.738 157.12 124.89 154.18C123.195 154.6 121.076 154.6 119.381 154.6C100.733 154.6 85.4762 139.48 85.4762 121C85.4762 102.52 100.733 87.4 119.381 87.4C122.771 87.4 125.738 87.82 128.705 88.66L135.486 81.94C130.4 80.26 124.89 79 119.381 79C96.0714 79 77 97.9 77 121C77 144.1 96.0714 163 119.381 163ZM96.0714 118.9L102.005 113.02L115.143 126.04L151.59 89.92L157.524 95.8L115.143 137.8L96.0714 118.9ZM149.048 129.4L143.708 140.95L132.095 146.2L143.708 151.492L149.048 163L154.345 151.492L166 146.2L154.345 140.95L149.048 129.4Z" fill="#D6FF41"/>
 </g>
-<defs>
-<filter id="filter0_f_210_7970" x="0" y="0" width="242" height="242" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="15" result="effect1_foregroundBlur_210_7970"/>
-</filter>
-<filter id="filter1_d_210_7970" x="43" y="49" width="157" height="152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="4"/>
-<feGaussianBlur stdDeviation="17"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0.839216 0 0 0 0 1 0 0 0 0 0.254902 0 0 0 0.44 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_210_7970"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_210_7970" result="shape"/>
-</filter>
-<radialGradient id="paint0_radial_210_7970" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(55.5 -51) rotate(70.2355) scale(313.466)">
-<stop stop-color="#D6FF41"/>
-<stop offset="1" stop-color="#D6FF41" stop-opacity="0"/>
-</radialGradient>
-</defs>
 </svg>
