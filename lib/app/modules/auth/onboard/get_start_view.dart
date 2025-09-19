@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/common/widgets/app_text.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/data/values/constants.dart';
-import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:Gate01/app/common/widgets/app_text.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 import '../../../common/internationalization/translation_keys.dart';
@@ -19,15 +19,15 @@ class GetStartView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        child: Container(
-          constraints: BoxConstraints(minHeight: context.height),
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(Assets.login),
-              fit: BoxFit.fitWidth,
+        child: SafeArea(
+          top: false,
+          child: Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(Assets.login),
+                fit: BoxFit.fitWidth,
+              ),
             ),
-          ),
-          child: SafeArea(
             child: Padding(
               padding: Dimens.edgeInsets24,
               child: Column(

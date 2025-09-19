@@ -1,4 +1,4 @@
-import 'package:gate_01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/assets.dart';
 
 extension SvgSelectedExtension on String {
   String selectedSvg(int index) {

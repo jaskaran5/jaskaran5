@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:gate_01/app/common/internationalization/translation_keys.dart';
-import 'package:gate_01/app/common/widgets/common_subscription_tile.dart';
-import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/data/values/styles/dimens.dart';
-import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:Gate01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/common/widgets/common_subscription_tile.dart';
+import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class ChoosePlanView extends StatelessWidget {

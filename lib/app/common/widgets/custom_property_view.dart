@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:gate_01/app/common/widgets/custom_property_select_tile.dart';
-import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/common/widgets/custom_property_select_tile.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
 
 import 'app_text.dart';
 

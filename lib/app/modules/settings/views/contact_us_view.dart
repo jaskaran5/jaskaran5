@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gate_01/app/common/widgets/common_success_view.dart';
-import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/common/widgets/common_success_view.dart';
+import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:get/get.dart';
 
 import '../../../common/internationalization/translation_keys.dart';

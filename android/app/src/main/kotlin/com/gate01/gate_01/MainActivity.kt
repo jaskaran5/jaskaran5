@@ -1,4 +1,4 @@
-package com.gate01.gate_01
+package com.gate01.Gate01
 
 import io.flutter.embedding.android.FlutterActivity
 

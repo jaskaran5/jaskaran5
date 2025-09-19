@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:gate_01/app/data/values/constants.dart';
-import 'package:gate_01/app/data/values/styles/app_colors.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:get/get.dart';
 
 import '../../data/values/styles/dimens.dart';

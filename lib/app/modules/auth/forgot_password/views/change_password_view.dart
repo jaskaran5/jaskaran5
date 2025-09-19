@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gate_01/app/modules/auth/forgot_password/forgot_password_controller.dart';
+import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
 import 'package:get/get.dart';
 
 import '../../../../common/internationalization/translation_keys.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:gate_01/app/common/widgets/countries_list.dart';
+import 'package:Gate01/app/common/widgets/countries_list.dart';
 import 'package:get/get.dart';
 
 class CreateProfileController extends GetxController {

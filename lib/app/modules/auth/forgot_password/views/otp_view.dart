@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/modules/auth/forgot_password/forgot_password_controller.dart';
-import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart' show Pinput, PinTheme;
 

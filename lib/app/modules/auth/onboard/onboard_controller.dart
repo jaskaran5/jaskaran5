@@ -1,4 +1,4 @@
-import 'package:gate_01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/assets.dart';
 import 'package:get/get.dart';
 
 import '../../../common/internationalization/language_model.dart';

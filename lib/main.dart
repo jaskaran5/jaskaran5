@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:gate_01/app/data/values/styles/app_colors.dart';
 import 'package:get/get.dart';
 
 import 'app/common/internationalization/translation.dart';
 import 'app/data/values/constants.dart';
+import 'app/data/values/styles/app_colors.dart';
 import 'app/data/values/styles/dimens.dart';
 import 'app/routes/app_pages.dart';
 

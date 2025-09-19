@@ -2,12 +2,12 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/common/widgets/app_text.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/data/values/assets.dart';
-import 'package:gate_01/app/data/values/styles/app_colors.dart';
-import 'package:gate_01/app/modules/auth/onboard/onboard_controller.dart';
-import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:Gate01/app/common/widgets/app_text.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/styles/app_colors.dart';
+import 'package:Gate01/app/modules/auth/onboard/onboard_controller.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 import '../../../common/internationalization/translation.dart';
@@ -112,7 +112,7 @@ class OnBoardView extends GetView<OnBoardController> {
                               SvgPicture.asset(
                                 controller.selectedLanguage.value.flag,
                               ),
-                              SizedBox(width: Dimens.ten),
+                              Dimens.boxW6,
                               AppText(
                                 text: controller.selectedLanguage.value.label,
                                 fontWeight: FontWeight.w500,
@@ -135,7 +135,7 @@ class OnBoardView extends GetView<OnBoardController> {
               /// Dropdown Positioned below button
               Obx(() {
                 if (!controller.showLanguageList.value) {
-                  return SizedBox.shrink();
+                  return Dimens.box0;
                 }
                 return Positioned(
                   top: Dimens.seventy, // Adjust as needed
@@ -173,7 +173,7 @@ class OnBoardView extends GetView<OnBoardController> {
                                 },
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(
-                                    vertical: Dimens.six,
+                                    vertical: Dimens.eight,
                                   ),
                                   child: Row(
                                     children: [

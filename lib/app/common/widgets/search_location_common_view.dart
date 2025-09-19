@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:gate_01/app/common/widgets/app_text_field.dart';
+import 'package:Gate01/app/common/widgets/app_text_field.dart';
 
 class LocationModel {
   final String? fullAddress, city, state, zipCode, lat, long, country, address;

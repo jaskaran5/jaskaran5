@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:gate_01/app/modules/map/google_map_view.dart';
-import 'package:gate_01/app/modules/home/home_view.dart';
-import 'package:gate_01/app/modules/liked/liked_view.dart';
-import 'package:gate_01/app/modules/settings/settings_view.dart';
+import 'package:Gate01/app/modules/map/google_map_view.dart';
+import 'package:Gate01/app/modules/home/home_view.dart';
+import 'package:Gate01/app/modules/liked/liked_view.dart';
+import 'package:Gate01/app/modules/settings/settings_view.dart';
 import 'package:get/get.dart';
 
 class DashBoardController extends GetxController {

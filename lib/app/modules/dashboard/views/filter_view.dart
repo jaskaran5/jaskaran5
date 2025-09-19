@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:get/get.dart';
 
 import '../../../common/internationalization/translation_keys.dart';

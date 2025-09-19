@@ -1,4 +1,4 @@
-import 'package:gate_01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/common/internationalization/translation_keys.dart';
 
 var de = <String, String>{
   TranslationKeys.letsFindYourProperty: 'Lass uns dein\nTraumobjekt finden',

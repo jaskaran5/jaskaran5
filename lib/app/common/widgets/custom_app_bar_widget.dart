@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/assets.dart';
 import 'package:get/get.dart';
 
 import '../../data/values/styles/app_colors.dart';

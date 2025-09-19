@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/common/widgets/app_text.dart';
-import 'package:gate_01/app/data/values/styles/app_colors.dart';
-import 'package:gate_01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/common/widgets/app_text.dart';
+import 'package:Gate01/app/data/values/styles/app_colors.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
 
 class SettingTile extends StatelessWidget {
   const SettingTile({

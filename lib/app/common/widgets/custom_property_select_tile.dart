@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/assets.dart';
 
 import '../../data/values/styles/app_colors.dart';
 import '../../data/values/styles/dimens.dart';

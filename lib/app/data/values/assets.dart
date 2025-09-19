@@ -2,6 +2,7 @@
 class Assets {
   Assets._();
 
+  static const String animation = 'assets/json/animation.json';
   static const String apple = 'assets/icons/apple.svg';
   static const String arrowDown = 'assets/icons/arrow_down.svg';
   static const String arrowUpward = 'assets/icons/arrow_upward.svg';
@@ -21,6 +22,7 @@ class Assets {
   static const String flagFrance = 'assets/icons/Flag_France.svg';
   static const String flagGermn = 'assets/icons/Flag_germn.svg';
   static const String flagUs = 'assets/icons/flag_us.svg';
+  static const String gate01 = 'assets/icons/Gate01.svg';
   static const String gender = 'assets/icons/gender.svg';
   static const String gps = 'assets/icons/gps.svg';
   static const String heart = 'assets/icons/heart.svg';

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:gate_01/app/common/internationalization/translation_keys.dart';
-import 'package:gate_01/app/common/widgets/app_text.dart';
-import 'package:gate_01/app/common/widgets/app_text_field.dart';
-import 'package:gate_01/app/common/widgets/common_phone_field.dart';
-import 'package:gate_01/app/common/widgets/custom_app_bar_widget.dart';
-import 'package:gate_01/app/common/widgets/custom_button.dart';
-import 'package:gate_01/app/common/widgets/custom_drop_down.dart';
-import 'package:gate_01/app/common/widgets/search_location_common_view.dart';
-import 'package:gate_01/app/data/values/assets.dart';
-import 'package:gate_01/app/data/values/styles/app_colors.dart';
-import 'package:gate_01/app/data/values/styles/dimens.dart';
-import 'package:gate_01/app/modules/auth/create_profile/create_profile_controller.dart';
-import 'package:gate_01/app/routes/app_pages.dart';
+import 'package:Gate01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/common/widgets/app_text.dart';
+import 'package:Gate01/app/common/widgets/app_text_field.dart';
+import 'package:Gate01/app/common/widgets/common_phone_field.dart';
+import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
+import 'package:Gate01/app/common/widgets/custom_button.dart';
+import 'package:Gate01/app/common/widgets/custom_drop_down.dart';
+import 'package:Gate01/app/common/widgets/search_location_common_view.dart';
+import 'package:Gate01/app/data/values/assets.dart';
+import 'package:Gate01/app/data/values/styles/app_colors.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/modules/auth/create_profile/create_profile_controller.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class CreateProfileView extends GetView<CreateProfileController> {
