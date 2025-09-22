@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:Gate01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
 import 'package:Gate01/app/common/widgets/app_text.dart';
 import 'package:Gate01/app/common/widgets/custom_cache_network_image.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';

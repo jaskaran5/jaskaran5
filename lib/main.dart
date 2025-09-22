@@ -1,11 +1,13 @@
+import 'package:Gate01/app/data/api_helper/api_bindings.dart';
+import 'package:Gate01/app/data/api_helper/api_helper_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import 'app/common/internationalization/translation.dart';
 import 'app/data/values/constants.dart';
+import 'app/data/values/internationalization/translation.dart';
 import 'app/data/values/styles/app_colors.dart';
 import 'app/data/values/styles/dimens.dart';
 import 'app/routes/app_pages.dart';
@@ -50,10 +52,11 @@ class MyApp extends StatelessWidget {
               bottomNavigationBarTheme: BottomNavigationBarThemeData(
                 backgroundColor: AppColors.color121214,
                 type: BottomNavigationBarType.fixed,
-              )
+              ),
             ),
             themeMode: ThemeMode.dark,
             initialRoute: AppPages.initialRoute,
+            initialBinding: ApiBindings(),
             translationsKeys: AppTranslations().keys,
             translations: AppTranslations(),
             locale: AppTranslations.listOfLocales[0],

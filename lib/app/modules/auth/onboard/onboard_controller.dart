@@ -1,7 +1,7 @@
 import 'package:Gate01/app/data/values/assets.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/language_model.dart';
+import '../../../data/values/internationalization/language_model.dart';
 
 class OnBoardController extends GetxController {
   Rx<LanguageModel> selectedLanguage = LanguageModel(

@@ -7,10 +7,11 @@ import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart' show Pinput, PinTheme;
 
-import '../../../../common/internationalization/translation_keys.dart';
+
 import '../../../../common/widgets/app_text.dart';
 import '../../../../data/values/assets.dart';
 import '../../../../data/values/constants.dart';
+import '../../../../data/values/internationalization/translation_keys.dart';
 import '../../../../data/values/styles/app_colors.dart';
 import '../../../../data/values/styles/dimens.dart';
 

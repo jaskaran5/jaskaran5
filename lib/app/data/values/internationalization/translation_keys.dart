@@ -101,4 +101,15 @@ class TranslationKeys {
   static const String search = 'search';
   static const String filter = 'filter';
   static const String reset = 'reset';
+  static const String emailRequired = 'emailRequired';
+  static const String enterValidEmailAddress = 'enterValidEmailAddress';
+  static const String passwordRequired = 'passwordRequired';
+  static const String passwordMustBeAtLeast = 'passwordMustBeAtLeast';
+  static const String confirmPasswordRequired = 'confirmPasswordRequired';
+  static const String newPasswordRequired = 'newPasswordRequired';
+  static const String oldPasswordRequired = 'oldPasswordRequired';
+  static const String passwordDoNotMatch = 'passwordDoNotMatch';
+  static const String pleaseCheckYourInternetConnection = 'pleaseCheckYourInternetConnection';
+  static const String pleaseEnterOtp = 'pleaseEnterOtp';
+  static const String otpMustContain = 'otpMustContain';
 }

@@ -12,7 +12,7 @@ import 'package:Gate01/app/routes/app_pages.dart';
 
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
+import '../../../data/values/internationalization/translation_keys.dart';
 import '../../../common/widgets/app_text.dart';
 import '../../../data/values/styles/app_colors.dart';
 
@@ -136,7 +136,8 @@ class SignUpView extends GetView<SignUpController> {
                   Dimens.boxH20,
                   CustomButton(
                     onTapButton: () {
-                      Get.toNamed(Routes.createProfileView);
+                      // Get.toNamed(Routes.createProfileView);
+                      controller.signUp();
                     },
                     buttonTitle: TranslationKeys.signUp.tr,
                   ),

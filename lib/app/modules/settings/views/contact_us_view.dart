@@ -6,7 +6,7 @@ import 'package:Gate01/app/common/widgets/custom_button.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
+import '../../../data/values/internationalization/translation_keys.dart';
 import '../../../common/widgets/app_text_field.dart';
 import '../../../data/values/assets.dart';
 import '../../../data/values/styles/app_colors.dart';

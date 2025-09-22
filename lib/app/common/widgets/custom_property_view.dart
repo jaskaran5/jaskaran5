@@ -5,11 +5,7 @@ import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'app_text.dart';
 
 class CustomPropertyView extends StatelessWidget {
-  const CustomPropertyView({
-    super.key,
-    this.heading = '',
-    required this.list,
-  });
+  const CustomPropertyView({super.key, this.heading = '', required this.list});
   final String heading;
   final List<Map<String, dynamic>> list;
   @override

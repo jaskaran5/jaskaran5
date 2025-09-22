@@ -8,9 +8,10 @@ import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controll
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
-import '../../../../common/internationalization/translation_keys.dart';
+
 import '../../../../common/widgets/custom_app_bar_widget.dart';
 import '../../../../data/values/assets.dart';
+import '../../../../data/values/internationalization/translation_keys.dart';
 
 class CreatePasswordView extends GetView<ForgotPasswordController> {
   const CreatePasswordView({super.key});

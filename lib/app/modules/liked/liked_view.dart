@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:Gate01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
 import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:get/get.dart';

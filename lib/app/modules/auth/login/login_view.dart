@@ -11,7 +11,7 @@ import 'package:Gate01/app/modules/auth/login/login_controller.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
+import '../../../data/values/internationalization/translation_keys.dart';
 import '../../../common/widgets/app_text.dart';
 import '../../../data/values/styles/app_colors.dart';
 

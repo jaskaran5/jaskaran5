@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:get/get.dart';
 
-import '../../../common/internationalization/translation_keys.dart';
+import '../../../data/values/internationalization/translation_keys.dart';
 import '../../../common/widgets/app_text.dart';
 import '../../../common/widgets/app_text_field.dart';
 import '../../../common/widgets/custom_button.dart';

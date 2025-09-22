@@ -1,11 +1,12 @@
 import 'dart:ui';
 
-import 'package:Gate01/app/common/internationalization/translation_de.dart';
-import 'package:Gate01/app/common/internationalization/translation_en.dart';
-import 'package:Gate01/app/common/internationalization/translation_fr.dart';
+
+import 'package:Gate01/app/data/values/internationalization/translation_de.dart';
+import 'package:Gate01/app/data/values/internationalization/translation_en.dart';
+import 'package:Gate01/app/data/values/internationalization/translation_fr.dart';
 import 'package:get/get.dart';
 
-import '../../data/values/assets.dart';
+import '../assets.dart';
 import 'language_model.dart';
 
 class AppTranslations extends Translations {

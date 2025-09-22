@@ -1,4 +1,4 @@
-import 'package:Gate01/app/common/internationalization/translation_keys.dart';
+import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
 
 var en = <String, String>{
   TranslationKeys.letsFindYourProperty: 'Let\'s Find\nYour Dream Property',
@@ -105,4 +105,18 @@ var en = <String, String>{
   TranslationKeys.search: 'Search',
   TranslationKeys.filter: 'Filters',
   TranslationKeys.reset: 'Reset',
+  TranslationKeys.emailRequired: 'Email is required',
+  TranslationKeys.enterValidEmailAddress: 'Enter a valid email address.',
+  TranslationKeys.passwordRequired: 'Password is required',
+  TranslationKeys.passwordMustBeAtLeast:
+      'Password must be at least 8 characters and include letters and numbers or symbols.',
+  TranslationKeys.confirmPasswordRequired: 'Confirm Password is required',
+  TranslationKeys.newPasswordRequired: 'New password is required',
+  TranslationKeys.oldPasswordRequired: 'Old password is required',
+  TranslationKeys.passwordDoNotMatch: 'Passwords do not match.',
+
+  TranslationKeys.pleaseEnterOtp: 'Please enter the OTP.',
+  TranslationKeys.otpMustContain: 'OTP must be 6 digits',
+  TranslationKeys.pleaseCheckYourInternetConnection:
+      'Please check your internet connection',
 };

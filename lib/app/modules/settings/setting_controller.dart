@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
-import 'package:Gate01/app/common/internationalization/translation.dart';
 import 'package:get/get.dart';
+
+import '../../data/values/internationalization/translation.dart';
 
 class SettingController extends GetxController {
   final email = TextEditingController();
