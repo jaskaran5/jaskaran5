@@ -25,6 +25,9 @@ class CreateProfileView extends GetView<CreateProfileController> {
         : false;
     return Scaffold(
       appBar: CustomAppbarWidget(
+        titlePadding: isFromEdit
+            ? Dimens.edgeInsets0.copyWith(left: Dimens.thirty)
+            : null,
         title: isFromEdit
             ? TranslationKeys.editProfile.tr
             : TranslationKeys.completeProfile.tr,

@@ -83,7 +83,7 @@ class MyProfileView extends StatelessWidget {
                     ),
                   ],
                 ),
-                Dimens.boxH20,
+                Dimens.boxH10,
                 Container(
                   padding: Dimens.edgeInsets16,
                   decoration: BoxDecoration(
@@ -106,7 +106,7 @@ class MyProfileView extends StatelessWidget {
                             'Lorem ipsum dolor sit amet consectetur. Dis sit morbi pellentesque elit varius aenean curabitur. Ac hendrerit id eu enim. Tortor morbi dolor maecenas tincidunt ullamcorper. Eget in nibh cursus mi nec ac et turpis. ',
                         fontWeight: FontWeight.w500,
                         fontSize: Dimens.twelve,
-                        color: AppColors.colorE3E3E3,
+                        color: AppColors.colorE3E3E3.withValues(alpha: .5),
                         textAlign: TextAlign.start,
                       ),
                     ],
@@ -175,7 +175,7 @@ class MyProfileView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: Dimens.two,
+            spacing: Dimens.three,
             children: [
               AppText(
                 text: title,

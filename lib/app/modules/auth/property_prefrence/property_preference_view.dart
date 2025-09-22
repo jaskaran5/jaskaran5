@@ -53,7 +53,11 @@ class PropertyPreferenceView extends StatelessWidget {
                 heading: TranslationKeys.areYouLookingTo.tr,
                 list: [
                   {'title': 'Buy', 'isSelected': true},
-                  {'title': 'Rent'},
+                  {
+                    'title': 'Rent',
+                    'image':
+                        'https://cdn-icons-png.flaticon.com/512/8031/8031760.png',
+                  },
                 ],
               ),
               Divider(

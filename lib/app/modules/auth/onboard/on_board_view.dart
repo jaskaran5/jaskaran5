@@ -36,10 +36,11 @@ class OnBoardView extends GetView<OnBoardController> {
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: Dimens.edgeInsets24.copyWith(top: Dimens.zero),
+                  padding: Dimens.edgeInsets24,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      Dimens.boxH20,
                       /// Spacer to allow room for language button
                       AppText(
                         text: TranslationKeys.letsFindYourProperty.tr,
@@ -76,7 +77,7 @@ class OnBoardView extends GetView<OnBoardController> {
                           Get.toNamed(Routes.getStartView);
                         },
                       ),
-                      Dimens.boxHeight(Get.height * .07),
+                      Dimens.boxHeight(Get.height * .04),
                     ],
                   ),
                 ),

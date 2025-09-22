@@ -21,7 +21,7 @@ class CreatePasswordView extends GetView<ForgotPasswordController> {
       appBar: CustomAppbarWidget(title: TranslationKeys.createPassword.tr),
       body: SingleChildScrollView(
         child: Padding(
-          padding: Dimens.edgeInsets24.copyWith(top: Dimens.forty),
+          padding: Dimens.edgeInsets24,
           child: Column(
             spacing: Dimens.twentyFour,
             children: [

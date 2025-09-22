@@ -11,7 +11,10 @@ class NotificationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppbarWidget(title: TranslationKeys.notifications.tr),
+      appBar: CustomAppbarWidget(
+        titlePadding: Dimens.edgeInsets0.copyWith(left: Dimens.thirty),
+        title: TranslationKeys.notifications.tr,
+      ),
       body: SafeArea(
         child: Padding(
           padding: Dimens.edgeInsets20.copyWith(bottom: Dimens.zero),

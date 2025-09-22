@@ -26,6 +26,7 @@ class CustomAppbarWidget extends PreferredSize {
   final Function? onClickOnAnalytics;
   final double? leadingWidth;
   final double? toolbarHeight;
+  final EdgeInsetsGeometry? titlePadding;
   final double? appBarTitlePadding;
 
   final SystemUiOverlayStyle? systemOverlayStyle;
@@ -34,6 +35,7 @@ class CustomAppbarWidget extends PreferredSize {
     super.key,
     this.title,
     this.titleWidget,
+    this.titlePadding,
     this.leading,
     this.toolbarHeight,
     this.showBackButton = true,
@@ -98,7 +100,7 @@ class CustomAppbarWidget extends PreferredSize {
                   ),
 
                 Padding(
-                  padding: Dimens.edgeInsets0,
+                  padding: titlePadding ?? Dimens.edgeInsets0,
 
                   child: AppText(
                     text: title ?? '',

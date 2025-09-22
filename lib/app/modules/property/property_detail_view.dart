@@ -271,7 +271,11 @@ class PropertyDetailView extends StatelessWidget {
             : imageUrls.length,
         itemBuilder: (context, index) {
           return Padding(
-            padding: Dimens.edgeInsets0.copyWith(right: Dimens.seventeen),
+            padding: Dimens.edgeInsets0.copyWith(
+              right: imageUrls.length == imageUrls.length - 1
+                  ? Dimens.zero
+                  : Dimens.seventeen,
+            ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimens.ten),
               child: Stack(
@@ -279,14 +283,14 @@ class PropertyDetailView extends StatelessWidget {
                 children: [
                   CustomCacheNetworkImage(
                     img: imageUrls[index],
-                    size: Dimens.seventy,
+                    size: Dimens.sixtyFour + Dimens.three,
                     imageRadius: Dimens.ten,
                     fit: BoxFit.cover,
                   ),
                   if (index == 3)
                     Container(
-                      height: Dimens.seventy,
-                      width: Dimens.seventy,
+                      height: Dimens.sixtyFour + Dimens.three,
+                      width: Dimens.sixtyFour + Dimens.three,
                       color: Colors.black.withValues(alpha: 0.6),
                       alignment: Alignment.center,
                       child: AppText(

@@ -201,11 +201,7 @@ class SettingsView extends StatelessWidget {
                     Get.toNamed(Routes.changeLanguageView);
                   },
                 ),
-                SettingTile(
-                  assetName: Assets.card,
-                  title: TranslationKeys.paymentMethod.tr,
-                  subTitle: TranslationKeys.paymentMethodSettings.tr,
-                ),
+
                 CustomButton(
                   onTapButton: () {
                     Get.offAllNamed(Routes.loginView);

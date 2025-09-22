@@ -65,6 +65,7 @@ class HomeView extends StatelessWidget {
                                       fontFamily: Constants.primaryFontFamily,
                                       fontSize: Dimens.sixteen,
                                       fontWeight: FontWeight.w600,
+                                      color: AppColors.colorWhite,
                                     ),
                                   ),
                                 ],
@@ -85,10 +86,24 @@ class HomeView extends StatelessWidget {
                     onTap: () {
                       Get.toNamed(Routes.notificationView);
                     },
-                    child: SvgPicture.asset(
-                      Assets.notification,
-                      height: Dimens.forty,
-                      width: Dimens.forty,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(Dimens.thirtyFive),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.colorWhite.withValues(alpha: .2),
+                            blurRadius: Dimens.twentyThree,
+                            offset: Offset(0, 0),
+                          ),
+                        ],
+                      ),
+
+                      child: SvgPicture.asset(
+                        Assets.notification,
+                        height: Dimens.forty,
+                        width: Dimens.forty,
+                      ),
                     ),
                   ),
                 ],
@@ -105,24 +120,41 @@ class HomeView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 spacing: Dimens.ten,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: AppTextField(
-                      controller: TextEditingController(),
-
-                      prefixIcon: Padding(
-                        padding: Dimens.edgeInsets14,
-                        child: SvgPicture.asset(Assets.search),
-                      ),
-                      text: TranslationKeys.searchProperty.tr,
+                  AppTextField(
+                    controller: TextEditingController(),
+                    width: Get.width * 0.7,
+                    prefixIcon: Padding(
+                      padding: Dimens.edgeInsets14,
+                      child: SvgPicture.asset(Assets.search),
                     ),
+                    text: TranslationKeys.searchProperty.tr,
                   ),
                   GestureDetector(
                     onTap: () {
                       Get.toNamed(Routes.filterView);
                     },
-                    child: SvgPicture.asset(Assets.filter),
+                    child: Container(
+                      height: Dimens.fifty,
+                      width: Dimens.fifty,
+                      decoration: BoxDecoration(
+                        color: AppColors.colorD6FF41,
+                        borderRadius: BorderRadius.circular(Dimens.twelve),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.colorD6FF41.withValues(alpha: .24),
+                            blurRadius: Dimens.twelve,
+                            offset: Offset(0, 4),
+                          ),
+                          BoxShadow(
+                            color: AppColors.colorWhite.withValues(alpha: .38),
+                            blurRadius: Dimens.six,
+                            offset: Offset(0, -4),
+                          ),
+                        ],
+                      ),
+                      child: SvgPicture.asset(Assets.filter),
+                    ),
                   ),
                 ],
               ),
