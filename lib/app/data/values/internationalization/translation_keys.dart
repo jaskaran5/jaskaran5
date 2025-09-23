@@ -107,9 +107,13 @@ class TranslationKeys {
   static const String passwordMustBeAtLeast = 'passwordMustBeAtLeast';
   static const String confirmPasswordRequired = 'confirmPasswordRequired';
   static const String newPasswordRequired = 'newPasswordRequired';
-  static const String oldPasswordRequired = 'oldPasswordRequired';
+  static const String pleaseEnterYourCurrentPassword = 'oldPasswordRequired';
   static const String passwordDoNotMatch = 'passwordDoNotMatch';
   static const String pleaseCheckYourInternetConnection = 'pleaseCheckYourInternetConnection';
   static const String pleaseEnterOtp = 'pleaseEnterOtp';
   static const String otpMustContain = 'otpMustContain';
+  static const String pleaseEnterYourEmail = 'pleaseEnterYourEmail';
+  static const String pleaseEnterValidEmail = 'pleaseEnterValidEmail';
+  static const String pleaseEnterMessage = 'pleaseEnterMessage';
+  static const String pleaseEnterSubject = 'pleaseEnterSubject';
 }

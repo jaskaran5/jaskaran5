@@ -136,8 +136,8 @@ class SignUpView extends GetView<SignUpController> {
                   Dimens.boxH20,
                   CustomButton(
                     onTapButton: () {
-                      // Get.toNamed(Routes.createProfileView);
-                      controller.signUp();
+
+                      controller.signupValidator();
                     },
                     buttonTitle: TranslationKeys.signUp.tr,
                   ),

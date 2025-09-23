@@ -153,7 +153,8 @@ class LogInView extends GetView<LogInController> {
                   Dimens.boxH20,
                   CustomButton(
                     onTapButton: () {
-                      Get.offAllNamed(Routes.dashBoardView);
+                      controller.logInValidator();
+
                     },
                     buttonTitle: TranslationKeys.signIn.tr,
                   ),

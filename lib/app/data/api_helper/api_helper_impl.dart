@@ -64,8 +64,10 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
   Future<Response?> checkNetwork() async {
     if (!await Utils.hasNetwork()) {
       return Response(
-        statusCode: 506,
-        statusText: TranslationKeys.pleaseCheckYourInternetConnection.tr,
+        body: {
+          'success': false,
+          'message': TranslationKeys.pleaseCheckYourInternetConnection.tr,
+        },
       );
     }
     return null;

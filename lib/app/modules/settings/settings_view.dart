@@ -1,3 +1,4 @@
+import 'package:Gate01/app/modules/settings/setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
@@ -12,7 +13,7 @@ import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
-class SettingsView extends StatelessWidget {
+class SettingsView extends GetView<SettingController> {
   const SettingsView({super.key});
 
   @override
@@ -189,6 +190,7 @@ class SettingsView extends StatelessWidget {
                   title: TranslationKeys.contactUs.tr,
                   subTitle: TranslationKeys.reachOutSupportTeam.tr,
                   onTap: () {
+                    controller.clearContactUsFields();
                     Get.toNamed(Routes.contactUsView);
                   },
                 ),

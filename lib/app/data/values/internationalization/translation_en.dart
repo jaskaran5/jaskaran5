@@ -112,11 +112,15 @@ var en = <String, String>{
       'Password must be at least 8 characters and include letters and numbers or symbols.',
   TranslationKeys.confirmPasswordRequired: 'Confirm Password is required',
   TranslationKeys.newPasswordRequired: 'New password is required',
-  TranslationKeys.oldPasswordRequired: 'Old password is required',
+  TranslationKeys.pleaseEnterYourCurrentPassword:
+      'Please enter your current password.',
   TranslationKeys.passwordDoNotMatch: 'Passwords do not match.',
-
   TranslationKeys.pleaseEnterOtp: 'Please enter the OTP.',
-  TranslationKeys.otpMustContain: 'OTP must be 6 digits',
+  TranslationKeys.otpMustContain: 'OTP must be 4 digits',
   TranslationKeys.pleaseCheckYourInternetConnection:
       'Please check your internet connection',
+  TranslationKeys.pleaseEnterYourEmail: 'Please enter your email address.',
+  TranslationKeys.pleaseEnterValidEmail: 'Please enter a valid email address.',
+  TranslationKeys.pleaseEnterMessage: 'Please enter your message.',
+  TranslationKeys.pleaseEnterSubject: 'Please enter your subject.',
 };

@@ -73,7 +73,7 @@ var de = <String, String>{
   TranslationKeys.settings: 'Einstellungen',
   TranslationKeys.map: 'Karte',
   TranslationKeys.hello: 'Hallo',
-  TranslationKeys.findYourPerfectProperty: 'Finde deine\Perfekte Immobilie!',
+  TranslationKeys.findYourPerfectProperty: 'Finde deine Perfekte Immobilie!',
   TranslationKeys.searchProperty: 'Immobilie suchen',
   TranslationKeys.likedProperties: 'Bevorzugte Immobilien',
   TranslationKeys.notifications: 'Benachrichtigungen',

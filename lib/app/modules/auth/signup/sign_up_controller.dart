@@ -1,10 +1,12 @@
-import 'dart:io';
-
 import 'package:Gate01/app/data/api_helper/api_end_points.dart';
 import 'package:Gate01/app/data/api_helper/api_helper.dart';
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/values/utils.dart';
+import 'package:Gate01/app/data/values/validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+
+import '../../../routes/app_pages.dart';
 
 class SignUpController extends GetxController {
   ApiHelper apiHelper = ApiHelper.to;
@@ -15,27 +17,45 @@ class SignUpController extends GetxController {
   RxBool showPass = false.obs;
   RxBool showConfirmPass = false.obs;
 
+  /// validator signup
+  void signupValidator() {
+    final isValid = Validator.instance.signUpValidator(
+      email: email.text.trim(),
+      password: password.text.trim(),
+      confirmPassword: confirmPassword.text.trim(),
+    );
+    if (isValid) {
+      signUpApi();
+    } else {
+      Utils.toastMessage(message: Validator.instance.error);
+    }
+  }
+
   /// signup api
-  Future<void> signUp() async {
+  Future<void> signUpApi() async {
     try {
       var body = {
-        "email": 'js@yopmail.com',
-        "password": 'Pass@123',
-        "deviceType": Platform.isAndroid ? 'android' : 'ios',
+        "email": email.text.trim(),
+        "password": password.text.trim(),
+        "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
       };
       apiHelper
           .postApi(ApiEndPoints.register, body)
           .apiResponse(
             (response) {
-              print('Respone:$response');
+              debugPrint('Signup api Response:${response.data}');
+              if (response.success == true) {
+                Get.toNamed(Routes.createProfileView);
+              }
             },
             onError: (error) {
-              print('Signup Error:$error');
+              Utils.toastMessage(message: error ?? '');
             },
           );
     } catch (e) {
-      print('e:$e');
+      debugPrint('Signup api exception:$e');
+      Utils.toastMessage(message: e.toString());
     }
   }
 }

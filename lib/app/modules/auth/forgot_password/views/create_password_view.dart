@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:Gate01/app/common/widgets/app_text_field.dart';
-import 'package:Gate01/app/common/widgets/common_success_view.dart';
 import 'package:Gate01/app/common/widgets/custom_button.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
-import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
-
-
 import '../../../../common/widgets/custom_app_bar_widget.dart';
 import '../../../../data/values/assets.dart';
 import '../../../../data/values/internationalization/translation_keys.dart';
@@ -89,14 +85,7 @@ class CreatePasswordView extends GetView<ForgotPasswordController> {
               }),
               CustomButton(
                 onTapButton: () {
-                  Get.to(
-                    CommonSuccessView(
-                      successSvgPath: Assets.privacySuccess,
-                      title: TranslationKeys.passwordChanged.tr,
-                      subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
-                      redirectionViewPath: Routes.loginView,
-                    ),
-                  );
+                  controller.newPasswordValidator();
                 },
                 buttonTitle: TranslationKeys.submit.tr,
               ),

@@ -27,15 +27,13 @@ extension FutureExt<T> on Future<Response<T?>> {
       /// Check if the response body is not null
       if (value.body != null) {
         final result = value.body as Map<String, dynamic>;
-        CommonResponse response = CommonResponse.fromJson(
-          value.body as Map<String, dynamic>,
-        );
+        CommonResponse response = CommonResponse.fromJson(result);
 
-        if (result['success']) {
+        if (response.success == true) {
           onResponse(response);
         } else {
           if (onError != null) {
-            onError(result['message']);
+            onError(response.message);
           }
         }
       }

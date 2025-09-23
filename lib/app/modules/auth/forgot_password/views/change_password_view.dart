@@ -3,9 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
 import 'package:get/get.dart';
 
-
 import '../../../../common/widgets/app_text_field.dart';
-import '../../../../common/widgets/common_success_view.dart';
 import '../../../../common/widgets/custom_app_bar_widget.dart';
 import '../../../../common/widgets/custom_button.dart';
 import '../../../../data/values/assets.dart';
@@ -119,14 +117,7 @@ class ChangePasswordView extends GetView<ForgotPasswordController> {
               }),
               CustomButton(
                 onTapButton: () {
-                  Get.to(
-                    CommonSuccessView(
-                      successSvgPath: Assets.privacySuccess,
-                      title: TranslationKeys.passwordChanged.tr,
-                      subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
-                      redirectionViewPath: '',
-                    ),
-                  );
+                  controller.changePasswordValidator();
                 },
                 buttonTitle: TranslationKeys.submit.tr,
               ),

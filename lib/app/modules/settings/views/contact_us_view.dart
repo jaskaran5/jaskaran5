@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:Gate01/app/common/widgets/common_success_view.dart';
 import 'package:Gate01/app/common/widgets/custom_app_bar_widget.dart';
 import 'package:Gate01/app/common/widgets/custom_button.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
@@ -80,15 +79,7 @@ class ContactUsView extends GetView<SettingController> {
                 ),
                 CustomButton(
                   onTapButton: () {
-                    Get.to(
-                      CommonSuccessView(
-                        successSvgPath: Assets.messageSuccess,
-                        title: TranslationKeys.messageSubmitSuccess.tr,
-                        subtitle:
-                            'Lorem ipsum dolor sit amet consectetur. Facilisis augue purus vitae eu tortor viverra. Aliquam.',
-                        redirectionViewPath: '',
-                      ),
-                    );
+                    controller.contactUsValidator();
                   },
                   buttonTitle: TranslationKeys.send.tr,
                 ),
