@@ -32,25 +32,25 @@ class LogInController extends GetxController {
   /// log In api
   Future<void> loInApi() async {
     try {
-      // var body = {
-      //   "email": email.text.trim(),
-      //   "password": password.text.trim(),
-      //   "deviceType": Utils.getPlatformType(),
-      //   "deviceToken": 'empty',
-      // };
-      // apiHelper
-      //     .postApi(ApiEndPoints.register, body)
-      //     .apiResponse(
-      //       (response) {
-      //         debugPrint('loInApi Response:${response.data}');
-      //         if (response.success == true) {
-      //           Get.offAllNamed(Routes.dashBoardView);
-      //         }
-      //       },
-      //       onError: (error) {
-      //         Utils.toastMessage(message: error ?? '');
-      //       },
-      //     );
+      var body = {
+        "email": email.text.trim(),
+        "password": password.text.trim(),
+        "deviceType": Utils.getPlatformType(),
+        "deviceToken": 'empty',
+      };
+      apiHelper
+          .postApi(ApiEndPoints.login, body)
+          .apiResponse(
+            (response) {
+              debugPrint('loInApi Response:${response.data}');
+              if (response.success == true) {
+                Get.offAllNamed(Routes.dashBoardView);
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
     } catch (e) {
       debugPrint('loInApi exception:$e');
       Utils.toastMessage(message: e.toString());
