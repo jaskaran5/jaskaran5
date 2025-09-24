@@ -1,4 +1,5 @@
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/models/login_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -44,7 +45,18 @@ class LogInController extends GetxController {
             (response) {
               debugPrint('loInApi Response:${response.data}');
               if (response.success == true) {
-                Get.offAllNamed(Routes.dashBoardView);
+                if (response.data != null) {
+                  final result = LogInModel.fromJson(
+                    response.data as Map<String, dynamic>,
+                  );
+                  if (result.isProfile == 1) {
+                    Get.toNamed(Routes.createProfileView);
+                  } else if (result.isProfile == 1) {
+                    Get.toNamed(Routes.choosePlanView);
+                  } else {
+                    Get.toNamed(Routes.propertyPreferenceView);
+                  }
+                }
               }
             },
             onError: (error) {
