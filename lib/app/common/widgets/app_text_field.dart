@@ -148,7 +148,7 @@ class AppTextField extends StatelessWidget {
               prefixIcon: prefixIcon,
               prefix: prefix,
               hintStyle: TextStyle(
-                color: AppColors.colorAEB4BE,
+                color: AppColors.colorA2A2A2,
                 fontWeight: FontWeight.w500,
                 fontSize: Dimens.fourteen,
                 fontFamily: Constants.primaryFontFamily,
