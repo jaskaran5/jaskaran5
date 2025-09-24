@@ -23,8 +23,8 @@ class SettingsView extends GetView<SettingController> {
         title: TranslationKeys.settings.tr,
         showBackButton: false,
       ),
-      body: SingleChildScrollView(
-        child: SafeArea(
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Padding(
             padding: Dimens.edgeInsets20.copyWith(bottom: Get.height * .1),
             child: Column(
@@ -203,7 +203,16 @@ class SettingsView extends GetView<SettingController> {
                     Get.toNamed(Routes.changeLanguageView);
                   },
                 ),
-
+                CustomButton(
+                  onTapButton: () {
+                    Get.offAllNamed(Routes.loginView);
+                  },
+                  buttonTitle: TranslationKeys.deleteAccount.tr,
+                  borderColor: Colors.red,
+                  buttonTextColor: Colors.red,
+                  backgroundColor: Colors.transparent,
+                  buttonTextWeight: FontWeight.w600,
+                ),
                 CustomButton(
                   onTapButton: () {
                     Get.offAllNamed(Routes.loginView);

@@ -123,4 +123,5 @@ var en = <String, String>{
   TranslationKeys.pleaseEnterValidEmail: 'Please enter a valid email address.',
   TranslationKeys.pleaseEnterMessage: 'Please enter your message.',
   TranslationKeys.pleaseEnterSubject: 'Please enter your subject.',
+  TranslationKeys.deleteAccount: 'Delete account',
 };

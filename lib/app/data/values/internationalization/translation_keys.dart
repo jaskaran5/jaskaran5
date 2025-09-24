@@ -116,4 +116,5 @@ class TranslationKeys {
   static const String pleaseEnterValidEmail = 'pleaseEnterValidEmail';
   static const String pleaseEnterMessage = 'pleaseEnterMessage';
   static const String pleaseEnterSubject = 'pleaseEnterSubject';
+  static const String deleteAccount = 'deleteAccount';
 }

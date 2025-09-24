@@ -1,5 +1,7 @@
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
 import 'package:Gate01/app/data/models/login_model.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
@@ -17,6 +19,12 @@ class LogInController extends GetxController {
   RxBool showPass = false.obs;
   RxBool isRemember = false.obs;
 
+  @override
+  void onInit() {
+    super.onInit();
+    getRememberMe();
+  }
+
   /// validator log In
   void logInValidator() {
     final isValid = Validator.instance.loginValidation(
@@ -24,6 +32,7 @@ class LogInController extends GetxController {
       password: password.text.trim(),
     );
     if (isValid) {
+      storeRememberMe();
       loInApi();
     } else {
       Utils.toastMessage(message: Validator.instance.error);
@@ -66,6 +75,29 @@ class LogInController extends GetxController {
     } catch (e) {
       debugPrint('loInApi exception:$e');
       Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// store remember me data
+  void storeRememberMe() {
+    if (isRemember.value) {
+      LocalStorage.instance.write(
+        keyName: Constants.rememberMe,
+        value: {'email': email.text.trim(), 'password': password.text.trim()},
+      );
+    } else {
+      LocalStorage.instance.removeValue(keyName: Constants.rememberMe);
+    }
+  }
+
+  /// get the  remember me data
+  void getRememberMe() async {
+    final Map<String, dynamic>? values = LocalStorage.instance
+        .getValue<Map<String, dynamic>>(keyName: Constants.rememberMe);
+    if (values != null) {
+      email.text = values['email'];
+      password.text = values['password'];
+      isRemember.value = true;
     }
   }
 }

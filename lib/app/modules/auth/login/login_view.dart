@@ -154,7 +154,6 @@ class LogInView extends GetView<LogInController> {
                   CustomButton(
                     onTapButton: () {
                       controller.logInValidator();
-
                     },
                     buttonTitle: TranslationKeys.signIn.tr,
                   ),

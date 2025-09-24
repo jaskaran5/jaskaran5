@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 import 'app/data/values/constants.dart';
 import 'app/data/values/internationalization/translation.dart';
@@ -11,9 +12,9 @@ import 'app/data/values/styles/app_colors.dart';
 import 'app/data/values/styles/dimens.dart';
 import 'app/routes/app_pages.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await GetStorage.init();
   runApp(const MyApp());
 }
 
