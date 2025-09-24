@@ -10,11 +10,11 @@ class CreateProfileController extends GetxController {
   final location = TextEditingController();
 
   Country selectedCountry = Country(
-    name: "United States",
-    flag: "🇺🇸",
-    code: "US",
-    dialCode: "+1",
-    minLength: 10,
-    maxLength: 10,
+    name: "Switzerland",
+    flag: "🇨🇭",
+    code: "CH",
+    dialCode: "+41",
+    minLength: 9,
+    maxLength: 12,
   );
 }

@@ -101,4 +101,5 @@ class TranslationKeys {
   static const String search = 'search';
   static const String filter = 'filter';
   static const String reset = 'reset';
+  static const String deleteAccount = 'deleteAccount';
 }

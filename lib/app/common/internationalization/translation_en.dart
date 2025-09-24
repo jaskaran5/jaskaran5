@@ -105,4 +105,5 @@ var en = <String, String>{
   TranslationKeys.search: 'Search',
   TranslationKeys.filter: 'Filters',
   TranslationKeys.reset: 'Reset',
+  TranslationKeys.deleteAccount: 'Delete account',
 };

@@ -27,19 +27,29 @@ class PropertyPreferenceView extends StatelessWidget {
       appBar: CustomAppbarWidget(
         title: TranslationKeys.propertyPreference.tr,
         actions: [
-          AppText(
-            text: TranslationKeys.skip.tr,
-            fontSize: Dimens.twelve,
-            fontWeight: FontWeight.w500,
-            maxLines: 1,
-            color: AppColors.colorD6FF41,
-          ),
-          Transform.rotate(
-            angle: -math.pi / 2,
-            child: SvgPicture.asset(
-              Assets.arrowDown,
-              height: Dimens.fifteen,
-              width: Dimens.fifteen,
+          GestureDetector(
+            onTap: () {
+              Get.offAllNamed(Routes.dashBoardView);
+            },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppText(
+                  text: TranslationKeys.skip.tr,
+                  fontSize: Dimens.twelve,
+                  fontWeight: FontWeight.w500,
+                  maxLines: 1,
+                  color: AppColors.colorD6FF41,
+                ),
+                Transform.rotate(
+                  angle: -math.pi / 2,
+                  child: SvgPicture.asset(
+                    Assets.arrowDown,
+                    height: Dimens.fifteen,
+                    width: Dimens.fifteen,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -52,7 +62,7 @@ class PropertyPreferenceView extends StatelessWidget {
               CustomPropertyView(
                 heading: TranslationKeys.areYouLookingTo.tr,
                 list: [
-                  {'title': 'Buy', 'isSelected': true},
+                  {'title': 'Buy', 'isSelected': false},
                   {
                     'title': 'Rent',
                     'image':
