@@ -5,6 +5,7 @@ import 'package:Gate01/app/data/values/assets.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 
@@ -86,23 +87,26 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: Dimens.ten,
           children: [
-            Lottie.asset(
-              Assets.animation,
-              controller: _lottieController,
-              height: Dimens.twoHundredTwenty,
-              width: Dimens.twoHundredTwenty,
-              alignment: Alignment.center,
-              repeat: false,
-              onLoaded: (composition) {
-                /// Set the duration to the animation controller
-                _lottieController.duration = composition.duration;
-                _lottieController.forward();
-              },
-            ),
-            if (showText)
+            SvgPicture.asset(Assets.splash),
+            // Lottie.asset(
+            //   Assets.animation,
+            //   controller: _lottieController,
+            //   height: Dimens.twoHundredTwenty,
+            //   width: Dimens.twoHundredTwenty,
+            //   alignment: Alignment.center,
+            //   repeat: false,
+            //   onLoaded: (composition) {
+            //     /// Set the duration to the animation controller
+            //     _lottieController.duration = composition.duration;
+            //     _lottieController.forward();
+            //   },
+            // ),
+            // if (showText)
               SlideTransition(
                 position: _offsetAnimation,
-                child: AppText(
+                child:
+                AppText(
+
                   text: Constants.appName.toUpperCase(),
                   color: AppColors.color191917,
                   maxLines: 1,
