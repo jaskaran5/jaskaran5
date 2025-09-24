@@ -1,5 +1,10 @@
 import 'dart:async';
 
+import 'package:Gate01/app/data/api_helper/api_end_points.dart';
+import 'package:Gate01/app/data/api_helper/api_helper.dart';
+import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/data/values/validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,6 +16,7 @@ import '../../../data/values/internationalization/translation_keys.dart';
 import '../../../routes/app_pages.dart';
 
 class ForgotPasswordController extends GetxController {
+  ApiHelper apiHelper = ApiHelper.to;
   final email = TextEditingController();
   final otp = TextEditingController();
   final oldPassword = TextEditingController();
@@ -44,9 +50,7 @@ class ForgotPasswordController extends GetxController {
   void emailValidator() {
     final isValid = Validator.instance.emailValidator(email: email.text.trim());
     if (isValid) {
-      countdown.value = 60;
-      startCountdown();
-      Get.toNamed(Routes.otpView);
+      forgotApi();
     } else {
       Utils.toastMessage(message: Validator.instance.error);
     }
@@ -56,7 +60,7 @@ class ForgotPasswordController extends GetxController {
   void otpValidator() {
     final isValid = Validator.instance.otpValidation(otp: otp.text.trim());
     if (isValid) {
-      Get.offNamed(Routes.createPasswordView);
+      verifyOtpApi();
     } else {
       Utils.toastMessage(message: Validator.instance.error);
     }
@@ -69,14 +73,7 @@ class ForgotPasswordController extends GetxController {
       confirmPass: confirmPassword.text.trim(),
     );
     if (isValid) {
-      Get.to(
-        CommonSuccessView(
-          successSvgPath: Assets.privacySuccess,
-          title: TranslationKeys.passwordChanged.tr,
-          subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
-          redirectionViewPath: Routes.loginView,
-        ),
-      );
+      resetPasswordApi();
     } else {
       Utils.toastMessage(message: Validator.instance.error);
     }
@@ -100,6 +97,124 @@ class ForgotPasswordController extends GetxController {
       );
     } else {
       Utils.toastMessage(message: Validator.instance.error);
+    }
+  }
+
+  /// forgot api .
+  Future<void> forgotApi() async {
+    try {
+      var body = {'email': email.text.trim()};
+      apiHelper
+          .postApi(ApiEndPoints.forgotPassword, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                if (response.data != null) {
+                  final token = response.data['token'];
+                  LocalStorage.instance.write(
+                    keyName: Constants.authToken,
+                    value: "Bearer $token",
+                  );
+                  otp.clear();
+                  Utils.toastMessage(
+                    message: response.message ?? '',
+                    isError: false,
+                  );
+                  countdown.value = 60;
+                  startCountdown();
+                  Get.toNamed(Routes.otpView);
+                }
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e) {
+      debugPrint('forgotApi exception:$e');
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// verify otp api .
+  Future<void> verifyOtpApi() async {
+    try {
+      var body = {'otp': otp.text.trim()};
+      apiHelper
+          .postApi(ApiEndPoints.verifyOtp, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                newPassword.clear();
+                confirmPassword.clear();
+                Utils.toastMessage(
+                  message: response.message ?? '',
+                  isError: false,
+                );
+                Get.offNamed(Routes.createPasswordView);
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e) {
+      debugPrint('verifyOtpApi exception:$e');
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// Reset password  api .
+  Future<void> resetPasswordApi() async {
+    try {
+      var body = {'password': confirmPassword.text.trim()};
+      apiHelper
+          .postApi(ApiEndPoints.resetPassword, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                Get.to(
+                  () => CommonSuccessView(
+                    successSvgPath: Assets.privacySuccess,
+                    title: TranslationKeys.passwordChanged.tr,
+                    subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
+                    redirectionViewPath: Routes.loginView,
+                  ),
+                );
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e) {
+      debugPrint('resetPasswordApi exception:$e');
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// ReSent Otp api .
+  Future<void> reSendOtpApi() async {
+    try {
+      apiHelper
+          .postApi(ApiEndPoints.reSentOtp, null)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                startCountdown();
+                Utils.toastMessage(
+                  message: response.message ?? '',
+                  isError: false,
+                );
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e) {
+      debugPrint('resetPasswordApi exception:$e');
+      Utils.toastMessage(message: e.toString());
     }
   }
 }

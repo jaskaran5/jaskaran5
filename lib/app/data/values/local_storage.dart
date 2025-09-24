@@ -28,4 +28,9 @@ class LocalStorage {
   void removeAllValue() async {
     await box.erase();
   }
+
+  /// have data or not.
+  Future<bool> hasData({required String keyName}) async {
+    return box.hasData(keyName);
+  }
 }

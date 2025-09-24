@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:Gate01/app/data/values/constants.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:get/get.dart';
 
@@ -27,10 +28,16 @@ class ApiHelperImpl extends GetConnect implements ApiHelper {
   }
 
   void addRequestModifier() {
-    httpClient.addRequestModifier<dynamic>((request) {
-      // if (Storage.instance.hasData(Constants.token)) {
-      //   request.headers['Authorization'] = Storage.instance.getValue(Constants.token);
-      // }
+    httpClient.addRequestModifier<dynamic>((request) async {
+      final haveAuth = await LocalStorage.instance.hasData(
+        keyName: Constants.authToken,
+      );
+      final authToken = LocalStorage.instance.getValue<String?>(
+        keyName: Constants.authToken,
+      );
+      if (haveAuth) {
+        request.headers['Authorization'] = authToken ?? '';
+      }
       request.headers['Accept'] = 'application/json';
 
       printInfo(info: 'HEADERS: ${request.headers}\n');

@@ -28,7 +28,7 @@ class _CommonSuccessViewState extends State<CommonSuccessView> {
     super.initState();
     Future.delayed(Duration(seconds: 2), () {
       if (widget.redirectionViewPath.isNotEmpty) {
-        Get.offNamed(widget.redirectionViewPath);
+        Get.offAllNamed(widget.redirectionViewPath);
       } else {
         Get.close(2);
       }

@@ -1,6 +1,8 @@
 import 'package:Gate01/app/data/api_helper/api_end_points.dart';
 import 'package:Gate01/app/data/api_helper/api_helper.dart';
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/data/values/validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -40,12 +42,19 @@ class SignUpController extends GetxController {
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
       };
+      LocalStorage.instance.removeValue(keyName: Constants.authToken);
       apiHelper
           .postApi(ApiEndPoints.register, body)
           .apiResponse(
             (response) {
               debugPrint('Signup api Response:${response.data}');
               if (response.success == true) {
+                if (response.data != null) {
+                  LocalStorage.instance.write(
+                    keyName: Constants.authToken,
+                    value: response.data['token'],
+                  );
+                }
                 Get.toNamed(Routes.createProfileView);
               }
             },

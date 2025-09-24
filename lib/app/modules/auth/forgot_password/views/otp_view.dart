@@ -6,7 +6,6 @@ import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controll
 import 'package:get/get.dart';
 import 'package:pinput/pinput.dart' show Pinput, PinTheme;
 
-
 import '../../../../common/widgets/app_text.dart';
 import '../../../../data/values/assets.dart';
 import '../../../../data/values/constants.dart';
@@ -65,6 +64,7 @@ class OtpView extends GetView<ForgotPasswordController> {
                   Pinput(
                     keyboardType: TextInputType.number,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    autofocus: false,
                     controller: controller.otp,
                     defaultPinTheme: PinTheme(
                       decoration: BoxDecoration(
@@ -113,7 +113,7 @@ class OtpView extends GetView<ForgotPasswordController> {
                     return InkWell(
                       onTap: () {
                         if (controller.countdown.value == 60) {
-                          controller.startCountdown();
+                          controller.reSendOtpApi();
                         }
                       },
                       child: Center(

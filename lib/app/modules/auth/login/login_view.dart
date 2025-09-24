@@ -1,3 +1,5 @@
+import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_binding.dart';
+import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -139,6 +141,10 @@ class LogInView extends GetView<LogInController> {
                       ),
                       InkWell(
                         onTap: () {
+                          if (!Get.isRegistered<ForgotPasswordController>()) {
+                            ForgotPasswordBinding().dependencies();
+                          }
+                          Get.find<ForgotPasswordController>().email.clear();
                           Get.toNamed(Routes.forgotPasswordView);
                         },
                         child: AppText(

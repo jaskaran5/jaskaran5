@@ -26,7 +26,7 @@ class CreatePasswordView extends GetView<ForgotPasswordController> {
                 return AppTextField(
                   controller: controller.newPassword,
                   text: TranslationKeys.newPassword.tr,
-                  isObscure: controller.showPass.value,
+                  isObscure: !controller.showPass.value,
                   prefixIcon: Padding(
                     padding: Dimens.edgeInsets14,
                     child: SvgPicture.asset(
@@ -56,7 +56,7 @@ class CreatePasswordView extends GetView<ForgotPasswordController> {
                 return AppTextField(
                   controller: controller.confirmPassword,
                   text: TranslationKeys.confirmPassword.tr,
-                  isObscure: controller.showConfirmPass.value,
+                  isObscure: !controller.showConfirmPass.value,
                   prefixIcon: Padding(
                     padding: Dimens.edgeInsets14,
                     child: SvgPicture.asset(

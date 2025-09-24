@@ -58,9 +58,13 @@ class LogInController extends GetxController {
                   final result = LogInModel.fromJson(
                     response.data as Map<String, dynamic>,
                   );
+                  LocalStorage.instance.write(
+                    keyName: Constants.authToken,
+                    value: "Bearer ${result.token}",
+                  );
                   if (result.isProfile == 1) {
                     Get.toNamed(Routes.createProfileView);
-                  } else if (result.isProfile == 1) {
+                  } else if (result.isProfile == 2) {
                     Get.toNamed(Routes.choosePlanView);
                   } else {
                     Get.toNamed(Routes.propertyPreferenceView);

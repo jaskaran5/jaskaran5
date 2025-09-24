@@ -107,7 +107,7 @@ class CreateProfileView extends GetView<CreateProfileController> {
                       ),
                     ),
                     CustomDropDown<String>(
-                      selectedItem: 'Male',
+                      selectedItem: null,
                       title: TranslationKeys.gender.tr,
                       prefix: Padding(
                         padding: Dimens.edgeInsets14,
