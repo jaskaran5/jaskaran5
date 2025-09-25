@@ -124,4 +124,11 @@ var en = <String, String>{
   TranslationKeys.pleaseEnterMessage: 'Please enter your message.',
   TranslationKeys.pleaseEnterSubject: 'Please enter your subject.',
   TranslationKeys.deleteAccount: 'Delete account',
+  TranslationKeys.pleaseEnterFirstName: 'Please enter first name',
+  TranslationKeys.pleaseEnterLastName: 'Please enter last name',
+  TranslationKeys.pleaseEnterLocation: 'Please enter location',
+  TranslationKeys.chooseImageSource: 'Choose Image Source',
+  TranslationKeys.camera: 'Camera',
+  TranslationKeys.gallery: 'Gallery',
+  TranslationKeys.cropper: 'Cropper',
 };

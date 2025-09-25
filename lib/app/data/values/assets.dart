@@ -60,4 +60,5 @@ class Assets {
   static const String unselected = 'assets/icons/unselected.svg';
   static const String uploadProfile = 'assets/icons/upload_profile.svg';
   static const String user = 'assets/icons/user.svg';
+
 }

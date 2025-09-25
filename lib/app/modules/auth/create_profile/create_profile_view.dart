@@ -88,7 +88,10 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     SearchLocationCommonField(
                       controller: controller.location,
                       hintText: TranslationKeys.location.tr,
-                      onSelect: (locationModel) {},
+                      onSelect: (locationModel) {
+                        controller.location.text =
+                            locationModel?.fullAddress ?? '';
+                      },
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14,
                         child: SvgPicture.asset(
@@ -106,43 +109,50 @@ class CreateProfileView extends GetView<CreateProfileController> {
                         ),
                       ),
                     ),
-                    CustomDropDown<String>(
-                      selectedItem: null,
-                      title: TranslationKeys.gender.tr,
-                      prefix: Padding(
-                        padding: Dimens.edgeInsets14,
-                        child: SvgPicture.asset(Assets.gender),
-                      ),
-                      onChanged: (value) {},
-                      items: ['Male', 'Female'],
-                      itemBuilder: (context, item, isDisabled, isSelected) =>
-                          Padding(
-                            padding: Dimens.edgeInsets14,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    Obx(() {
+                      return CustomDropDown<String>(
+                        selectedItem: controller.selectedGender.value,
+                        title: TranslationKeys.gender.tr,
+                        prefix: Padding(
+                          padding: Dimens.edgeInsets14,
+                          child: SvgPicture.asset(Assets.gender),
+                        ),
+                        onChanged: (value) {
+                          if (value != null) {
+                            controller.selectedGender.value = value;
+                          }
+                        },
+                        items: ['Male', 'Female'],
+                        itemBuilder: (context, item, isDisabled, isSelected) =>
+                            Padding(
+                              padding: Dimens.edgeInsets14,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
 
-                              children: [
-                                AppText(
-                                  text: item,
-                                  maxLines: 1,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                SvgPicture.asset(
-                                  isSelected
-                                      ? Assets.seletedRadio
-                                      : Assets.unSelectedRadio,
-                                  height: Dimens.fifteen,
-                                  width: Dimens.fifteen,
-                                ),
-                              ],
+                                children: [
+                                  AppText(
+                                    text: item,
+                                    maxLines: 1,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                  SvgPicture.asset(
+                                    isSelected
+                                        ? Assets.seletedRadio
+                                        : Assets.unSelectedRadio,
+                                    height: Dimens.fifteen,
+                                    width: Dimens.fifteen,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                    ),
+                      );
+                    }),
                     AppTextField(
                       controller: controller.aboutMe,
                       text: TranslationKeys.aboutMe.tr,
                       maxLines: 3,
-                      maxLength: 200,
+                      maxLength: 250,
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14.copyWith(
                           bottom: Get.height * .07,
@@ -156,11 +166,12 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     ),
                     CustomButton(
                       onTapButton: () {
-                        if (isFromEdit) {
-                          Get.close(2);
-                        } else {
-                          Get.toNamed(Routes.choosePlanView);
-                        }
+                        controller.profileValidator(isFromEdit: isFromEdit);
+                        // if (isFromEdit) {
+                        //   Get.close(2);
+                        // } else {
+                        //   Get.toNamed(Routes.choosePlanView);
+                        // }
                       },
                       buttonTitle: isFromEdit
                           ? TranslationKeys.update.tr

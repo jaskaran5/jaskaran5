@@ -170,30 +170,24 @@ class Validator {
       return true;
     }
   }
-  // bool profileValidator({
-  //   required String firstName,
-  //   required String lastName,
-  //   required String phoneNumber,
-  //   required String age,
-  //   bool? termsConditionAccept,
-  // }) {
-  //   if (firstName.isEmpty) {
-  //     error = AppString.enterFirstName;
-  //     return false;
-  //   } else if (lastName.isEmpty) {
-  //     error = AppString.enterLastName;
-  //     return false;
-  //   } else if (phoneNumber.isEmpty) {
-  //     error = AppString.enterYourPhoneNumber;
-  //     return false;
-  //   } else if (age.isEmpty) {
-  //     error = AppString.enterAge;
-  //     return false;
-  //   } else if (termsConditionAccept != true && termsConditionAccept != null) {
-  //     error = AppString.acceptTerms;
-  //     return false;
-  //   } else {
-  //     return true;
-  //   }
-  // }
+
+  ///profile validator.
+  bool profileValidator({
+    required String firstName,
+    required String lastName,
+    required String location,
+  }) {
+    if (firstName.isEmpty) {
+      error = TranslationKeys.pleaseEnterFirstName.tr;
+      return false;
+    } else if (lastName.isEmpty) {
+      error = TranslationKeys.pleaseEnterLastName.tr;
+      return false;
+    } else if (location.isEmpty) {
+      error = TranslationKeys.pleaseEnterLocation.tr;
+      return false;
+    } else {
+      return true;
+    }
+  }
 }

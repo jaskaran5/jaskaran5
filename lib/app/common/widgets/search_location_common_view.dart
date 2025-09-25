@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'package:Gate01/app/data/values/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:Gate01/app/common/widgets/app_text_field.dart';
+import 'package:get/get.dart';
 
 class LocationModel {
   final String? fullAddress, city, state, zipCode, lat, long, country, address;
@@ -55,8 +57,7 @@ class _SearchLocationCommonFieldState extends State<SearchLocationCommonField> {
   final FocusNode _focusNode = FocusNode();
   Timer? _debounceTimer;
 
-  // final Dio _dio = ApiHelpr;
-  // final String _apiKey = 'YOUR_GOOGLE_API_KEY'; // Replace with your API key
+  final String _apiKey = Constants.googleApiKey; // Replace with your API key
 
   List<PlaceSuggestion> _suggestions = [];
 
@@ -83,107 +84,109 @@ class _SearchLocationCommonFieldState extends State<SearchLocationCommonField> {
         return;
       }
 
-      // final suggestions = await _fetchSuggestions(input);
+      final suggestions = await _fetchSuggestions(input);
 
-      // if (mounted) {
-      //   setState(() => _suggestions = suggestions);
-      //   if (_focusNode.hasFocus && suggestions.isNotEmpty) {
-      //     _showOverlay(suggestions);
-      //   } else {
-      //     _removeOverlay();
-      //   }
-      // }
+      if (mounted) {
+        setState(() => _suggestions = suggestions);
+        if (_focusNode.hasFocus && suggestions.isNotEmpty) {
+          _showOverlay(suggestions);
+        } else {
+          _removeOverlay();
+        }
+      }
     });
   }
 
-  // Future<List<PlaceSuggestion>> _fetchSuggestions(String input) async {
-  //   try {
-  //     final url =
-  //         'https://maps.googleapis.com/maps/api/place/textsearch/json?query=$input&key=$_apiKey';
-  //
-  //     final response = await _dio.get(url);
-  //     final results = response.data['results'] as List;
-  //
-  //     return results.map((item) {
-  //       return PlaceSuggestion(
-  //         formattedAddress: item['formatted_address'],
-  //         placeId: item['place_id'],
-  //       );
-  //     }).toList();
-  //   } catch (e) {
-  //     debugPrint("Error fetching suggestions: $e");
-  //     return [];
-  //   }
-  // }
+  Future<List<PlaceSuggestion>> _fetchSuggestions(String input) async {
+    try {
+      final url =
+          'https://maps.googleapis.com/maps/api/place/textsearch/json?query=$input&key=$_apiKey';
 
-  // Future<LocationModel?> _getAddressDetails(String placeId) async {
-  //   try {
-  //     final url =
-  //         'https://maps.googleapis.com/maps/api/place/details/json?place_id=$placeId&key=$_apiKey';
-  //
-  //     final response = await _dio.get(url);
-  //     final result = response.data['result'];
-  //
-  //     final formattedAddress = result['formatted_address'] as String;
-  //     final addressComponents = result['address_components'] as List;
-  //
-  //     final geometry = result['geometry']['location'];
-  //     final lat = geometry['lat'].toString();
-  //     final lng = geometry['lng'].toString();
-  //
-  //     String? city;
-  //     String? state;
-  //     String? country;
-  //     String? postalCode;
-  //
-  //     for (var component in addressComponents) {
-  //       final types = component['types'] as List;
-  //       if (types.contains('locality')) {
-  //         city = component['long_name'];
-  //       } else if (types.contains('administrative_area_level_1')) {
-  //         state = component['long_name'];
-  //       } else if (types.contains('country')) {
-  //         country = component['long_name'];
-  //       } else if (types.contains('postal_code')) {
-  //         postalCode = component['long_name'];
-  //       }
-  //     }
-  //
-  //     String cleanedAddress = formattedAddress;
-  //
-  //     void removeComponent(String? value) {
-  //       if (value != null && value.isNotEmpty) {
-  //         cleanedAddress = cleanedAddress.replaceAll(', $value', '');
-  //         cleanedAddress = cleanedAddress.replaceAll(value, '');
-  //       }
-  //     }
-  //
-  //     removeComponent(country);
-  //     removeComponent(postalCode);
-  //     removeComponent(state);
-  //     removeComponent(city);
-  //
-  //     cleanedAddress = cleanedAddress.trim();
-  //     if (cleanedAddress.endsWith(',')) {
-  //       cleanedAddress =
-  //           cleanedAddress.substring(0, cleanedAddress.length - 1).trim();
-  //     }
-  //
-  //     return LocationModel(
-  //       address: cleanedAddress,
-  //       country: country,
-  //       city: city,
-  //       fullAddress: formattedAddress,
-  //       lat: lat,
-  //       long: lng,
-  //       state: state,
-  //       zipCode: postalCode,
-  //     );
-  //   } catch (e) {
-  //     debugPrint("Error getting place details: $e");
-  //     return null;
-  //   }
-  // }
+      final response = await GetConnect().get(url);
+      final results = response.body['results'] as List;
+      // final results = response.data['results'] as List;
+
+      return results.map((item) {
+        return PlaceSuggestion(
+          formattedAddress: item['formatted_address'],
+          placeId: item['place_id'],
+        );
+      }).toList();
+    } catch (e) {
+      debugPrint("Error fetching suggestions: $e");
+      return [];
+    }
+  }
+
+  Future<LocationModel?> _getAddressDetails(String placeId) async {
+    try {
+      final url =
+          'https://maps.googleapis.com/maps/api/place/details/json?place_id=$placeId&key=$_apiKey';
+
+      final response = await  GetConnect().get(url);
+      final result = response.body['result'] ;
+      // final result = response.data['result'];
+
+      final formattedAddress = result['formatted_address'] as String;
+      final addressComponents = result['address_components'] as List;
+
+      final geometry = result['geometry']['location'];
+      final lat = geometry['lat'].toString();
+      final lng = geometry['lng'].toString();
+
+      String? city;
+      String? state;
+      String? country;
+      String? postalCode;
+
+      for (var component in addressComponents) {
+        final types = component['types'] as List;
+        if (types.contains('locality')) {
+          city = component['long_name'];
+        } else if (types.contains('administrative_area_level_1')) {
+          state = component['long_name'];
+        } else if (types.contains('country')) {
+          country = component['long_name'];
+        } else if (types.contains('postal_code')) {
+          postalCode = component['long_name'];
+        }
+      }
+
+      String cleanedAddress = formattedAddress;
+
+      void removeComponent(String? value) {
+        if (value != null && value.isNotEmpty) {
+          cleanedAddress = cleanedAddress.replaceAll(', $value', '');
+          cleanedAddress = cleanedAddress.replaceAll(value, '');
+        }
+      }
+
+      removeComponent(country);
+      removeComponent(postalCode);
+      removeComponent(state);
+      removeComponent(city);
+
+      cleanedAddress = cleanedAddress.trim();
+      if (cleanedAddress.endsWith(',')) {
+        cleanedAddress =
+            cleanedAddress.substring(0, cleanedAddress.length - 1).trim();
+      }
+
+      return LocationModel(
+        address: cleanedAddress,
+        country: country,
+        city: city,
+        fullAddress: formattedAddress,
+        lat: lat,
+        long: lng,
+        state: state,
+        zipCode: postalCode,
+      );
+    } catch (e) {
+      debugPrint("Error getting place details: $e");
+      return null;
+    }
+  }
 
   void _showOverlay(List<PlaceSuggestion> suggestions) {
     _removeOverlay();
@@ -213,15 +216,15 @@ class _SearchLocationCommonFieldState extends State<SearchLocationCommonField> {
                   return ListTile(
                     title: Text(suggestion.formattedAddress),
                     onTap: () async {
-                      // final details =
-                      // await _getAddressDetails(suggestion.placeId);
-                      // if (details != null) {
-                      //   widget.controller.text = suggestion.formattedAddress;
-                      //   widget.onSelect(details);
-                      // }
-                      // setState(() => _suggestions = []);
-                      // _removeOverlay();
-                      // if (context.mounted) FocusScope.of(context).unfocus();
+                      final details =
+                      await _getAddressDetails(suggestion.placeId);
+                      if (details != null) {
+                        widget.controller.text = suggestion.formattedAddress;
+                        widget.onSelect(details);
+                      }
+                      setState(() => _suggestions = []);
+                      _removeOverlay();
+                      if (context.mounted) FocusScope.of(context).unfocus();
                     },
                   );
                 },

@@ -7,4 +7,6 @@ abstract class ApiEndPoints {
   static final String verifyOtp = "users/verify/otp";
   static final String resetPassword = "users/reset/password";
   static final String reSentOtp = "users/resend/otp";
+  static final String logOut = "users/logout";
+  static final String deleteAccount = "users/account/delete";
 }

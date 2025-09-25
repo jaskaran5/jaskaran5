@@ -109,7 +109,8 @@ class TranslationKeys {
   static const String newPasswordRequired = 'newPasswordRequired';
   static const String pleaseEnterYourCurrentPassword = 'oldPasswordRequired';
   static const String passwordDoNotMatch = 'passwordDoNotMatch';
-  static const String pleaseCheckYourInternetConnection = 'pleaseCheckYourInternetConnection';
+  static const String pleaseCheckYourInternetConnection =
+      'pleaseCheckYourInternetConnection';
   static const String pleaseEnterOtp = 'pleaseEnterOtp';
   static const String otpMustContain = 'otpMustContain';
   static const String pleaseEnterYourEmail = 'pleaseEnterYourEmail';
@@ -117,4 +118,11 @@ class TranslationKeys {
   static const String pleaseEnterMessage = 'pleaseEnterMessage';
   static const String pleaseEnterSubject = 'pleaseEnterSubject';
   static const String deleteAccount = 'deleteAccount';
+  static const String pleaseEnterFirstName = 'pleaseEnterFirstName';
+  static const String pleaseEnterLastName = 'pleaseEnterLastName';
+  static const String pleaseEnterLocation = 'pleaseEnterLocation';
+  static const String chooseImageSource = 'chooseImageSource';
+  static const String camera = 'camera';
+  static const String gallery = 'gallery';
+  static const String cropper = 'cropper';
 }
