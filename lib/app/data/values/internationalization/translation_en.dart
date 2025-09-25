@@ -131,4 +131,12 @@ var en = <String, String>{
   TranslationKeys.camera: 'Camera',
   TranslationKeys.gallery: 'Gallery',
   TranslationKeys.cropper: 'Cropper',
+  TranslationKeys.close: 'Close',
+  TranslationKeys.yes: 'Yes',
+  TranslationKeys.notNow: 'Not, Now',
+  TranslationKeys.delete: 'Delete',
+  TranslationKeys.accountDeleted: 'Account Deleted',
+  TranslationKeys.male: 'Male',
+  TranslationKeys.female: 'Female',
+  TranslationKeys.other: 'Other',
 };

@@ -18,3 +18,5 @@ extension SvgSelectedExtension on String {
 }
 
 enum SocialLoginType { google, apple, facebook }
+
+enum GenderList { male, female, other }

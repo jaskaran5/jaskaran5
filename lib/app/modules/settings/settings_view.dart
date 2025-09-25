@@ -1,3 +1,4 @@
+import 'package:Gate01/app/data/values/extenshions.dart';
 import 'package:Gate01/app/modules/settings/setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,6 +13,9 @@ import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
+
+import '../../common/widgets/custom_bottom_sheet.dart';
+import '../../data/values/utils.dart';
 
 class SettingsView extends GetView<SettingController> {
   const SettingsView({super.key});
@@ -205,7 +209,21 @@ class SettingsView extends GetView<SettingController> {
                 ),
                 CustomButton(
                   onTapButton: () {
-                    Get.offAllNamed(Routes.loginView);
+                    Utils.appBottomSheet(
+                      borderRadius: Dimens.thirtyTwo,
+                      content: CustomBottomSheet(
+                        title: ''
+                            .capitalizeEachWord(TranslationKeys.deleteAccount)
+                            .tr,
+                        subTitle:
+                            'Lorem ipsum dolor sit amet consectetur. Adipiscing maecenas netus non at urna dictum.',
+                        svgPath: Assets.deleteAccount,
+                        actionButtonTitle: TranslationKeys.delete.tr,
+                        onTapSuccess: () {
+                          controller.deleteAccountApi();
+                        },
+                      ),
+                    );
                   },
                   buttonTitle: TranslationKeys.deleteAccount.tr,
                   borderColor: Colors.red,
@@ -215,7 +233,20 @@ class SettingsView extends GetView<SettingController> {
                 ),
                 CustomButton(
                   onTapButton: () {
-                    Get.offAllNamed(Routes.loginView);
+                    Utils.appBottomSheet(
+                      borderRadius: Dimens.thirtyTwo,
+                      content: CustomBottomSheet(
+                        title:
+                            "${''.capitalizeEachWord(TranslationKeys.logOut).tr}?",
+                        subTitle:
+                            'Lorem ipsum dolor sit amet consectetur. Adipiscing maecenas netus non at urna dictum.',
+                        svgPath: Assets.logout,
+                        actionButtonTitle: TranslationKeys.yes.tr,
+                        onTapSuccess: () {
+                          controller.logOutApi();
+                        },
+                      ),
+                    );
                   },
                   buttonTitle: TranslationKeys.logOut.tr,
                   borderColor: AppColors.colorD6FF41,

@@ -109,4 +109,42 @@ abstract class Utils {
   static String getPlatformType() {
     return Platform.isAndroid ? 'android' : 'ios';
   }
+
+  /// used to get the bottom sheet
+  static Future appBottomSheet({
+    required Widget content,
+    Color? backGroundColor,
+    double? borderRadius,
+    bool shoShadow = true,
+    bool isDismissible = true,
+  }) {
+    return Get.bottomSheet(
+      DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(borderRadius ?? Dimens.fifteen),
+            topRight: Radius.circular(borderRadius ?? Dimens.fifteen),
+          ),
+          boxShadow: [
+            if (shoShadow)
+              BoxShadow(
+                color: AppColors.colorD6FF41.withValues(alpha: .18),
+                blurRadius: Dimens.ninety,
+                offset: Offset(0, 0),
+                blurStyle: BlurStyle.outer,
+              ),
+          ],
+        ),
+        child: SafeArea(child: content),
+      ),
+      backgroundColor: backGroundColor ?? AppColors.color121214,
+      isDismissible: isDismissible,
+      shape: OutlineInputBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(borderRadius ?? Dimens.fifteen),
+          topRight: Radius.circular(borderRadius ?? Dimens.fifteen),
+        ),
+      ),
+    );
+  }
 }

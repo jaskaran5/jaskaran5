@@ -41,7 +41,7 @@ class CameraBottomSheetView extends StatelessWidget {
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: TranslationKeys.cropper.tr,
-            toolbarColor: AppColors.colorD6FF41,
+            toolbarColor: Colors.green,
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
             aspectRatioPresets: [
@@ -72,80 +72,94 @@ class CameraBottomSheetView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: Dimens.twenty,
-      children: [
-        Align(
-          alignment: Alignment.center,
-          child: AppText(
-            text: title ?? TranslationKeys.chooseImageSource.tr,
-            textAlign: TextAlign.center,
-            fontSize: Dimens.twentyThree,
-            fontWeight: FontWeight.w800,
-            color: AppColors.colorWhite,
-          ),
-        ),
-        InkWell(
-          onTap: () async {
-            Get.back();
-            await getImage().then((v) {
-              if (v != null) {
-                onGetImage(v);
-              }
-            });
-          },
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
+    return ClipRRect(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(Dimens.fifteen),
+        topRight: Radius.circular(Dimens.fifteen),
+      ),
+      child: Padding(
+        padding: Dimens.edgeInsetsSH12,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: Dimens.fifteen,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: AppColors.color313136,
+                borderRadius: BorderRadius.circular(Dimens.fifteen),
+              ),
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: Dimens.eighteen,
                 children: [
-                  Icon(Icons.camera, size: Dimens.thirty),
-                  AppText(
-                    text: TranslationKeys.camera.tr,
-                    textAlign: TextAlign.center,
-                    fontWeight: FontWeight.w600,
+                  InkWell(
+                    onTap: () async {
+                      Get.back();
+                      await getImage().then((v) {
+                        if (v != null) {
+                          onGetImage(v);
+                        }
+                      });
+                    },
+                    child: Padding(
+                      padding: Dimens.edgeInsets24,
+                      child: AppText(
+                        text: TranslationKeys.camera.tr,
+                        textAlign: TextAlign.center,
+                        fontWeight: FontWeight.w600,
+                        fontSize: Dimens.sixteen,
+                      ),
+                    ),
+                  ),
+                  Divider(
+                    color: AppColors.color3B3B3B,
+                    height: Dimens.two,
+                    thickness: Dimens.two,
+                  ),
+                  InkWell(
+                    onTap: () async {
+                      Get.back();
+                      await getImage(source: 2).then((v) {
+                        if (v != null) {
+                          onGetImage(v);
+                        }
+                      });
+                    },
+                    child: Padding(
+                      padding: Dimens.edgeInsets24,
+                      child: AppText(
+                        text: TranslationKeys.gallery.tr,
+                        textAlign: TextAlign.center,
+                        fontWeight: FontWeight.w600,
+                        fontSize: Dimens.sixteen,
+                      ),
+                    ),
                   ),
                 ],
               ),
-              Icon(Icons.arrow_forward_ios_rounded, size: Dimens.fifteen),
-            ],
-          ),
-        ),
-        InkWell(
-          onTap: () async {
-            Get.back();
-            await getImage(source: 2).then((v) {
-              if (v != null) {
-                onGetImage(v);
-              }
-            });
-          },
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: Dimens.eighteen,
-                children: [
-                  Icon(Icons.image, size: Dimens.thirty),
-                  AppText(
-                    text: TranslationKeys.gallery.tr,
-                    textAlign: TextAlign.center,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ],
+            ),
+            InkWell(
+              onTap: () async {
+                Get.back();
+              },
+              child: Container(
+                padding: Dimens.edgeInsets24,
+                width: Get.width,
+                decoration: BoxDecoration(
+                  color: AppColors.color313136,
+                  borderRadius: BorderRadius.circular(Dimens.fifteen),
+                ),
+                child: AppText(
+                  text: TranslationKeys.close.tr,
+                  textAlign: TextAlign.center,
+                  fontWeight: FontWeight.w600,
+                  fontSize: Dimens.sixteen,
+                ),
               ),
-              Icon(Icons.arrow_forward_ios_rounded, size: Dimens.fifteen),
-            ],
-          ),
+            ),
+          ],
         ),
-        Dimens.box0,
-      ],
+      ),
     );
   }
 }

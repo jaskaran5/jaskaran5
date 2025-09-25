@@ -9,4 +9,6 @@ abstract class ApiEndPoints {
   static final String reSentOtp = "users/resend/otp";
   static final String logOut = "users/logout";
   static final String deleteAccount = "users/account/delete";
+  static final String createProfile = "users/profile/create";
+  static final String editProfile = "users/profile/update";
 }

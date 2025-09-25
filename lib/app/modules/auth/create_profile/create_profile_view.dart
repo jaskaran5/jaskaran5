@@ -1,3 +1,7 @@
+import 'package:Gate01/app/data/values/camera_bottom_sheet.dart';
+import 'package:Gate01/app/data/values/enum.dart';
+import 'package:Gate01/app/data/values/extenshions.dart';
+import 'package:Gate01/app/data/values/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -14,6 +18,8 @@ import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/modules/auth/create_profile/create_profile_controller.dart';
 import 'package:get/get.dart';
+
+import '../../../common/widgets/custom_cache_network_image.dart';
 
 class CreateProfileView extends GetView<CreateProfileController> {
   const CreateProfileView({super.key});
@@ -32,18 +38,38 @@ class CreateProfileView extends GetView<CreateProfileController> {
             ? TranslationKeys.editProfile.tr
             : TranslationKeys.completeProfile.tr,
       ),
-      body: SingleChildScrollView(
-        child: SafeArea(
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Padding(
             padding: Dimens.edgeInsets24,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  Assets.uploadProfile,
-                  alignment: Alignment.center,
-                  height: Dimens.hundredFourteen,
-                  width: Dimens.hundredFourteen,
+                GestureDetector(
+                  onTap: () {
+                    Utils.appBottomSheet(
+                      backGroundColor: Colors.transparent,
+                      shoShadow: false,
+                      content: CameraBottomSheetView(
+                        onGetImage: (value) {
+                          controller.image.value = value?.path ?? '';
+                        },
+                      ),
+                    );
+                  },
+                  child: Obx(() {
+                    return CustomCacheNetworkImage(
+                      img: controller.image.value.isEmpty
+                          ? Assets.uploadProfile
+                          : controller.image.value,
+                      size: Dimens.hundredFourteen,
+                      isSvg: controller.image.value.isEmpty ? true : null,
+                      isFile:
+                          controller.image.value.isNotEmpty &&
+                          !controller.image.value.contains('https'),
+                      imageRadius: Dimens.hundredFourteen,
+                    );
+                  }),
                 ),
                 Dimens.boxH10,
                 AppText(
@@ -100,11 +126,14 @@ class CreateProfileView extends GetView<CreateProfileController> {
                       phoneNumberController: controller.mobileNumber,
                     ),
                     SearchLocationCommonField(
-                      controller: controller.location,
+                      controller: TextEditingController(
+                        text:
+                            controller.selectedLocation.value?.fullAddress ??
+                            '',
+                      ),
                       hintText: TranslationKeys.location.tr,
                       onSelect: (locationModel) {
-                        controller.location.text =
-                            locationModel?.fullAddress ?? '';
+                        controller.selectedLocation.value = locationModel;
                       },
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14,
@@ -136,7 +165,9 @@ class CreateProfileView extends GetView<CreateProfileController> {
                             controller.selectedGender.value = value;
                           }
                         },
-                        items: ['Male', 'Female'],
+                        items: GenderList.values
+                            .map((e) => e.genderName.tr)
+                            .toList(),
                         itemBuilder: (context, item, isDisabled, isSelected) =>
                             Padding(
                               padding: Dimens.edgeInsets14,
@@ -187,11 +218,6 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     CustomButton(
                       onTapButton: () {
                         controller.profileValidator(isFromEdit: isFromEdit);
-                        // if (isFromEdit) {
-                        //   Get.close(2);
-                        // } else {
-                        //   Get.toNamed(Routes.choosePlanView);
-                        // }
                       },
                       buttonTitle: isFromEdit
                           ? TranslationKeys.update.tr

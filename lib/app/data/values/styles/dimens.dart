@@ -135,6 +135,8 @@ abstract class Dimens {
   );
   static final EdgeInsets edgeInsetsSH8 = EdgeInsets.symmetric(
     horizontal: eight,
+  );static final EdgeInsets edgeInsetsSH12 = EdgeInsets.symmetric(
+    horizontal: twelve,
   );
   static final EdgeInsets edgeInsetsSH20 = EdgeInsets.symmetric(
     horizontal: twenty,

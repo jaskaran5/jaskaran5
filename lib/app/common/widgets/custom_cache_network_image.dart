@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -17,6 +19,7 @@ class CustomCacheNetworkImage extends StatelessWidget {
   final BoxFit? fit;
   final BoxBorder? imageBorder;
   final bool? isSvg;
+  final bool? isFile;
 
   const CustomCacheNetworkImage({
     super.key,
@@ -29,6 +32,7 @@ class CustomCacheNetworkImage extends StatelessWidget {
     this.fit,
     this.imageBorder,
     this.isSvg,
+    this.isFile,
   });
 
   @override
@@ -54,6 +58,17 @@ class CustomCacheNetworkImage extends StatelessWidget {
             borderRadius:
                 imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
             child: SvgPicture.asset(img, width: size, height: size),
+          )
+        : isFile != null
+        ? ClipRRect(
+            borderRadius:
+                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
+            child: Image.file(
+              File(img),
+              height: height ?? size,
+              width: width ?? size,
+              fit: BoxFit.cover,
+            ),
           )
         : CachedNetworkImage(
             imageUrl: img,

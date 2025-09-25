@@ -125,4 +125,12 @@ class TranslationKeys {
   static const String camera = 'camera';
   static const String gallery = 'gallery';
   static const String cropper = 'cropper';
+  static const String close = 'close';
+  static const String yes = 'yes';
+  static const String notNow = 'notNow';
+  static const String delete = 'delete';
+  static const String accountDeleted = 'accountDeleted';
+  static const String male = 'male';
+  static const String female = 'female';
+  static const String other = 'other';
 }

@@ -17,22 +17,24 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        physics: NeverScrollableScrollPhysics(),
-        child: Container(
-          constraints: BoxConstraints(minHeight: context.height),
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(Assets.login),
-              fit: BoxFit.cover,
+      body: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          child: Container(
+            constraints: BoxConstraints(minHeight: Get.size.height),
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(Assets.login),
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          child: SafeArea(
             child: Padding(
               padding: Dimens.edgeInsets24,
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Dimens.boxHeight(Get.mediaQuery.viewPadding.bottom),
                   InkWell(
                     onTap: () {
                       Get.back();
@@ -78,7 +80,6 @@ class ForgotPasswordView extends GetView<ForgotPasswordController> {
                   Dimens.boxH24,
                   CustomButton(
                     onTapButton: () {
-
                       controller.emailValidator();
                     },
                     buttonTitle: TranslationKeys.send.tr,
