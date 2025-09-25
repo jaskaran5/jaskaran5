@@ -7,7 +7,6 @@ import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:lottie/lottie.dart';
 
 import '../../../data/values/constants.dart';
 
