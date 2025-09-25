@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
 import 'package:Gate01/app/common/widgets/app_text.dart';
@@ -12,7 +13,6 @@ import 'package:Gate01/app/data/values/assets.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:Gate01/app/modules/auth/create_profile/create_profile_controller.dart';
-import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 class CreateProfileView extends GetView<CreateProfileController> {
@@ -58,7 +58,14 @@ class CreateProfileView extends GetView<CreateProfileController> {
                   children: [
                     AppTextField(
                       controller: controller.firstName,
+                      maxLength: 20,
                       text: TranslationKeys.firstName.tr,
+                      textInputFormatter: [
+                        FilteringTextInputFormatter(
+                          RegExp(r'[a-zA-Z]'),
+                          allow: true,
+                        ),
+                      ],
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14,
                         child: SvgPicture.asset(
@@ -71,6 +78,13 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     AppTextField(
                       controller: controller.lastName,
                       text: TranslationKeys.lastName.tr,
+                      maxLength: 20,
+                      textInputFormatter: [
+                        FilteringTextInputFormatter(
+                          RegExp(r'[a-zA-Z]'),
+                          allow: true,
+                        ),
+                      ],
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14,
                         child: SvgPicture.asset(
@@ -153,6 +167,12 @@ class CreateProfileView extends GetView<CreateProfileController> {
                       text: TranslationKeys.aboutMe.tr,
                       maxLines: 3,
                       maxLength: 250,
+                      textInputFormatter: [
+                        FilteringTextInputFormatter(
+                          RegExp(r'[a-zA-Z ]'),
+                          allow: true,
+                        ),
+                      ],
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14.copyWith(
                           bottom: Get.height * .07,

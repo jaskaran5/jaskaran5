@@ -1,3 +1,5 @@
+import 'package:Gate01/app/data/api_helper/api_helper.dart';
+import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/data/values/validator.dart';
 import 'package:flutter/cupertino.dart';
@@ -5,6 +7,8 @@ import 'package:Gate01/app/common/widgets/countries_list.dart';
 import 'package:get/get.dart';
 
 class CreateProfileController extends GetxController {
+  ApiHelper apiHelper = ApiHelper.to;
+
   final firstName = TextEditingController();
   final lastName = TextEditingController();
   final mobileNumber = TextEditingController();
@@ -33,6 +37,23 @@ class CreateProfileController extends GetxController {
     if (isValid) {
     } else {
       Utils.toastMessage(message: Validator.instance.error);
+    }
+  }
+
+  /// create and edit profile api
+  void createEditProfile() async {
+    try {
+      apiHelper
+          .postApi('', {})
+          .apiResponse(
+            (response) {},
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e, s) {
+      debugPrint('createEditProfile error :${e.toString()} line $s');
+      Utils.toastMessage(message: e.toString());
     }
   }
 }
