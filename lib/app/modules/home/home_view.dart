@@ -140,31 +140,19 @@ class HomeView extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.colorD6FF41,
                         borderRadius: BorderRadius.circular(Dimens.twelve),
-                        // boxShadow: [
-                        //   BoxShadow(
-                        //     color: AppColors.colorD6FF41.withValues(alpha: .24),
-                        //     blurRadius: Dimens.twelve,
-                        //     offset: Offset(0, 4),
-                        //   ),
-                        //   BoxShadow(
-                        //     color: AppColors.colorWhite.withValues(alpha: .38),
-                        //     blurRadius: Dimens.six,
-                        //     offset: Offset(0, -4),
-                        //   ),
-                        // ],
                       ),
-                      child: SvgPicture.asset(Assets.filter),
+                      child: Padding(
+                        padding: Dimens.edgeInsets12,
+                        child: SvgPicture.asset(Assets.filter),
+                      ),
                     ),
                   ),
                 ],
               ),
-
+              Dimens.boxH16,
               Expanded(
                 child: ListView.builder(
-                  padding: Dimens.edgeInsets0.copyWith(
-                    top: Dimens.twentyFour,
-                    bottom: Dimens.fifty,
-                  ),
+                  padding: Dimens.edgeInsets0.copyWith(bottom: Dimens.fifty),
                   itemCount: 10,
                   physics: AlwaysScrollableScrollPhysics(),
                   itemBuilder: (context, index) => Padding(
