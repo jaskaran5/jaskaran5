@@ -1,3 +1,4 @@
+import 'package:Gate01/app/modules/auth/onboard/onboard_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_keys.dart';
@@ -7,12 +8,11 @@ import 'package:Gate01/app/common/widgets/custom_cache_network_image.dart';
 import 'package:Gate01/app/data/values/assets.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
-import 'package:Gate01/app/modules/settings/setting_controller.dart';
 import 'package:get/get.dart';
 
 import '../../../data/values/internationalization/translation.dart';
 
-class ChangeLanguageView extends GetView<SettingController> {
+class ChangeLanguageView extends GetView<OnBoardController> {
   const ChangeLanguageView({super.key});
 
   @override
@@ -34,7 +34,8 @@ class ChangeLanguageView extends GetView<SettingController> {
                       },
                       child: item(
                         title: e.label,
-                        isSelected: controller.selectedLanguage.value == e,
+                        isSelected:
+                            controller.selectedLanguage.value.code == e.code,
                         image: e.flag,
                       ),
                     );

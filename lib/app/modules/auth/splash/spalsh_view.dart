@@ -101,18 +101,16 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
             //   },
             // ),
             // if (showText)
-              SlideTransition(
-                position: _offsetAnimation,
-                child:
-                AppText(
-
-                  text: Constants.appName.toUpperCase(),
-                  color: AppColors.color191917,
-                  maxLines: 1,
-                  fontWeight: FontWeight.w800,
-                  fontSize: Dimens.thirtyEight,
-                ),
+            SlideTransition(
+              position: _offsetAnimation,
+              child: AppText(
+                text: Constants.appName.toUpperCase(),
+                color: AppColors.color191917,
+                maxLines: 1,
+                fontWeight: FontWeight.w800,
+                fontSize: Dimens.thirtyEight,
               ),
+            ),
           ],
         ),
       ),

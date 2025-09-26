@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -136,7 +138,6 @@ class SignUpView extends GetView<SignUpController> {
                   Dimens.boxH20,
                   CustomButton(
                     onTapButton: () {
-
                       controller.signupValidator();
                     },
                     buttonTitle: TranslationKeys.signUp.tr,
@@ -183,10 +184,11 @@ class SignUpView extends GetView<SignUpController> {
                           assetImage: Assets.insta,
                           onTap: () {},
                         ),
-                        CustomSocialView(
-                          assetImage: Assets.apple,
-                          onTap: () {},
-                        ),
+                        if (Platform.isIOS)
+                          CustomSocialView(
+                            assetImage: Assets.apple,
+                            onTap: () {},
+                          ),
                       ],
                     ),
                   ),

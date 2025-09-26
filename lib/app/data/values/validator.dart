@@ -149,17 +149,10 @@ class Validator {
 
   /// used for Contact and support validator.
   bool contactAndSupportValidator({
-    required String email,
     required String subject,
     required String message,
   }) {
-    if (email.isEmpty) {
-      error = TranslationKeys.pleaseEnterYourEmail.tr;
-      return false;
-    } else if (!isValidEmail(email)) {
-      error = TranslationKeys.pleaseEnterValidEmail.tr;
-      return false;
-    } else if (subject.isEmpty) {
+    if (subject.isEmpty) {
       error = TranslationKeys.pleaseEnterSubject.tr;
       return false;
     } else if (message.isEmpty) {

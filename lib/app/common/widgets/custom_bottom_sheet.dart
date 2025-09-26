@@ -53,8 +53,8 @@ class CustomBottomSheet extends StatelessWidget {
               ),
               child: SvgPicture.asset(
                 svgPath,
-                height: Dimens.eighty,
-                width: Dimens.eighty,
+                height: Dimens.seventy,
+                width: Dimens.seventy,
               ),
             ),
             Dimens.boxH34,
@@ -92,7 +92,7 @@ class CustomBottomSheet extends StatelessWidget {
                 ),
                 Expanded(
                   child: CustomButton(
-                    buttonTitle: actionButtonTitle ,
+                    buttonTitle: actionButtonTitle,
                     onTapButton: onTapSuccess,
                   ),
                 ),

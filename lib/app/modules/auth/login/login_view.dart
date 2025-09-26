@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_binding.dart';
 import 'package:Gate01/app/modules/auth/forgot_password/forgot_password_controller.dart';
 import 'package:flutter/gestures.dart';
@@ -205,6 +207,7 @@ class LogInView extends GetView<LogInController> {
                           assetImage: Assets.insta,
                           onTap: () {},
                         ),
+                      if(Platform.isIOS)
                         CustomSocialView(
                           assetImage: Assets.apple,
                           onTap: () {},

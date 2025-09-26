@@ -1,9 +1,10 @@
 import 'dart:ui';
 
-
+import 'package:Gate01/app/data/values/constants.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_de.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_en.dart';
 import 'package:Gate01/app/data/values/internationalization/translation_fr.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:get/get.dart';
 
 import '../assets.dart';
@@ -17,9 +18,8 @@ class AppTranslations extends Translations {
     Locale('de', 'DE'),
   ];
 
-   static LanguageModel defaultLanguage = AppTranslations.languageList.firstWhere(
-    (element) => element.label == 'English',
-  );
+  static LanguageModel defaultLanguage = AppTranslations.languageList
+      .firstWhere((element) => element.code == 'en');
 
   /// language list.
   static final List<LanguageModel> languageList = [
@@ -31,6 +31,7 @@ class AppTranslations extends Translations {
   /// used to update the language code .
   static void changeLanguage({required String languageCode}) {
     Get.updateLocale(Locale(languageCode));
+    LocalStorage.instance.write(keyName: Constants.selectedLanguage);
   }
 
   @override

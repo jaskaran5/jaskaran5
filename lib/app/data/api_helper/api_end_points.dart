@@ -1,6 +1,7 @@
 abstract class ApiEndPoints {
   static final String baseUrl = "https://manish.parastechnologies.in/gate01/";
   static final String apiUrl = "${baseUrl}api/v1/";
+  static final String imageBaseUrl = "${baseUrl}storage/app/public/users/";
   static final String register = "users/register";
   static final String login = "users/login";
   static final String forgotPassword = "users/forgot/password/mail";
@@ -11,4 +12,11 @@ abstract class ApiEndPoints {
   static final String deleteAccount = "users/account/delete";
   static final String createProfile = "users/profile/create";
   static final String editProfile = "users/profile/update";
+  static final String getProfile = "users/detail";
+  static final String changePassword = "users/password/change";
+  static final String termsAndConditionUrl = "${baseUrl}terms";
+  static final String privacyUrl = "${baseUrl}privacy";
+  static final String changeNotification = "users/notification/change";
+  static final String contactUS = "home/contactus";
+  static final String changeLanguage = "users/language/change";
 }

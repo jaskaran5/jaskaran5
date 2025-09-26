@@ -1,6 +1,7 @@
 import 'package:Gate01/app/data/api_helper/api_end_points.dart';
 import 'package:Gate01/app/data/api_helper/api_helper.dart';
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/models/profile_model.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/data/values/validator.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
@@ -49,7 +50,7 @@ class CreateProfileController extends GetxController {
   void createEditProfile({required bool isFromEdit}) async {
     try {
       final body = FormData({
-        "image": image.value.isEmpty
+        "image": image.value.isEmpty || image.value.contains('https')
             ? null
             : MultipartFile(image.value, filename: image.value.split('/').last),
         "firstName": firstName.text.trim(),
@@ -71,7 +72,11 @@ class CreateProfileController extends GetxController {
             (response) {
               if (response.success == true) {
                 if (isFromEdit) {
-                  Get.back();
+                  Get.back(result: true);
+                  Utils.toastMessage(
+                    message: response.message ?? '',
+                    isError: false,
+                  );
                 } else {
                   Get.toNamed(Routes.choosePlanView);
                 }
@@ -84,6 +89,23 @@ class CreateProfileController extends GetxController {
     } catch (e, s) {
       debugPrint('createEditProfile error :${e.toString()} line $s');
       Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// used to store the edit profile data .
+  void storeEditValues({ProfileModel? model}) {
+    if (model != null) {
+      image.value = '${ApiEndPoints.imageBaseUrl}${model.userProfile}';
+      firstName.text = model.firstName ?? '';
+      lastName.text = model.lastName ?? '';
+      aboutMe.text = model.about ?? '';
+      mobileNumber.text = model.phoneNumber ?? '';
+      selectedGender.value = model.gender?.capitalizeFirst ?? '';
+      selectedLocation.value = LocationModel(
+        lat: model.latitude ?? '',
+        long: model.longitude ?? '',
+        fullAddress: model.address ?? '',
+      );
     }
   }
 }

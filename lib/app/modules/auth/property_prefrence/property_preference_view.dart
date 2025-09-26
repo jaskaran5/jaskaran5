@@ -310,7 +310,7 @@ class PropertyPreferenceView extends StatelessWidget {
                 padding: Dimens.edgeInsets20,
                 child: CustomButton(
                   onTapButton: () {
-                    Get.to(
+                    Get.to(()=>
                       CommonSuccessView(
                         successSvgPath: Assets.profileCompleted,
                         title: TranslationKeys.profileCompleted.tr,

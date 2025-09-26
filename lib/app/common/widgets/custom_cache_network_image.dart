@@ -53,24 +53,8 @@ class CustomCacheNetworkImage extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           )
-        : isSvg != null
-        ? ClipRRect(
-            borderRadius:
-                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
-            child: SvgPicture.asset(img, width: size, height: size),
-          )
-        : isFile != null
-        ? ClipRRect(
-            borderRadius:
-                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
-            child: Image.file(
-              File(img),
-              height: height ?? size,
-              width: width ?? size,
-              fit: BoxFit.cover,
-            ),
-          )
-        : CachedNetworkImage(
+        : img.contains('https')
+        ? CachedNetworkImage(
             imageUrl: img,
             height: height ?? size,
             width: width ?? size,
@@ -127,6 +111,24 @@ class CustomCacheNetworkImage extends StatelessWidget {
                 width: Dimens.seventy,
               ),
             ),
-          );
+          )
+        : isSvg != null
+        ? ClipRRect(
+            borderRadius:
+                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
+            child: SvgPicture.asset(img, width: size, height: size),
+          )
+        : isFile != null
+        ? ClipRRect(
+            borderRadius:
+                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
+            child: Image.file(
+              File(img),
+              height: height ?? size,
+              width: width ?? size,
+              fit: BoxFit.cover,
+            ),
+          )
+        : Dimens.box0;
   }
 }

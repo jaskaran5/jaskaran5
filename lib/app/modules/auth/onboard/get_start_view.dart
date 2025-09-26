@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:Gate01/app/common/widgets/common_web_view.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -98,26 +101,28 @@ class GetStartView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Dimens.boxH20,
-                  CustomButton(
-                    onTapButton: () {},
-                    backgroundColor: AppColors.colorWhite.withValues(
-                      alpha: .08,
+                  if (Platform.isIOS) ...[
+                    Dimens.boxH20,
+                    CustomButton(
+                      onTapButton: () {},
+                      backgroundColor: AppColors.colorWhite.withValues(
+                        alpha: .08,
+                      ),
+                      borderColor: AppColors.colorWhite.withValues(alpha: .08),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Dimens.ten,
+                        children: [
+                          SvgPicture.asset(Assets.apple),
+                          AppText(
+                            text: TranslationKeys.continueWithApple.tr,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.colorWhite,
+                          ),
+                        ],
+                      ),
                     ),
-                    borderColor: AppColors.colorWhite.withValues(alpha: .08),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: Dimens.ten,
-                      children: [
-                        SvgPicture.asset(Assets.apple),
-                        AppText(
-                          text: TranslationKeys.continueWithApple.tr,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.colorWhite,
-                        ),
-                      ],
-                    ),
-                  ),
+                  ],
                   Dimens.boxH34,
                   Center(
                     child: AppText(
@@ -137,7 +142,15 @@ class GetStartView extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       text: TextSpan(
                         text: TranslationKeys.termsAndCondition.tr,
-                        recognizer: TapGestureRecognizer()..onTap = () {},
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () {
+                            Get.to(
+                              () => CommonWebView(
+                                appBarTitle:
+                                    TranslationKeys.termsAndCondition.tr,
+                              ),
+                            );
+                          },
                         style: TextStyle(
                           fontFamily: Constants.primaryFontFamily,
                           fontWeight: FontWeight.w600,
@@ -156,7 +169,15 @@ class GetStartView extends StatelessWidget {
                           ),
                           TextSpan(
                             text: TranslationKeys.privacyPolicies.tr,
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.to(
+                                  () => CommonWebView(
+                                    appBarTitle:
+                                        TranslationKeys.privacyPolicies.tr,
+                                  ),
+                                );
+                              },
                           ),
                         ],
                       ),

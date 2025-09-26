@@ -50,6 +50,7 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     Utils.appBottomSheet(
                       backGroundColor: Colors.transparent,
                       shoShadow: false,
+                      isDismissible: false,
                       content: CameraBottomSheetView(
                         onGetImage: (value) {
                           controller.image.value = value?.path ?? '';
@@ -64,9 +65,7 @@ class CreateProfileView extends GetView<CreateProfileController> {
                           : controller.image.value,
                       size: Dimens.hundredFourteen,
                       isSvg: controller.image.value.isEmpty ? true : null,
-                      isFile:
-                          controller.image.value.isNotEmpty &&
-                          !controller.image.value.contains('https'),
+                      isFile: controller.image.value.isNotEmpty,
                       imageRadius: Dimens.hundredFourteen,
                     );
                   }),

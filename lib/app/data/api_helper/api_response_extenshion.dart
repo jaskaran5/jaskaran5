@@ -1,4 +1,5 @@
 import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:get/get.dart';
 
 import '../values/utils.dart';
@@ -33,6 +34,11 @@ extension FutureExt<T> on Future<Response<T?>> {
           onResponse(response);
         } else {
           if (onError != null) {
+            /// this is for when token is expired or not token.
+            if (value.statusText?.toLowerCase() == 'unauthorized' &&
+                value.statusCode == 401) {
+              Get.offAllNamed(Routes.loginView);
+            }
             onError(response.message);
           }
         }

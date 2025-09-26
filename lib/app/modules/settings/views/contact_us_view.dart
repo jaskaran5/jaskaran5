@@ -26,24 +26,6 @@ class ContactUsView extends GetView<SettingController> {
               spacing: Dimens.twentyFour,
               children: [
                 AppTextField(
-                  controller: controller.email,
-                  maxLines: 1,
-                  maxLength: 70,
-                  text: TranslationKeys.emailAddress.tr,
-                  prefixIcon: Padding(
-                    padding: Dimens.edgeInsets14,
-                    child: SvgPicture.asset(
-                      Assets.sms,
-                      height: Dimens.twentyFour,
-                      width: Dimens.twentyFour,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.colorA2A2A2,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
-                ),
-                AppTextField(
                   controller: controller.subject,
                   text: TranslationKeys.subject.tr,
                   maxLength: 70,

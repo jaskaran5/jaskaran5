@@ -87,14 +87,7 @@ class ForgotPasswordController extends GetxController {
       confirmPass: confirmPassword.text.trim(),
     );
     if (isValid) {
-      Get.to(
-        CommonSuccessView(
-          successSvgPath: Assets.privacySuccess,
-          title: TranslationKeys.passwordChanged.tr,
-          subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
-          redirectionViewPath: '',
-        ),
-      );
+      changePasswordApi();
     } else {
       Utils.toastMessage(message: Validator.instance.error);
     }
@@ -214,6 +207,38 @@ class ForgotPasswordController extends GetxController {
           );
     } catch (e) {
       debugPrint('resetPasswordApi exception:$e');
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// Change password  api .
+  Future<void> changePasswordApi() async {
+    try {
+      var body = {
+        "oldPassword": oldPassword.text.trim(),
+        'password': confirmPassword.text.trim(),
+      };
+      apiHelper
+          .postApi(ApiEndPoints.changePassword, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                Get.to(()=>
+                  CommonSuccessView(
+                    successSvgPath: Assets.privacySuccess,
+                    title: TranslationKeys.passwordChanged.tr,
+                    subtitle: TranslationKeys.yourPasswordIsSuccess.tr,
+                    redirectionViewPath: '',
+                  ),
+                );
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e) {
+      debugPrint('changePasswordApi exception:$e');
       Utils.toastMessage(message: e.toString());
     }
   }

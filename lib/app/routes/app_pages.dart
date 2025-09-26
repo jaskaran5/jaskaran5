@@ -96,7 +96,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.createProfileView,
       page: () => const CreateProfileView(),
-      binding: CreteProfileBinding(),
+      binding: CreateProfileBinding(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),
@@ -122,7 +122,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.dashBoardView,
       page: () => const DashboardView(),
-      binding: DashBoardBindings(),
+      bindings: [DashBoardBindings(), SettingBindings()],
       transition: transition,
       transitionDuration: transitionDuration,
     ),
@@ -148,7 +148,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.changeLanguageView,
       page: () => ChangeLanguageView(),
-      binding: SettingBindings(),
+      binding: OnBoardBinding(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),

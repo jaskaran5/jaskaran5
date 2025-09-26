@@ -5,4 +5,5 @@ abstract class Constants {
   static const String rememberMe = 'rememberMe';
   static const String authToken = 'authToken';
   static const String googleApiKey = 'AIzaSyDxP_8ZSgzybXt_roOfHysKruEuoJkezsw';
+  static const String selectedLanguage = 'selectedLanguage';
 }
