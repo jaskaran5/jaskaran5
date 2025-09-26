@@ -181,7 +181,6 @@ class OnBoardView extends GetView<OnBoardController> {
                                   onTap: () {
                                     controller.selectedLanguage.value = lang;
                                     controller.showLanguageList.value = false;
-                                    // controller.changeLanguage();
                                     AppTranslations.changeLanguage(
                                       languageCode: lang.code,
                                     );

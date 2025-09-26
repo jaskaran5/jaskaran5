@@ -42,11 +42,13 @@ class LogInController extends GetxController {
   /// log In api
   Future<void> loInApi() async {
     try {
+     final selectedLang= LocalStorage.instance.getValue<String?>(keyName: Constants.selectedLanguage);
       var body = {
         "email": email.text.trim(),
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
+        "language":selectedLang ?? 'en',
       };
       apiHelper
           .postApi(ApiEndPoints.login, body)

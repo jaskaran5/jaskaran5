@@ -31,7 +31,7 @@ class AppTranslations extends Translations {
   /// used to update the language code .
   static void changeLanguage({required String languageCode}) {
     Get.updateLocale(Locale(languageCode));
-    LocalStorage.instance.write(keyName: Constants.selectedLanguage);
+    LocalStorage.instance.write(keyName: Constants.selectedLanguage,value: languageCode);
   }
 
   @override

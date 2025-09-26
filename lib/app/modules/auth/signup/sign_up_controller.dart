@@ -36,11 +36,15 @@ class SignUpController extends GetxController {
   /// signup api
   Future<void> signUpApi() async {
     try {
+      final selectedLang = LocalStorage.instance.getValue<String?>(
+        keyName: Constants.selectedLanguage,
+      );
       var body = {
         "email": email.text.trim(),
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
+        "language": selectedLang ?? 'en',
       };
       LocalStorage.instance.removeValue(keyName: Constants.authToken);
       apiHelper
