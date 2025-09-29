@@ -1,5 +1,13 @@
+import 'package:Gate01/app/data/values/styles/app_colors.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
+import 'package:Gate01/app/data/values/utils.dart';
+import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart';
+
+import '../../../common/widgets/app_text.dart';
+import '../internationalization/translation_keys.dart';
 
 class LocationServices {
   LocationServices._();
@@ -20,7 +28,7 @@ class LocationServices {
   }
 
   /// Requests location permission and returns true if permission is granted.
-  Future<bool> getLocationPermissionStatus() async {
+  static Future<bool> getLocationPermissionStatus() async {
     try {
       final permissionStatus = await Geolocator.requestPermission();
       return permissionStatus == LocationPermission.whileInUse ||
@@ -31,14 +39,14 @@ class LocationServices {
   }
 
   /// Returns a human-readable address of the current location.
-  Future<Position?> getCurrentLocation() async {
+  static Future<Position?> getCurrentLocation() async {
     try {
       final hasPermission = await getLocationPermissionStatus();
       if (!hasPermission) return null;
 
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.bestForNavigation,
+          accuracy: LocationAccuracy.high,
         ),
       );
 
@@ -99,6 +107,146 @@ class LocationServices {
     } catch (e) {
       return null;
     }
+  }
+
+  /// show the location dialog
+  static Future<Position?> locationDialog() async {
+    final Position? data = await Get.dialog<Position?>(
+      AlertDialog(
+        alignment: Alignment.bottomCenter,
+        contentPadding: Dimens.edgeInsets0,
+        backgroundColor: AppColors.color313136,
+        shape: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(Dimens.fifteen),
+        ),
+        content: Container(
+          decoration: BoxDecoration(
+            color: AppColors.color313136,
+            borderRadius: BorderRadius.circular(Dimens.fifteen),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Dimens.boxH32,
+              Icon(
+                Icons.location_on_rounded,
+                size: Dimens.twentyFour,
+                color: AppColors.colorWhite,
+              ),
+              Padding(
+                padding: Dimens.edgeInsets20,
+                child: AppText(
+                  text:
+                      'Allow LocationAccessDemo to access your lcx:ation while you are using the app?',
+                  fontSize: Dimens.eighteen,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Dimens.boxH32,
+              Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
+
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: Padding(
+                  padding: Dimens.edgeInsets20,
+                  child: AppText(
+                    text: TranslationKeys.doNotAllow.tr,
+                    fontSize: Dimens.sixteen,
+                    fontWeight: FontWeight.w600,
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+              Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
+              GestureDetector(
+                onTap: () async {
+                  Utils.loadingDialog(); //
+                  final value = await getCurrentLocation();
+
+                  Get.back(result: value);
+                },
+                child: Padding(
+                  padding: Dimens.edgeInsets20,
+                  child: AppText(
+                    text: TranslationKeys.allow.tr,
+                    fontSize: Dimens.sixteen,
+                    fontWeight: FontWeight.w600,
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    debugPrint('Location dialog position:${data?.longitude}');
+    return data;
+  }
+
+  String mapStyleJson() {
+    return '''
+[
+  {
+    "elementType": "geometry",
+    "stylers": [{"color": "#1c1c1c"}]
+  },
+  {
+    "elementType": "labels.icon",
+    "stylers": [{"visibility": "off"}]
+  },
+  {
+    "elementType": "labels.text.fill",
+    "stylers": [{"color": "#9e9e9e"}]
+  },
+  {
+    "elementType": "labels.text.stroke",
+    "stylers": [{"color": "#1c1c1c"}]
+  },
+  {
+    "featureType": "administrative",
+    "elementType": "geometry",
+    "stylers": [{"color": "#666666"}]
+  },
+  {
+    "featureType": "poi",
+    "elementType": "geometry",
+    "stylers": [{"color": "#2e2e2e"}]
+  },
+  {
+    "featureType": "poi.park",
+    "elementType": "geometry",
+    "stylers": [{"color": "#263c3f"}]
+  },
+  {
+    "featureType": "road",
+    "elementType": "geometry",
+    "stylers": [{"color": "#2b2b2b"}]
+  },
+  {
+    "featureType": "road",
+    "elementType": "labels.text.fill",
+    "stylers": [{"color": "#8a8a8a"}]
+  },
+  {
+    "featureType": "road.highway",
+    "elementType": "geometry",
+    "stylers": [{"color": "#3c3c3c"}]
+  },
+  {
+    "featureType": "transit",
+    "elementType": "geometry",
+    "stylers": [{"color": "#3a3a3a"}]
+  },
+  {
+    "featureType": "water",
+    "elementType": "geometry",
+    "stylers": [{"color": "#121212"}]
+  }
+]
+''';
   }
 
   /// used to get the routes distance.

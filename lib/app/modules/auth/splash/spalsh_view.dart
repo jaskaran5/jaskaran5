@@ -66,7 +66,7 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
   /// used for the navigation
   void navigateToScreen() async {
     Future.delayed(Duration(seconds: 4), () {
-      Get.offAllNamed(Routes.onBoardView);
+      Get.offAllNamed(Routes.dashBoardView);
     });
   }
 

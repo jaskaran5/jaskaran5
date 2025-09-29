@@ -139,4 +139,6 @@ var en = <String, String>{
   TranslationKeys.male: 'Male',
   TranslationKeys.female: 'Female',
   TranslationKeys.other: 'Other',
+  TranslationKeys.doNotAllow: 'Don’t Allow',
+  TranslationKeys.allow: 'Allow',
 };

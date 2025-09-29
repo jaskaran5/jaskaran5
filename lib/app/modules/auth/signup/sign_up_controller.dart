@@ -8,6 +8,7 @@ import 'package:Gate01/app/data/values/validator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
+import '../../../data/values/internationalization/translation.dart';
 import '../../../routes/app_pages.dart';
 
 class SignUpController extends GetxController {
@@ -36,15 +37,13 @@ class SignUpController extends GetxController {
   /// signup api
   Future<void> signUpApi() async {
     try {
-      final selectedLang = LocalStorage.instance.getValue<String?>(
-        keyName: Constants.selectedLanguage,
-      );
+      final selectedLang = AppTranslations.getSelectedLanguage();
       var body = {
         "email": email.text.trim(),
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
-        "language": selectedLang ?? 'en',
+        "language": selectedLang?.code ?? 'en',
       };
       LocalStorage.instance.removeValue(keyName: Constants.authToken);
       apiHelper

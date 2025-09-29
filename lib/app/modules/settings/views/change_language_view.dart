@@ -29,8 +29,7 @@ class ChangeLanguageView extends GetView<OnBoardController> {
                   (e) => Obx(() {
                     return GestureDetector(
                       onTap: () {
-                        controller.selectedLanguage.value = e;
-                        AppTranslations.changeLanguage(languageCode: e.code);
+                        controller.changeLanguage(selectedLangCode: e.code);
                       },
                       child: item(
                         title: e.label,

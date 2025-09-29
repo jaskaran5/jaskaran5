@@ -51,6 +51,8 @@ dependencies:
   image_cropper: ^11.0.0
   image_picker: ^1.2.0
   webview_flutter: ^4.13.0
+  google_maps_flutter: ^2.13.1
+  widget_to_marker: ^1.0.6
 
 
 dev_dependencies:

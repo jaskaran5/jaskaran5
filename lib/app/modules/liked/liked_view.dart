@@ -18,34 +18,37 @@ class LikedView extends StatelessWidget {
         showBackButton: false,
         toolbarHeight: Dimens.sixty,
       ),
-      body: Container(
-        decoration: BoxDecoration(
-          color: AppColors.color121214,
-          borderRadius: BorderRadius.only(
-            topRight: Radius.circular(Dimens.thirtyTwo),
-            topLeft: Radius.circular(Dimens.thirtyTwo),
-          ),
-        ),
-        child: Padding(
-          padding: Dimens.edgeInsets20,
-          child: ListView.builder(
-            padding: Dimens.edgeInsets0.copyWith(
-              top: Dimens.twentyFour,
-              bottom: Dimens.fifty,
+      body: PopScope(
+        canPop: false,
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.color121214,
+            borderRadius: BorderRadius.only(
+              topRight: Radius.circular(Dimens.thirtyTwo),
+              topLeft: Radius.circular(Dimens.thirtyTwo),
             ),
-            itemCount: 10,
-            physics: AlwaysScrollableScrollPhysics(),
-            itemBuilder: (context, index) => Padding(
-              padding: Dimens.edgeInsets0.copyWith(bottom: Dimens.eighteen),
-              child: CustomPropertyTile(
-                imageUrl:
-                    'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                title: 'The east apartment',
-                subTitle: '4517 Washington Ave. Manchester',
-                price: '\$150',
-                priceType: 'sqft',
-                isLiked: true,
-                onTapLike: () {},
+          ),
+          child: Padding(
+            padding: Dimens.edgeInsets20,
+            child: ListView.builder(
+              padding: Dimens.edgeInsets0.copyWith(
+                top: Dimens.twentyFour,
+                bottom: Dimens.fifty,
+              ),
+              itemCount: 10,
+              physics: AlwaysScrollableScrollPhysics(),
+              itemBuilder: (context, index) => Padding(
+                padding: Dimens.edgeInsets0.copyWith(bottom: Dimens.eighteen),
+                child: CustomPropertyTile(
+                  imageUrl:
+                      'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
+                  title: 'The east apartment',
+                  subTitle: '4517 Washington Ave. Manchester',
+                  price: '\$150',
+                  priceType: 'sqft',
+                  isLiked: true,
+                  onTapLike: () {},
+                ),
               ),
             ),
           ),

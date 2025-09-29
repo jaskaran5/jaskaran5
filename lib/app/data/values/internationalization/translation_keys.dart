@@ -133,4 +133,6 @@ class TranslationKeys {
   static const String male = 'male';
   static const String female = 'female';
   static const String other = 'other';
+  static const String doNotAllow = 'doNotAllow';
+  static const String allow = 'allow';
 }

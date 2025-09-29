@@ -7,9 +7,7 @@ import 'package:Gate01/app/data/values/utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 
-import '../../../data/values/constants.dart';
 import '../../../data/values/internationalization/language_model.dart';
-import '../../../data/values/local_storage.dart' show LocalStorage;
 
 class OnBoardController extends GetxController {
   ApiHelper apiHelper = ApiHelper.to;
@@ -23,16 +21,24 @@ class OnBoardController extends GetxController {
   RxBool showLanguageList = false.obs;
 
   /// api to change the language
-  Future<void> changeLanguage() async {
+  Future<void> changeLanguage({required String selectedLangCode}) async {
     try {
-      final body = {"language": selectedLanguage.value.code};
+      final body = {"language": selectedLangCode};
       apiHelper
           .postApi(ApiEndPoints.changeLanguage, body)
           .apiResponse(
-            showLoading: false,
+            showLoading: true,
             (response) {
               if (response.success == true) {
-                print('data:${response.data}');
+                AppTranslations.changeLanguage(languageCode: selectedLangCode);
+                final language = AppTranslations.getSelectedLanguage();
+                if (language != null) {
+                  selectedLanguage.value = language;
+                }
+                Utils.toastMessage(
+                  message: response.message ?? '',
+                  isError: false,
+                );
               }
             },
             onError: (error) {
@@ -50,15 +56,9 @@ class OnBoardController extends GetxController {
   @override
   void onInit() {
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-      final selectedLang = LocalStorage.instance.getValue<String?>(
-        keyName: Constants.selectedLanguage,
-      );
+      final selectedLang = AppTranslations.getSelectedLanguage();
       if (selectedLang != null) {
-        final value = AppTranslations.languageList.firstWhere(
-          (element) => element.code == selectedLang,
-        );
-
-        selectedLanguage.value = value;
+        selectedLanguage.value = selectedLang;
       }
     });
     super.onInit();

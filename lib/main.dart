@@ -62,7 +62,9 @@ class MyApp extends StatelessWidget {
             initialBinding: ApiBindings(),
             translationsKeys: AppTranslations().keys,
             translations: AppTranslations(),
-            locale: AppTranslations.listOfLocales[0],
+            locale:
+                AppTranslations.getSelectedLocal() ??
+                AppTranslations.listOfLocales[0],
             fallbackLocale: AppTranslations.listOfLocales[0],
             supportedLocales: AppTranslations.listOfLocales,
             localizationsDelegates: [

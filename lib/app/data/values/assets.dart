@@ -13,6 +13,7 @@ class Assets {
   static const String card = 'assets/icons/card.svg';
   static const String changePass = 'assets/icons/change_pass.svg';
   static const String check = 'assets/icons/check.svg';
+  static const String defaultMap = 'assets/icons/default_map.svg';
   static const String deleteAccount = 'assets/icons/delete_account.svg';
   static const String document = 'assets/icons/document.svg';
   static const String eye = 'assets/icons/eye.svg';
@@ -36,6 +37,7 @@ class Assets {
   static const String login = 'assets/images/login.png';
   static const String logout = 'assets/icons/logout.svg';
   static const String map = 'assets/icons/map.svg';
+  static const String mapSvg = 'assets/icons/map_svg.svg';
   static const String message = 'assets/icons/message.svg';
   static const String messageSuccess = 'assets/icons/message_success.svg';
   static const String notification = 'assets/icons/notification.svg';

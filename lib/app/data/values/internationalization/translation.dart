@@ -18,9 +18,6 @@ class AppTranslations extends Translations {
     Locale('de', 'DE'),
   ];
 
-  static LanguageModel defaultLanguage = AppTranslations.languageList
-      .firstWhere((element) => element.code == 'en');
-
   /// language list.
   static final List<LanguageModel> languageList = [
     LanguageModel(flag: Assets.flagFrance, label: 'French', code: 'fr'),
@@ -31,7 +28,37 @@ class AppTranslations extends Translations {
   /// used to update the language code .
   static void changeLanguage({required String languageCode}) {
     Get.updateLocale(Locale(languageCode));
-    LocalStorage.instance.write(keyName: Constants.selectedLanguage,value: languageCode);
+    LocalStorage.instance.write(
+      keyName: Constants.selectedLanguage,
+      value: languageCode,
+    );
+  }
+
+  /// used to get the language.
+  static LanguageModel? getSelectedLanguage() {
+    final selectedLang = LocalStorage.instance.getValue<String?>(
+      keyName: Constants.selectedLanguage,
+    );
+    return languageList.firstWhereOrNull(
+      (element) => element.code == selectedLang,
+    );
+  }
+
+  /// used to get the local.
+  static Locale? getSelectedLocal() {
+    final selectedLang = LocalStorage.instance.getValue<String?>(
+      keyName: Constants.selectedLanguage,
+    );
+    if (selectedLang != null) {
+      if (selectedLang.toLowerCase() == 'en') {
+        return Locale('en', 'US');
+      } else if (selectedLang.toLowerCase() == 'fr') {
+        return Locale('fr', 'FR');
+      } else if (selectedLang.toLowerCase() == 'de') {
+        return Locale('de', 'DE');
+      }
+    }
+    return null;
   }
 
   @override

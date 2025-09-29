@@ -53,7 +53,7 @@ class CustomCacheNetworkImage extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           )
-        : img.contains('https')
+        : img.contains('https')||img.contains('http')
         ? CachedNetworkImage(
             imageUrl: img,
             height: height ?? size,

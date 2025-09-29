@@ -1,6 +1,7 @@
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
 import 'package:Gate01/app/data/models/login_model.dart';
 import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/internationalization/translation.dart';
 import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -42,13 +43,13 @@ class LogInController extends GetxController {
   /// log In api
   Future<void> loInApi() async {
     try {
-     final selectedLang= LocalStorage.instance.getValue<String?>(keyName: Constants.selectedLanguage);
+     final selectedLang= AppTranslations.getSelectedLanguage();
       var body = {
         "email": email.text.trim(),
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
-        "language":selectedLang ?? 'en',
+        "language":selectedLang?.code ?? 'en',
       };
       apiHelper
           .postApi(ApiEndPoints.login, body)
