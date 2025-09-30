@@ -14,7 +14,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 import '../../data/api_helper/api_end_points.dart';
-import '../../data/values/location_services/location_services.dart' show LocationServices;
+import '../../data/values/location_services/location_services.dart'
+    show LocationServices;
 import '../../data/values/utils.dart';
 
 class DashBoardController extends GetxController {
@@ -136,17 +137,17 @@ class DashBoardController extends GetxController {
     {
       "latLng": LatLng(30.70699, 76.691372), // Sector 74, Mohali
       "imageUrl":
-          "https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-118143566.jpg",
+          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
     },
     {
       "latLng": LatLng(30.70894, 76.68755), // Sector 74, Mohali
       "imageUrl":
-          "https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-118143566.jpg",
+          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
     },
     {
       "latLng": LatLng(30.7099062, 76.704571), // Sector 74A, Mohali
       "imageUrl":
-          "https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-118143566.jpg",
+          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
     },
     {
       "latLng": LatLng(
@@ -154,7 +155,7 @@ class DashBoardController extends GetxController {
         76.701648,
       ), // Phase 7, Industrial Area, Mohali
       "imageUrl":
-          "https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-118143566.jpg",
+          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
     },
   ];
 

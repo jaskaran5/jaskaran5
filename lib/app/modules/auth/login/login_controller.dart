@@ -43,13 +43,13 @@ class LogInController extends GetxController {
   /// log In api
   Future<void> loInApi() async {
     try {
-     final selectedLang= AppTranslations.getSelectedLanguage();
+      final selectedLang = AppTranslations.getSelectedLanguage();
       var body = {
         "email": email.text.trim(),
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
-        "language":selectedLang?.code ?? 'en',
+        "language": selectedLang?.code ?? 'en',
       };
       apiHelper
           .postApi(ApiEndPoints.login, body)
@@ -68,9 +68,14 @@ class LogInController extends GetxController {
                   if (result.isProfile == 1) {
                     Get.toNamed(Routes.createProfileView);
                   } else if (result.isProfile == 2) {
-                    Get.toNamed(Routes.choosePlanView);
+                    LocalStorage.instance.write(
+                      keyName: Constants.isLogin,
+                      value: true,
+                    );
+                    Get.offAllNamed(Routes.dashBoardView);
+                    // Get.toNamed(Routes.choosePlanView);
                   } else {
-                    Get.toNamed(Routes.propertyPreferenceView);
+                    // Get.toNamed(Routes.propertyPreferenceView);
                   }
                 }
               }

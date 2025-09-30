@@ -1,6 +1,7 @@
 import 'package:Gate01/app/data/api_helper/api_end_points.dart';
 import 'package:Gate01/app/data/api_helper/api_helper.dart';
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
+import 'package:Gate01/app/data/values/constants.dart';
 
 import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
@@ -78,6 +79,7 @@ class SettingController extends GetxController {
           .apiResponse(
             (response) {
               if (response.success == true) {
+                LocalStorage.instance.removeValue(keyName: Constants.isLogin);
                 Get.offAllNamed(Routes.loginView);
               }
             },

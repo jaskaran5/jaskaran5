@@ -1,3 +1,4 @@
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:Gate01/app/common/widgets/app_text.dart';
@@ -66,7 +67,14 @@ class _SplashViewState extends State<SplashView> with TickerProviderStateMixin {
   /// used for the navigation
   void navigateToScreen() async {
     Future.delayed(Duration(seconds: 4), () {
-      Get.offAllNamed(Routes.dashBoardView);
+      final isLogin = LocalStorage.instance.getValue<bool?>(
+        keyName: Constants.isLogin,
+      );
+      if (isLogin != null && isLogin == true) {
+        Get.offAllNamed(Routes.dashBoardView);
+      } else {
+        Get.offAllNamed(Routes.onBoardView);
+      }
     });
   }
 

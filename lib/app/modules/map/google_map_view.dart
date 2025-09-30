@@ -165,7 +165,7 @@ class GoogleMapView extends StatelessWidget {
                                 ) ??
                                 0.0,
                           ),
-                      zoom: Dimens.fifteen,
+                      zoom: Dimens.eleven,
                     ),
                     onMapCreated: (controller) {
                       dashBoardController.update(['mapView']);

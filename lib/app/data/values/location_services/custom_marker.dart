@@ -26,7 +26,7 @@ class CustomMarker extends StatelessWidget {
           ),
           if (isSelected)
             Positioned(
-              top: Dimens.eight,
+              top: Dimens.seven,
               child: CustomCacheNetworkImage(
                 img: image,
                 imageRadius: Dimens.fifty,

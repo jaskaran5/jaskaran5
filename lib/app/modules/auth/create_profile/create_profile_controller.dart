@@ -2,6 +2,8 @@ import 'package:Gate01/app/data/api_helper/api_end_points.dart';
 import 'package:Gate01/app/data/api_helper/api_helper.dart';
 import 'package:Gate01/app/data/api_helper/api_response_extenshion.dart';
 import 'package:Gate01/app/data/models/profile_model.dart';
+import 'package:Gate01/app/data/values/constants.dart';
+import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/data/values/validator.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
@@ -78,6 +80,7 @@ class CreateProfileController extends GetxController {
                     isError: false,
                   );
                 } else {
+                  LocalStorage.instance.write(keyName: Constants.isLogin,value: true);
                   Get.toNamed(Routes.choosePlanView);
                 }
               }
