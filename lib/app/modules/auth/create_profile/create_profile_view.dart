@@ -20,6 +20,7 @@ import 'package:Gate01/app/modules/auth/create_profile/create_profile_controller
 import 'package:get/get.dart';
 
 import '../../../common/widgets/custom_cache_network_image.dart';
+import '../../../data/values/location_services/location_services.dart';
 
 class CreateProfileView extends GetView<CreateProfileController> {
   const CreateProfileView({super.key});
@@ -40,6 +41,7 @@ class CreateProfileView extends GetView<CreateProfileController> {
       ),
       body: SafeArea(
         child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
           child: Padding(
             padding: Dimens.edgeInsets24,
             child: Column(
@@ -71,10 +73,24 @@ class CreateProfileView extends GetView<CreateProfileController> {
                   }),
                 ),
                 Dimens.boxH10,
-                AppText(
-                  text: TranslationKeys.uploadImage.tr,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.colorD6FF41,
+                GestureDetector(
+                  onTap: () {
+                    Utils.appBottomSheet(
+                      backGroundColor: Colors.transparent,
+                      shoShadow: false,
+                      isDismissible: false,
+                      content: CameraBottomSheetView(
+                        onGetImage: (value) {
+                          controller.image.value = value?.path ?? '';
+                        },
+                      ),
+                    );
+                  },
+                  child: AppText(
+                    text: TranslationKeys.uploadImage.tr,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.colorD6FF41,
+                  ),
                 ),
                 Dimens.boxH28,
                 Column(
@@ -124,33 +140,43 @@ class CreateProfileView extends GetView<CreateProfileController> {
                       selectedCountry: controller.selectedCountry,
                       phoneNumberController: controller.mobileNumber,
                     ),
-                    SearchLocationCommonField(
-                      controller: TextEditingController(
-                        text:
-                            controller.selectedLocation.value?.fullAddress ??
-                            '',
-                      ),
-                      hintText: TranslationKeys.location.tr,
-                      onSelect: (locationModel) {
-                        controller.selectedLocation.value = locationModel;
-                      },
-                      prefixIcon: Padding(
-                        padding: Dimens.edgeInsets14,
-                        child: SvgPicture.asset(
-                          Assets.location,
-                          height: Dimens.twentyFour,
-                          width: Dimens.twentyFour,
+                    Obx(() {
+                      return SearchLocationCommonField(
+                        controller: TextEditingController(
+                          text:
+                              controller.selectedLocation.value?.fullAddress ??
+                              '',
                         ),
-                      ),
-                      suffixIcon: Padding(
-                        padding: Dimens.edgeInsets14,
-                        child: SvgPicture.asset(
-                          Assets.gps,
-                          height: Dimens.twentyFour,
-                          width: Dimens.twentyFour,
+                        hintText: TranslationKeys.location.tr,
+                        onSelect: (locationModel) {
+                          controller.selectedLocation.value = locationModel;
+                        },
+                        prefixIcon: Padding(
+                          padding: Dimens.edgeInsets14,
+                          child: SvgPicture.asset(
+                            Assets.location,
+                            height: Dimens.twentyFour,
+                            width: Dimens.twentyFour,
+                          ),
                         ),
-                      ),
-                    ),
+                        suffixIcon: GestureDetector(
+                          onTap: () async {
+                            final result = await LocationServices.instance
+                                .fetchCurrentLocationAndAddress();
+
+                            controller.selectedLocation.value = result;
+                          },
+                          child: Padding(
+                            padding: Dimens.edgeInsets14,
+                            child: SvgPicture.asset(
+                              Assets.gps,
+                              height: Dimens.twentyFour,
+                              width: Dimens.twentyFour,
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
                     Obx(() {
                       return CustomDropDown<String>(
                         selectedItem: controller.selectedGender.value,

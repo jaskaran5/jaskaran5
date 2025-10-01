@@ -8,7 +8,7 @@ import 'package:Gate01/app/modules/map/google_map_view.dart';
 import 'package:Gate01/app/modules/home/home_view.dart';
 import 'package:Gate01/app/modules/liked/liked_view.dart';
 import 'package:Gate01/app/modules/settings/settings_view.dart';
-import 'package:geolocator/geolocator.dart';
+
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
@@ -94,38 +94,15 @@ class DashBoardController extends GetxController {
 
   /// Used to get the location permission, fetch current coordinates and address
   Future<void> fetchLocationAndAddress() async {
-    Position? position;
-
-    /// Step 1: Check if location permission is granted
-    final isGranted = await LocationServices.instance
-        .isLocationPermissionGranted();
-
-    if (!isGranted) {
-      /// Step 2: Show custom location dialog which handles loading internally
-      position = await LocationServices.locationDialog();
-    } else {
-      /// Step 3: If already granted, show loading and get location
-      position = await LocationServices.getCurrentLocation();
+    final result = await LocationServices.instance
+        .fetchCurrentLocationAndAddress();
+    if (result != null) {
+      currentLatLong = LatLng(
+        double.tryParse(result.lat ?? '0.0') ?? 0.0,
+        double.tryParse(result.long ?? '0.0') ?? 0.0,
+      );
+      currentAddress.value = result.fullAddress ?? '';
     }
-
-    /// Step 4: If still null, show error and return
-    if (position == null) {
-      return;
-    }
-
-    /// Step 5: Show loading, fetch address, and update values
-    Utils.loadingDialog();
-
-    final latLng = LatLng(position.latitude, position.longitude);
-    final address = await LocationServices.getTheFullAddressFromLatLong(
-      lat: latLng.latitude,
-      lng: latLng.longitude,
-    );
-
-    Utils.closeDialog();
-    debugPrint('fetch address:$address');
-    currentLatLong = latLng;
-    currentAddress.value = address;
     update(['mapView']);
   }
 

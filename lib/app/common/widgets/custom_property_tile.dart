@@ -102,14 +102,14 @@ class CustomPropertyTile extends StatelessWidget {
                 Container(
                   padding: Dimens.edgeInsets6,
                   decoration: BoxDecoration(
-                    color: AppColors.colorFFA21F.withValues(alpha: .1),
+                    color: AppColors.colorD6FF41.withValues(alpha: .28),
                     borderRadius: BorderRadius.circular(Dimens.six),
                   ),
                   child: AppText(
                     text: '$price/$priceType',
                     fontWeight: FontWeight.w600,
                     fontSize: Dimens.sixteen,
-                    color: AppColors.colorFFA21F,
+                    color: AppColors.colorD6FF41,
                     maxLines: 1,
                   ),
                 ),

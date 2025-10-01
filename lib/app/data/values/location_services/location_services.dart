@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 import '../../../common/widgets/app_text.dart';
+import '../../../common/widgets/search_location_common_view.dart';
 import '../internationalization/translation_keys.dart';
 
 class LocationServices {
@@ -30,9 +31,19 @@ class LocationServices {
   /// Requests location permission and returns true if permission is granted.
   static Future<bool> getLocationPermissionStatus() async {
     try {
-      final permissionStatus = await Geolocator.requestPermission();
-      return permissionStatus == LocationPermission.whileInUse ||
-          permissionStatus == LocationPermission.always;
+      LocationPermission permissionStatus =
+          await Geolocator.requestPermission();
+
+      if (permissionStatus == LocationPermission.always ||
+          permissionStatus == LocationPermission.whileInUse) {
+        return true;
+      } else if (permissionStatus == LocationPermission.deniedForever) {
+        Utils.toastMessage(message: TranslationKeys.locationDenied.tr);
+        Geolocator.openAppSettings();
+        return false;
+      } else {
+        return false;
+      }
     } catch (e) {
       return false;
     }
@@ -41,9 +52,6 @@ class LocationServices {
   /// Returns a human-readable address of the current location.
   static Future<Position?> getCurrentLocation() async {
     try {
-      final hasPermission = await getLocationPermissionStatus();
-      if (!hasPermission) return null;
-
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
@@ -110,80 +118,119 @@ class LocationServices {
   }
 
   /// show the location dialog
-  static Future<Position?> locationDialog() async {
-    final Position? data = await Get.dialog<Position?>(
-      AlertDialog(
-        alignment: Alignment.bottomCenter,
-        contentPadding: Dimens.edgeInsets0,
-        backgroundColor: AppColors.color313136,
-        shape: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(Dimens.fifteen),
-        ),
-        content: Container(
-          decoration: BoxDecoration(
-            color: AppColors.color313136,
-            borderRadius: BorderRadius.circular(Dimens.fifteen),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Dimens.boxH32,
-              Icon(
-                Icons.location_on_rounded,
-                size: Dimens.twentyFour,
-                color: AppColors.colorWhite,
+  static Future<bool> locationDialog() async {
+    return await Get.dialog<bool>(
+          AlertDialog(
+            alignment: Alignment.bottomCenter,
+            contentPadding: Dimens.edgeInsets0,
+            backgroundColor: AppColors.color313136,
+            shape: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(Dimens.fifteen),
+            ),
+            content: Container(
+              decoration: BoxDecoration(
+                color: AppColors.color313136,
+                borderRadius: BorderRadius.circular(Dimens.fifteen),
               ),
-              Padding(
-                padding: Dimens.edgeInsets20,
-                child: AppText(
-                  text:
-                      'Allow LocationAccessDemo to access your lcx:ation while you are using the app?',
-                  fontSize: Dimens.eighteen,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Dimens.boxH32,
-              Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
-
-              GestureDetector(
-                onTap: () {
-                  Get.back();
-                },
-                child: Padding(
-                  padding: Dimens.edgeInsets20,
-                  child: AppText(
-                    text: TranslationKeys.doNotAllow.tr,
-                    fontSize: Dimens.sixteen,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 1,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Dimens.boxH32,
+                  Icon(
+                    Icons.location_on_rounded,
+                    size: Dimens.twentyFour,
+                    color: AppColors.colorWhite,
                   ),
-                ),
-              ),
-              Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
-              GestureDetector(
-                onTap: () async {
-                  Utils.loadingDialog(); //
-                  final value = await getCurrentLocation();
-
-                  Get.back(result: value);
-                },
-                child: Padding(
-                  padding: Dimens.edgeInsets20,
-                  child: AppText(
-                    text: TranslationKeys.allow.tr,
-                    fontSize: Dimens.sixteen,
-                    fontWeight: FontWeight.w600,
-                    maxLines: 1,
+                  Padding(
+                    padding: Dimens.edgeInsets20,
+                    child: AppText(
+                      text: TranslationKeys.enableLocation.tr,
+                      fontSize: Dimens.eighteen,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
+                  Dimens.boxH32,
+                  Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
+
+                  GestureDetector(
+                    onTap: () {
+                      Get.back();
+                    },
+                    child: Padding(
+                      padding: Dimens.edgeInsets20,
+                      child: AppText(
+                        text: TranslationKeys.doNotAllow.tr,
+                        fontSize: Dimens.sixteen,
+                        fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                  Divider(color: AppColors.color3B3B3B, thickness: Dimens.two),
+                  GestureDetector(
+                    onTap: () async {
+                      final granted = await getLocationPermissionStatus();
+                      Get.back(result: granted);
+                    },
+                    child: Padding(
+                      padding: Dimens.edgeInsets20,
+                      child: AppText(
+                        text: TranslationKeys.allow.tr,
+                        fontSize: Dimens.sixteen,
+                        fontWeight: FontWeight.w600,
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
-    debugPrint('Location dialog position:${data?.longitude}');
-    return data;
+        ) ??
+        false;
+  }
+
+  /// used to fetch the location current.
+  Future<LocationModel?> fetchCurrentLocationAndAddress() async {
+    try {
+      var isGranted = await isLocationPermissionGranted();
+      Position? position;
+
+      if (!isGranted) {
+        /// Show dialog and ask for permission
+        final grantedFromDialog = await locationDialog();
+        if (!grantedFromDialog) return null;
+
+        /// If user allowed, re-check the permission and fetch location
+        isGranted = await isLocationPermissionGranted();
+        if (!isGranted) return null;
+      }
+
+      /// Show loader and get current location
+      Utils.loadingDialog();
+      position = await getCurrentLocation();
+
+      if (position == null) {
+        Utils.closeDialog();
+        return null;
+      }
+
+      final address = await getTheFullAddressFromLatLong(
+        lat: position.latitude,
+        lng: position.longitude,
+      );
+      Utils.closeDialog();
+      debugPrint('current address is :$address');
+      return LocationModel(
+        fullAddress: address,
+        lat: position.latitude.toString(),
+        long: position.longitude.toString(),
+      );
+    } catch (e) {
+      Utils.closeDialog(); // Ensure loader closes on error
+      debugPrint('Error fetching location: $e');
+      return null;
+    }
   }
 
   String mapStyleJson() {

@@ -16,7 +16,10 @@ class ChoosePlanView extends StatelessWidget {
         ? Get.arguments
         : false;
     return Scaffold(
-      appBar: CustomAppbarWidget(title: TranslationKeys.choosePlan.tr),
+      appBar: CustomAppbarWidget(
+        title: TranslationKeys.choosePlan.tr,
+        titlePadding: Dimens.edgeInsets0.copyWith(left: Dimens.twentyFour),
+      ),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
@@ -58,7 +61,7 @@ class ChoosePlanView extends StatelessWidget {
                     if (isFromSetting) {
                       Get.back();
                     } else {
-                      Get.toNamed(Routes.paymentMethodView);
+                      Get.toNamed(Routes.propertyPreferenceView);
                     }
                   },
                   buttonTitle: isFromSetting

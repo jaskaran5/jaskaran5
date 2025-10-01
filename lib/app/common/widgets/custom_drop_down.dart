@@ -68,10 +68,12 @@ class CustomDropDown<T> extends StatelessWidget {
     this.suffix,
     this.onTap,
   });
+
   static OutlineInputBorder border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(Dimens.twelve),
     borderSide: BorderSide(color: AppColors.color313136, width: Dimens.one),
   );
+
   @override
   Widget build(BuildContext context) {
     return Theme(
@@ -94,7 +96,6 @@ class CustomDropDown<T> extends StatelessWidget {
                   fontFamily: Constants.primaryFontFamily,
                 ),
             textAlign: TextAlign.start,
-
             decoration:
                 dropdownSearchDecoration ??
                 InputDecoration(
@@ -121,7 +122,8 @@ class CustomDropDown<T> extends StatelessWidget {
           ),
           popupProps: PopupProps.menu(
             itemBuilder: (context, item, isDisabled, isSelected) {
-              final bool isSelectedItem = selectedItem != null && selectedItem == item;
+              final bool isSelectedItem =
+                  selectedItem != null && selectedItem == item;
               return itemBuilder(context, item, isDisabled, isSelectedItem);
             },
             listViewProps: ListViewProps(physics: itemBuilderPhysics),
@@ -136,7 +138,9 @@ class CustomDropDown<T> extends StatelessWidget {
               backgroundColor: AppColors.color1C1C20,
               shape: border,
               color: AppColors.color1C1C20,
-              align: MenuAlign.bottomEnd,
+              // Set menu alignment to bottomLeft to force dropdown only downward
+              align: MenuAlign.bottomStart,
+              // Remove margin to avoid vertical shift
               margin: Dimens.edgeInsets0.copyWith(top: Dimens.five),
             ),
           ),
@@ -176,7 +180,7 @@ class CustomDropDown<T> extends StatelessWidget {
                   ),
                 ),
               ),
-              iconSize: Dimens.twentyFour
+              iconSize: Dimens.twentyFour,
             ),
           ),
           selectedItem: selectedItem,

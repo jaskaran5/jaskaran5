@@ -94,6 +94,7 @@ class MyProfileView extends GetView<DashBoardController> {
                     ],
                   ),
                   Dimens.boxH10,
+                  if(controller.profileData.value?.about!=null)
                   Container(
                     padding: Dimens.edgeInsets16,
                     width: Get.width,

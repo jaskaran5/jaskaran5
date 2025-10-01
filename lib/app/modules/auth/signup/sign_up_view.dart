@@ -72,69 +72,73 @@ class SignUpView extends GetView<SignUpController> {
                     ),
                   ),
                   Dimens.boxH20,
-                  AppTextField(
-                    controller: controller.password,
-                    text: TranslationKeys.password.tr,
-                    isObscure: !controller.showPass.value,
-                    prefixIcon: Padding(
-                      padding: Dimens.edgeInsets14,
-                      child: SvgPicture.asset(
-                        Assets.lock,
-                        height: Dimens.twentyFour,
-                        width: Dimens.twentyFour,
-                      ),
-                    ),
-                    suffixIcon: Obx(() {
-                      return InkWell(
-                        onTap: () {
-                          controller.showPass.value =
-                              !controller.showPass.value;
-                        },
-                        child: Padding(
-                          padding: Dimens.edgeInsets14,
-                          child: SvgPicture.asset(
-                            controller.showPass.value
-                                ? Assets.eye
-                                : Assets.eyeSlash,
-                            height: Dimens.twentyFour,
-                            width: Dimens.twentyFour,
-                          ),
+                  Obx(() {
+                    return AppTextField(
+                      controller: controller.password,
+                      text: TranslationKeys.password.tr,
+                      isObscure: !controller.showPass.value,
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.lock,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
                         ),
-                      );
-                    }),
-                  ),
+                      ),
+                      suffixIcon: Obx(() {
+                        return InkWell(
+                          onTap: () {
+                            controller.showPass.value =
+                            !controller.showPass.value;
+                          },
+                          child: Padding(
+                            padding: Dimens.edgeInsets14,
+                            child: SvgPicture.asset(
+                              controller.showPass.value
+                                  ? Assets.eye
+                                  : Assets.eyeSlash,
+                              height: Dimens.twentyFour,
+                              width: Dimens.twentyFour,
+                            ),
+                          ),
+                        );
+                      }),
+                    );
+                  }),
                   Dimens.boxH20,
-                  AppTextField(
-                    controller: controller.confirmPassword,
-                    text: TranslationKeys.confirmPassword.tr,
-                    isObscure: !controller.showPass.value,
-                    prefixIcon: Padding(
-                      padding: Dimens.edgeInsets14,
-                      child: SvgPicture.asset(
-                        Assets.lock,
-                        height: Dimens.twentyFour,
-                        width: Dimens.twentyFour,
-                      ),
-                    ),
-                    suffixIcon: Obx(() {
-                      return InkWell(
-                        onTap: () {
-                          controller.showConfirmPass.value =
-                              !controller.showConfirmPass.value;
-                        },
-                        child: Padding(
-                          padding: Dimens.edgeInsets14,
-                          child: SvgPicture.asset(
-                            controller.showConfirmPass.value
-                                ? Assets.eye
-                                : Assets.eyeSlash,
-                            height: Dimens.twentyFour,
-                            width: Dimens.twentyFour,
-                          ),
+                  Obx(() {
+                    return AppTextField(
+                      controller: controller.confirmPassword,
+                      text: TranslationKeys.confirmPassword.tr,
+                      isObscure: !controller.showPass.value,
+                      prefixIcon: Padding(
+                        padding: Dimens.edgeInsets14,
+                        child: SvgPicture.asset(
+                          Assets.lock,
+                          height: Dimens.twentyFour,
+                          width: Dimens.twentyFour,
                         ),
-                      );
-                    }),
-                  ),
+                      ),
+                      suffixIcon: Obx(() {
+                        return InkWell(
+                          onTap: () {
+                            controller.showConfirmPass.value =
+                            !controller.showConfirmPass.value;
+                          },
+                          child: Padding(
+                            padding: Dimens.edgeInsets14,
+                            child: SvgPicture.asset(
+                              controller.showConfirmPass.value
+                                  ? Assets.eye
+                                  : Assets.eyeSlash,
+                              height: Dimens.twentyFour,
+                              width: Dimens.twentyFour,
+                            ),
+                          ),
+                        );
+                      }),
+                    );
+                  }),
                   Dimens.boxH20,
                   CustomButton(
                     onTapButton: () {

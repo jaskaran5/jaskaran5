@@ -8,7 +8,6 @@ import '../../../common/widgets/app_text.dart';
 import '../../../common/widgets/app_text_field.dart';
 import '../../../common/widgets/custom_button.dart';
 import '../../../common/widgets/custom_property_select_tile.dart';
-import '../../../common/widgets/custom_property_view.dart';
 import '../../../common/widgets/custom_toggle_button.dart';
 import '../../../data/values/assets.dart';
 import '../../../data/values/styles/app_colors.dart';
@@ -56,13 +55,13 @@ class FilterView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomPropertyView(
-                heading: TranslationKeys.areYouLookingTo.tr,
-                list: [
-                  {'title': 'Buy', 'isSelected': true},
-                  {'title': 'Rent'},
-                ],
-              ),
+              // CustomPropertyView(
+              //   heading: TranslationKeys.areYouLookingTo.tr,
+              //   onTap: (selectedData) {
+              //
+              //   },
+              //   list: ,
+              // ),
               Divider(
                 color: AppColors.colorWhite.withValues(alpha: .06),
                 thickness: Dimens.two,
@@ -205,18 +204,21 @@ class FilterView extends StatelessWidget {
                 color: AppColors.colorWhite.withValues(alpha: .06),
                 thickness: Dimens.two,
               ),
-              CustomPropertyView(
-                heading: TranslationKeys.typeOfProperty.tr,
-                list: [
-                  {'title': 'Apartment'},
-                  {'title': 'House'},
-                  {'title': 'Villa'},
-                  {'title': 'Studio'},
-                  {'title': 'Townhouse'},
-                  {'title': 'Commercial'},
-                  {'title': 'Land'},
-                ],
-              ),
+              // CustomPropertyView(
+              //   onTap: (selectedData) {
+              //
+              //   },
+              //   heading: TranslationKeys.typeOfProperty.tr,
+              //   list: [
+              //     {'title': 'Apartment'},
+              //     {'title': 'House'},
+              //     {'title': 'Villa'},
+              //     {'title': 'Studio'},
+              //     {'title': 'Townhouse'},
+              //     {'title': 'Commercial'},
+              //     {'title': 'Land'},
+              //   ],
+              // ),
               Divider(
                 color: AppColors.colorWhite.withValues(alpha: .06),
                 thickness: Dimens.two,

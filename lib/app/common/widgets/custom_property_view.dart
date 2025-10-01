@@ -1,3 +1,4 @@
+import 'package:Gate01/app/data/models/property_prefrence_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:Gate01/app/common/widgets/custom_property_select_tile.dart';
 import 'package:Gate01/app/data/values/styles/dimens.dart';
@@ -5,9 +6,17 @@ import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'app_text.dart';
 
 class CustomPropertyView extends StatelessWidget {
-  const CustomPropertyView({super.key, this.heading = '', required this.list});
+  const CustomPropertyView({
+    super.key,
+    this.heading = '',
+    required this.list,
+    required this.onTap,
+    this.onRemove,
+  });
   final String heading;
-  final List<Map<String, dynamic>> list;
+  final List<PropertyPreferenceModel> list;
+  final Function(String selectedData) onTap;
+  final Function(String? data)? onRemove;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -27,10 +36,17 @@ class CustomPropertyView extends StatelessWidget {
             runAlignment: WrapAlignment.start,
             children: list
                 .map(
-                  (e) => CustomPropertySelectTile(
-                    title: e['title'],
-                    image: e['image'],
-                    isSelected: e['isSelected'] ?? false,
+                  (e) => GestureDetector(
+                    onTap: () {
+                      onTap(e.title);
+                    },
+                    child: CustomPropertySelectTile(
+                      title: e.title,
+                      image: e.image,
+                      showImage: e.image != null,
+                      isSelected: e.isSelected,
+                      onRemove: onRemove,
+                    ),
                   ),
                 )
                 .toList(),

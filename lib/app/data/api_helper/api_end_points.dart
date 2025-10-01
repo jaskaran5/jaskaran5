@@ -19,4 +19,6 @@ abstract class ApiEndPoints {
   static final String changeNotification = "users/notification/change";
   static final String contactUS = "home/contactus";
   static final String changeLanguage = "users/language/change";
+  static final String getPreference = "users/property/preference/detail";
+  static final String postPreference = "users/property/preference/add";
 }

@@ -14,10 +14,12 @@ class CustomPropertySelectTile extends StatelessWidget {
     this.isSelected = false,
     this.isFromLocation = false,
     this.onRemove,
+    this.showImage = true,
   });
   final String? title, image;
   final bool isSelected;
   final bool isFromLocation;
+  final bool showImage;
   final Function(String id)? onRemove;
 
   @override
@@ -43,19 +45,14 @@ class CustomPropertySelectTile extends StatelessWidget {
         spacing: Dimens.six,
         children: [
           isSelected
-              ? SvgPicture.asset(
-                  Assets.check,
-                  height: Dimens.eighteen,
-                  width: Dimens.eighteen,
-                )
-              : isFromLocation
-              ? Dimens.box0
-              : Image.network(
-                  image ??
-                      'https://static.vecteezy.com/system/resources/thumbnails/007/319/519/small_2x/simple-bright-village-house-isolated-on-white-background-in-a-flat-style-illustration-vector.jpg',
+              ? SvgPicture.asset(Assets.check)
+              : showImage
+              ? Image.network(
+                  image ?? '',
                   height: Dimens.sixteen,
                   width: Dimens.sixteen,
-                ),
+                )
+              : Dimens.box0,
           AppText(
             text: title ?? '',
             fontWeight: isSelected || isFromLocation

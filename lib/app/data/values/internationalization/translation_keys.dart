@@ -135,4 +135,7 @@ class TranslationKeys {
   static const String other = 'other';
   static const String doNotAllow = 'doNotAllow';
   static const String allow = 'allow';
+  static const String rent = 'rent';
+  static const String enableLocation = 'enableLocation';
+  static const String locationDenied = 'locationDenied';
 }

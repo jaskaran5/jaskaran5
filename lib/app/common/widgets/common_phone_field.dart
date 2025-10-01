@@ -53,7 +53,7 @@ class CommonPhoneFields extends StatelessWidget {
                   ),
                 ),
                 AppText(
-                  text: selectedCountry.code ?? "",
+                  text: selectedCountry.dialCode ?? "",
                   maxLines: 1,
                   fontWeight: FontWeight.w500,
                 ),

@@ -57,7 +57,6 @@ class Assets {
   static const String sms = 'assets/icons/sms.svg';
   static const String splash = 'assets/icons/splash.svg';
   static const String subject = 'assets/icons/subject.svg';
-  static const String subscription = 'assets/icons/subscription.svg';
   static const String translator = 'assets/icons/translator.svg';
   static const String trash = 'assets/icons/trash.svg';
   static const String unSelectedRadio = 'assets/icons/un_selected_radio.svg';

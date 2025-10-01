@@ -9,6 +9,7 @@ import 'package:Gate01/app/modules/auth/onboard/on_board_view.dart';
 import 'package:Gate01/app/modules/auth/onboard/onboard_binding.dart';
 import 'package:Gate01/app/modules/auth/payment_method/payment_method_binding.dart';
 import 'package:Gate01/app/modules/auth/payment_method/payment_method_view.dart';
+import 'package:Gate01/app/modules/auth/property_prefrence/property_preference_bindings.dart';
 import 'package:Gate01/app/modules/auth/signup/sign_up_binding.dart';
 import 'package:Gate01/app/modules/auth/signup/sign_up_view.dart';
 import 'package:Gate01/app/modules/auth/susbcription/choose_plan_view.dart';
@@ -116,6 +117,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.propertyPreferenceView,
       page: () => const PropertyPreferenceView(),
+      binding: PropertyPreferenceBindings(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),

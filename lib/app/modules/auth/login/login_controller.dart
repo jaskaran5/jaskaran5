@@ -68,11 +68,7 @@ class LogInController extends GetxController {
                   if (result.isProfile == 1) {
                     Get.toNamed(Routes.createProfileView);
                   } else if (result.isProfile == 2) {
-                    LocalStorage.instance.write(
-                      keyName: Constants.isLogin,
-                      value: true,
-                    );
-                    Get.offAllNamed(Routes.dashBoardView);
+                    Get.toNamed(Routes.propertyPreferenceView);
                     // Get.toNamed(Routes.choosePlanView);
                   } else {
                     // Get.toNamed(Routes.propertyPreferenceView);
