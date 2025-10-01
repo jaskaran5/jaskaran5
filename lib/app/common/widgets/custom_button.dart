@@ -29,7 +29,7 @@ class CustomButton extends StatelessWidget {
   final String? buttonTitle;
   final Color? backgroundColor, borderColor, buttonTextColor;
   final double? buttonWidth, buttonTextSize;
-  final double? buttonHeight, borderRadius,borderWidth;
+  final double? buttonHeight, borderRadius, borderWidth;
   final VoidCallback? onTapButton;
   final bool isDisable, isLoading;
   final Widget? child;
@@ -53,7 +53,10 @@ class CustomButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.colorD6FF41,
         borderRadius: BorderRadius.circular(borderRadius ?? Dimens.twelve),
-        border: Border.all(color: borderColor ?? Colors.transparent,width:borderWidth ?? Dimens.one ),
+        border: Border.all(
+          color: borderColor ?? Colors.transparent,
+          width: borderWidth ?? Dimens.one,
+        ),
       ),
       child: Center(
         child: isLoading
@@ -65,7 +68,7 @@ class CustomButton extends StatelessWidget {
                     style: TextStyle(
                       fontSize: buttonTextSize ?? Dimens.sixteen,
                       color: buttonTextColor ?? AppColors.color070C0F,
-                      fontWeight:buttonTextWeight ?? FontWeight.w700,
+                      fontWeight: buttonTextWeight ?? FontWeight.w700,
                       fontFamily: Constants.primaryFontFamily,
                     ),
                     maxLines: 1,

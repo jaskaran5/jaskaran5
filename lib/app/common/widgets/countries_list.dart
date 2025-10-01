@@ -1752,7 +1752,7 @@ const List<Country> allCountries = [
       "ro": "Tailanda",
       "ar": "تايلاند",
       "fa": "تایلند",
-      "yue": "泰國"
+      "yue": "泰國",
     },
     flag: "🇹🇭",
     code: "TH",
@@ -1961,12 +1961,13 @@ const List<Country> allCountries = [
     maxLength: 9,
   ),
   Country(
-      name: "Zimbabwe",
-      flag: "🇿🇼",
-      code: "ZW",
-      dialCode: "+263",
-      minLength: 9,
-      maxLength: 9)
+    name: "Zimbabwe",
+    flag: "🇿🇼",
+    code: "ZW",
+    dialCode: "+263",
+    minLength: 9,
+    maxLength: 9,
+  ),
 ];
 
 class Country {

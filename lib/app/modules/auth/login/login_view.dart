@@ -207,11 +207,11 @@ class LogInView extends GetView<LogInController> {
                           assetImage: Assets.insta,
                           onTap: () {},
                         ),
-                      if(Platform.isIOS)
-                        CustomSocialView(
-                          assetImage: Assets.apple,
-                          onTap: () {},
-                        ),
+                        if (Platform.isIOS)
+                          CustomSocialView(
+                            assetImage: Assets.apple,
+                            onTap: () {},
+                          ),
                       ],
                     ),
                   ),

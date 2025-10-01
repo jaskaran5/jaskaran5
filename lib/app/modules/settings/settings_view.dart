@@ -130,7 +130,8 @@ class SettingsView extends GetView<DashBoardController> {
                                 children: [
                                   Column(
                                     mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     spacing: Dimens.five,
                                     children: [
                                       AppText(
@@ -186,7 +187,8 @@ class SettingsView extends GetView<DashBoardController> {
                         );
                       },
                     ),
-                    if (controller.profileData.value?.loginType?.toLowerCase() ==
+                    if (controller.profileData.value?.loginType
+                            ?.toLowerCase() ==
                         'normal')
                       SettingTile(
                         assetName: Assets.changePass,
@@ -234,7 +236,9 @@ class SettingsView extends GetView<DashBoardController> {
                           borderRadius: Dimens.thirtyTwo,
                           content: CustomBottomSheet(
                             title: ''
-                                .capitalizeEachWord(TranslationKeys.deleteAccount)
+                                .capitalizeEachWord(
+                                  TranslationKeys.deleteAccount,
+                                )
                                 .tr,
                             subTitle:
                                 'Lorem ipsum dolor sit amet consectetur. Adipiscing maecenas netus non at urna dictum.',

@@ -13,9 +13,9 @@ class OnBoardController extends GetxController {
   ApiHelper apiHelper = ApiHelper.to;
 
   Rx<LanguageModel> selectedLanguage = LanguageModel(
-    flag: Assets.flagUs,
-    label: 'English',
-    code: 'en',
+    flag: Assets.flagFrance,
+    label: 'French',
+    code: 'fr',
   ).obs;
 
   RxBool showLanguageList = false.obs;

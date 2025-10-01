@@ -94,35 +94,35 @@ class MyProfileView extends GetView<DashBoardController> {
                     ],
                   ),
                   Dimens.boxH10,
-                  if(controller.profileData.value?.about!=null)
-                  Container(
-                    padding: Dimens.edgeInsets16,
-                    width: Get.width,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimens.eighteen),
-                      color: AppColors.color1C1C20,
+                  if (controller.profileData.value?.about != null)
+                    Container(
+                      padding: Dimens.edgeInsets16,
+                      width: Get.width,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimens.eighteen),
+                        color: AppColors.color1C1C20,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Dimens.fourteen,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppText(
+                            text: TranslationKeys.aboutMe.tr,
+                            fontWeight: FontWeight.w600,
+                            textAlign: TextAlign.start,
+                            maxLines: 1,
+                          ),
+                          AppText(
+                            text: controller.profileData.value?.about ?? '',
+                            fontWeight: FontWeight.w500,
+                            fontSize: Dimens.twelve,
+                            color: AppColors.colorE3E3E3.withValues(alpha: .5),
+                            textAlign: TextAlign.start,
+                          ),
+                        ],
+                      ),
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: Dimens.fourteen,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppText(
-                          text: TranslationKeys.aboutMe.tr,
-                          fontWeight: FontWeight.w600,
-                          textAlign: TextAlign.start,
-                          maxLines: 1,
-                        ),
-                        AppText(
-                          text: controller.profileData.value?.about ?? '',
-                          fontWeight: FontWeight.w500,
-                          fontSize: Dimens.twelve,
-                          color: AppColors.colorE3E3E3.withValues(alpha: .5),
-                          textAlign: TextAlign.start,
-                        ),
-                      ],
-                    ),
-                  ),
                   Container(
                     padding: Dimens.edgeInsets16,
                     decoration: BoxDecoration(

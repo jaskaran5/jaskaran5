@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:Gate01/app/data/values/styles/app_colors.dart';
 import 'package:get/get.dart';
 
-import '../../data/values/assets.dart';
 import '../../data/values/internationalization/translation_keys.dart';
 import '../../data/values/styles/dimens.dart';
 import 'app_text.dart';
@@ -57,11 +55,11 @@ class CommonPhoneFields extends StatelessWidget {
                   maxLines: 1,
                   fontWeight: FontWeight.w500,
                 ),
-                SvgPicture.asset(
-                  Assets.arrowDown,
-                  height: Dimens.twentyFour,
-                  width: Dimens.twentyFour,
-                ),
+                // SvgPicture.asset(
+                //   Assets.arrowDown,
+                //   height: Dimens.twentyFour,
+                //   width: Dimens.twentyFour,
+                // ),
 
                 Padding(
                   padding: Dimens.edgeInsets8,

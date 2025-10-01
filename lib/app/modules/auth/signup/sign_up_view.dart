@@ -89,7 +89,7 @@ class SignUpView extends GetView<SignUpController> {
                         return InkWell(
                           onTap: () {
                             controller.showPass.value =
-                            !controller.showPass.value;
+                                !controller.showPass.value;
                           },
                           child: Padding(
                             padding: Dimens.edgeInsets14,
@@ -123,7 +123,7 @@ class SignUpView extends GetView<SignUpController> {
                         return InkWell(
                           onTap: () {
                             controller.showConfirmPass.value =
-                            !controller.showConfirmPass.value;
+                                !controller.showConfirmPass.value;
                           },
                           child: Padding(
                             padding: Dimens.edgeInsets14,

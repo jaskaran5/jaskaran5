@@ -223,8 +223,8 @@ class ForgotPasswordController extends GetxController {
           .apiResponse(
             (response) {
               if (response.success == true) {
-                Get.to(()=>
-                  CommonSuccessView(
+                Get.to(
+                  () => CommonSuccessView(
                     successSvgPath: Assets.privacySuccess,
                     title: TranslationKeys.passwordChanged.tr,
                     subtitle: TranslationKeys.yourPasswordIsSuccess.tr,

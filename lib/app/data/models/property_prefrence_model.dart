@@ -1,11 +1,11 @@
 class PropertyPreferenceModel {
   final String title;
   final String? image;
-   bool isSelected;
+  bool isSelected;
 
   PropertyPreferenceModel({
     required this.title,
-     this.image,
-     this.isSelected=false,
+    this.image,
+    this.isSelected = false,
   });
 }

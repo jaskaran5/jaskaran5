@@ -49,7 +49,7 @@ class LogInController extends GetxController {
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
-        "language": selectedLang?.code ?? 'en',
+        "language": selectedLang?.code ?? 'fr',
       };
       apiHelper
           .postApi(ApiEndPoints.login, body)

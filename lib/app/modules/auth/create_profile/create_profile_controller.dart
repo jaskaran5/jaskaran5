@@ -80,7 +80,10 @@ class CreateProfileController extends GetxController {
                     isError: false,
                   );
                 } else {
-                  LocalStorage.instance.write(keyName: Constants.isLogin,value: true);
+                  LocalStorage.instance.write(
+                    keyName: Constants.isLogin,
+                    value: true,
+                  );
                   Get.toNamed(Routes.choosePlanView);
                 }
               }

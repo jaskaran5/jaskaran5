@@ -271,8 +271,7 @@ class PropertyPreferenceView extends StatelessWidget {
                                     ),
                                   ),
                                   child: AppText(
-                                    text:
-                                        '\$120 m²',
+                                    text: '\$120 m²',
                                     fontWeight: FontWeight.w600,
                                     fontSize: Dimens.twelve,
                                   ),
@@ -294,8 +293,7 @@ class PropertyPreferenceView extends StatelessWidget {
                                     ),
                                   ),
                                   child: AppText(
-                                    text:
-                                        '\$150 m²',
+                                    text: '\$150 m²',
                                     fontWeight: FontWeight.w600,
                                     fontSize: Dimens.twelve,
                                   ),

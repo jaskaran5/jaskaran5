@@ -43,7 +43,7 @@ class SignUpController extends GetxController {
         "password": password.text.trim(),
         "deviceType": Utils.getPlatformType(),
         "deviceToken": 'empty',
-        "language": selectedLang?.code ?? 'en',
+        "language": selectedLang?.code ?? 'fr',
       };
       LocalStorage.instance.removeValue(keyName: Constants.authToken);
       apiHelper

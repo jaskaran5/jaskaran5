@@ -64,8 +64,8 @@ class MyApp extends StatelessWidget {
             translations: AppTranslations(),
             locale:
                 AppTranslations.getSelectedLocal() ??
-                AppTranslations.listOfLocales[0],
-            fallbackLocale: AppTranslations.listOfLocales[0],
+                AppTranslations.listOfLocales[1],
+            fallbackLocale: AppTranslations.listOfLocales[1],
             supportedLocales: AppTranslations.listOfLocales,
             localizationsDelegates: [
               GlobalMaterialLocalizations.delegate,

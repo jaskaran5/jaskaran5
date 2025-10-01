@@ -11,24 +11,19 @@ class CommonResponse {
   String? message;
   dynamic data;
 
-  CommonResponse({
-    this.statusCode,
-    this.message,
-    this.data,
-    this.success,
-  });
+  CommonResponse({this.statusCode, this.message, this.data, this.success});
 
   factory CommonResponse.fromJson(Map<String, dynamic> json) => CommonResponse(
-        statusCode: json["statusCode"],
-        message: json["message"],
-        data: json["data"],
-        success: json["success"],
-      );
+    statusCode: json["statusCode"],
+    message: json["message"],
+    data: json["data"],
+    success: json["success"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "statusCode": statusCode,
-        "message": message,
-        "data": data,
-        "success": success,
-      };
+    "statusCode": statusCode,
+    "message": message,
+    "data": data,
+    "success": success,
+  };
 }

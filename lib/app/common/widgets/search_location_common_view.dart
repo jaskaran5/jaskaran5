@@ -117,18 +117,18 @@ class _SearchLocationCommonFieldState extends State<SearchLocationCommonField> {
 
       return results
           .map((item) {
-        final types = List<String>.from(item['types'] ?? []);
-        return PlaceSuggestion(
-          formattedAddress: item['description'],
-          placeId: item['place_id'],
-          types: types,
-        );
-      })
+            final types = List<String>.from(item['types'] ?? []);
+            return PlaceSuggestion(
+              formattedAddress: item['description'],
+              placeId: item['place_id'],
+              types: types,
+            );
+          })
           .where((suggestion) {
-        if (!widget.onlyCities) return true;
-        return suggestion.types.contains('locality') ||
-            suggestion.types.contains('sublocality');
-      })
+            if (!widget.onlyCities) return true;
+            return suggestion.types.contains('locality') ||
+                suggestion.types.contains('sublocality');
+          })
           .toList();
     } catch (e) {
       debugPrint("Error fetching suggestions: $e");
@@ -163,7 +163,8 @@ class _SearchLocationCommonFieldState extends State<SearchLocationCommonField> {
 
         if (types.contains('locality')) {
           locality = component['long_name'];
-        } else if (types.contains('sublocality') || types.contains('sublocality_level_1')) {
+        } else if (types.contains('sublocality') ||
+            types.contains('sublocality_level_1')) {
           sublocality = component['long_name'];
         } else if (types.contains('administrative_area_level_1')) {
           state = component['long_name'];

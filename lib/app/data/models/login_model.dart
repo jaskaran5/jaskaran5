@@ -4,7 +4,8 @@
 
 import 'dart:convert';
 
-LogInModel logInModelFromJson(String str) => LogInModel.fromJson(json.decode(str));
+LogInModel logInModelFromJson(String str) =>
+    LogInModel.fromJson(json.decode(str));
 
 String logInModelToJson(LogInModel data) => json.encode(data.toJson());
 
@@ -92,8 +93,12 @@ class LogInModel {
     isProfile: json["isProfile"],
     emailVerifiedAt: json["email_verified_at"],
     status: json["status"],
-    createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-    updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+    createdAt: json["created_at"] == null
+        ? null
+        : DateTime.parse(json["created_at"]),
+    updatedAt: json["updated_at"] == null
+        ? null
+        : DateTime.parse(json["updated_at"]),
     token: json["token"],
   );
 
