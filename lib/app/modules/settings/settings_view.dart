@@ -65,9 +65,16 @@ class SettingsView extends GetView<DashBoardController> {
                               ),
                               child: CustomCacheNetworkImage(
                                 img:
-                                    "${ApiEndPoints.imageBaseUrl}${controller.profileData.value?.userProfile ?? ''}",
+                                    controller.profileData.value?.userProfile !=
+                                        null
+                                    ? "${ApiEndPoints.imageBaseUrl}${controller.profileData.value?.userProfile ?? ''}"
+                                    : '',
                                 size: Dimens.eighty + Dimens.four,
                                 imageRadius: Dimens.eighty + Dimens.four,
+
+                                userName:
+                                    controller.profileData.value?.firstName ??
+                                    '',
                               ),
                             ),
                           ),
@@ -240,8 +247,7 @@ class SettingsView extends GetView<DashBoardController> {
                                   TranslationKeys.deleteAccount,
                                 )
                                 .tr,
-                            subTitle:
-                                'Lorem ipsum dolor sit amet consectetur. Adipiscing maecenas netus non at urna dictum.',
+                            subTitle: TranslationKeys.deleteAccountSubTitle.tr,
                             svgPath: Assets.deleteAccount,
                             actionButtonTitle: TranslationKeys.delete.tr,
                             onTapSuccess: () {

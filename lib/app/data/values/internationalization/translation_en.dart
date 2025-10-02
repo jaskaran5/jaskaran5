@@ -146,4 +146,6 @@ var en = <String, String>{
       'Enable location access so GATE01 can suggest properties near you',
   TranslationKeys.locationDenied:
       'Location permission is permanently denied. Please enable it from app settings.',
+  TranslationKeys.deleteAccountSubTitle:"Are you sure you want to delete your account?This action is permanent and cannot be undone."
+
 };

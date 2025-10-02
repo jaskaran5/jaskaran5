@@ -1,13 +1,13 @@
 import 'dart:io';
-
+import 'package:Gate01/app/common/widgets/app_text.dart';
+import 'package:Gate01/app/data/values/styles/dimens.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../data/values/assets.dart';
 import '../../data/values/styles/app_colors.dart';
-import '../../data/values/styles/dimens.dart';
 
 class CustomCacheNetworkImage extends StatelessWidget {
   final String img;
@@ -15,11 +15,12 @@ class CustomCacheNetworkImage extends StatelessWidget {
   final double? width;
   final double? height;
   final double? imageRadius;
-  final BorderRadiusGeometry? imageBorderRadius;
+  final BorderRadius? imageBorderRadius;
   final BoxFit? fit;
   final BoxBorder? imageBorder;
   final bool? isSvg;
   final bool? isFile;
+  final String? userName;
 
   const CustomCacheNetworkImage({
     super.key,
@@ -33,102 +34,130 @@ class CustomCacheNetworkImage extends StatelessWidget {
     this.imageBorder,
     this.isSvg,
     this.isFile,
+    this.userName,
   });
 
   @override
   Widget build(BuildContext context) {
-    return (img.isEmpty)
-        ? Container(
-            height: height ?? size,
-            width: width ?? size,
-            padding: Dimens.edgeInsets0,
-            decoration: BoxDecoration(
-              borderRadius:
-                  imageBorderRadius ?? BorderRadius.circular(Dimens.hundred),
-            ),
-            child: SvgPicture.asset(
-              Assets.user,
-              height: height ?? size / 2,
-              width: width ?? size / 2,
-              fit: BoxFit.cover,
-            ),
-          )
-        : img.contains('https') || img.contains('http')
-        ? CachedNetworkImage(
-            imageUrl: img,
-            height: height ?? size,
-            width: width ?? size,
-            fit: BoxFit.cover,
-            imageBuilder: (context, imageProvider) => Container(
-              height: height ?? size,
-              width: width ?? size,
+    final double finalHeight = height ?? size;
+    final double finalWidth = width ?? size;
+    final BorderRadius borderRadius =
+        imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0);
+
+    if (isSvg == true && img.isEmpty) {
+      return ClipRRect(
+        borderRadius: borderRadius,
+        child: SvgPicture.asset(
+          Assets.user,
+          width: finalWidth,
+          height: finalHeight,
+          fit: fit ?? BoxFit.contain,
+        ),
+      );
+    }
+
+    if (isFile == true && !img.contains('http')) {
+      return ClipRRect(
+        borderRadius: borderRadius,
+        child: Image.file(
+          File(img),
+          height: finalHeight,
+          width: finalWidth,
+          fit: fit ?? BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) =>
+              _buildErrorWidget(finalWidth, finalHeight, borderRadius),
+        ),
+      );
+    }
+
+    if (img.startsWith('http')) {
+      return ClipRRect(
+        borderRadius: borderRadius,
+        child: CachedNetworkImage(
+          imageUrl: img,
+          height: finalHeight,
+          width: finalWidth,
+          fit: fit ?? BoxFit.cover,
+          placeholderFadeInDuration: const Duration(milliseconds: 300),
+          fadeInDuration: const Duration(milliseconds: 300),
+          placeholder: (context, url) =>
+              _buildShimmerPlaceholder(finalWidth, finalHeight, borderRadius),
+          imageBuilder: (context, imageProvider) {
+            return Container(
+              height: finalHeight,
+              width: finalWidth,
               decoration: BoxDecoration(
                 border: imageBorder,
-                borderRadius:
-                    imageBorderRadius ??
-                    BorderRadius.circular(imageRadius ?? 0),
+                borderRadius: borderRadius,
                 image: DecorationImage(
                   image: imageProvider,
                   fit: fit ?? BoxFit.cover,
                 ),
               ),
-            ),
-            progressIndicatorBuilder: (context, url, downloadProgress) {
-              return ClipRRect(
-                borderRadius:
-                    imageBorderRadius ??
-                    BorderRadius.circular(imageRadius ?? 0),
-                child: Shimmer.fromColors(
-                  baseColor: AppColors.color313136,
-                  highlightColor: AppColors.color121214,
-                  child: Container(
-                    width: height ?? size,
-                    height: width ?? size,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: imageBorderRadius,
-                    ),
-                  ),
-                ),
-              );
-            },
-            errorWidget: (context, url, error) => Container(
-              height: height ?? size,
-              width: width ?? size,
-              decoration: BoxDecoration(
-                color: AppColors.colorWhite,
-                borderRadius:
-                    imageBorderRadius ??
-                    BorderRadius.circular(imageRadius ?? 0),
-                border: Border.all(
-                  color: Colors.transparent,
-                  width: Dimens.one,
-                ),
-              ),
-              child: SvgPicture.asset(
-                Assets.user,
-                height: Dimens.seventy,
-                width: Dimens.seventy,
-              ),
-            ),
-          )
-        : isSvg != null
-        ? ClipRRect(
-            borderRadius:
-                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
-            child: SvgPicture.asset(img, width: size, height: size),
-          )
-        : isFile != null
-        ? ClipRRect(
-            borderRadius:
-                imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0),
-            child: Image.file(
-              File(img),
-              height: height ?? size,
-              width: width ?? size,
-              fit: BoxFit.cover,
-            ),
-          )
-        : Dimens.box0;
+            );
+          },
+          errorWidget: (context, url, error) =>
+              _buildErrorWidget(finalWidth, finalHeight, borderRadius),
+        ),
+      );
+    }
+
+    return _buildErrorWidget(finalWidth, finalHeight, borderRadius);
+  }
+
+  /// Shimmer placeholder
+  Widget _buildShimmerPlaceholder(
+    double width,
+    double height,
+    BorderRadius radius,
+  ) {
+    return ClipRRect(
+      borderRadius: radius,
+      child: Shimmer.fromColors(
+        baseColor: AppColors.color313136,
+        highlightColor: AppColors.color121214,
+        child: Container(
+          width: width,
+          height: height,
+          color: Colors.grey.shade300,
+        ),
+      ),
+    );
+  }
+
+  /// Error Widget: Show initial or fallback icon
+  Widget _buildErrorWidget(
+    double width,
+    double height,
+    BorderRadius borderRadius,
+  ) {
+    if (userName == null && userName?.isEmpty == true) {
+      return CircleAvatar(
+        radius: width / 2,
+        backgroundColor: AppColors.colorD6FF41,
+        child: AppText(
+          text: userName![0].toUpperCase(),
+          fontWeight: FontWeight.w700,
+          color: AppColors.color121214,
+          maxLines: 1,
+          fontSize: Dimens.sixteen,
+        ),
+      );
+    }
+
+    return Container(
+      height: height,
+      width: width,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade200,
+        borderRadius: borderRadius,
+        border: Border.all(color: Colors.grey.shade400),
+      ),
+      child: Icon(
+        Icons.image_not_supported_outlined,
+        size: width / 2,
+        color: Colors.grey,
+      ),
+    );
   }
 }

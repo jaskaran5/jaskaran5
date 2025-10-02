@@ -53,9 +53,18 @@ class MyProfileView extends GetView<DashBoardController> {
                                 ),
                                 child: CustomCacheNetworkImage(
                                   img:
-                                      "${ApiEndPoints.imageBaseUrl}${controller.profileData.value?.userProfile ?? ''}",
+                                      controller
+                                              .profileData
+                                              .value
+                                              ?.userProfile !=
+                                          null
+                                      ? "${ApiEndPoints.imageBaseUrl}${controller.profileData.value?.userProfile ?? ''}"
+                                      : '',
                                   size: Dimens.eighty + Dimens.four,
                                   imageRadius: Dimens.eighty + Dimens.four,
+                                  userName:
+                                      controller.profileData.value?.firstName ??
+                                      '',
                                 ),
                               ),
                             ),

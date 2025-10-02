@@ -152,4 +152,6 @@ var de = <String, String>{
       'Aktivieren Sie den Standortzugriff, damit GATE01 Ihnen Objekte in Ihrer Nähe vorschlagen kann',
   TranslationKeys.locationDenied:
       'Der Standortzugriff ist dauerhaft verweigert. Bitte aktivieren Sie ihn in den App‑Einstellungen.',
+  TranslationKeys.deleteAccountSubTitle:
+      "Sind Sie sicher, dass Sie Ihr Konto löschen möchten?Diese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden.",
 };

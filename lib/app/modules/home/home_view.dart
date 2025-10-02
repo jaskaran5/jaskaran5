@@ -63,6 +63,9 @@ class HomeView extends GetView<DashBoardController> {
                                       : '',
                                   size: Dimens.fortyEight,
                                   imageRadius: Dimens.eight,
+                                  userName:
+                                      controller.profileData.value?.firstName ??
+                                      '',
                                 );
                               }),
                               Flexible(

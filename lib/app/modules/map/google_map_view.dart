@@ -46,6 +46,9 @@ class GoogleMapView extends StatelessWidget {
                           : '',
                       size: Dimens.fortyEight,
                       imageRadius: Dimens.eight,
+                      userName:
+                          dashBoardController.profileData.value?.firstName ??
+                          '',
                     ),
                     Flexible(
                       child: Column(

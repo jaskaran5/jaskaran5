@@ -138,4 +138,5 @@ class TranslationKeys {
   static const String rent = 'rent';
   static const String enableLocation = 'enableLocation';
   static const String locationDenied = 'locationDenied';
+  static const String deleteAccountSubTitle = 'deleteAccountSubTitle';
 }

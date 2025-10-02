@@ -101,7 +101,9 @@ class CreateProfileController extends GetxController {
   /// used to store the edit profile data .
   void storeEditValues({ProfileModel? model}) {
     if (model != null) {
-      image.value = '${ApiEndPoints.imageBaseUrl}${model.userProfile}';
+      image.value = model.userProfile != null
+          ? '${ApiEndPoints.imageBaseUrl}${model.userProfile}'
+          : '';
       firstName.text = model.firstName ?? '';
       lastName.text = model.lastName ?? '';
       aboutMe.text = model.about ?? '';

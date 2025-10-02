@@ -7,14 +7,15 @@ import 'package:get/get.dart';
 import '../../data/values/styles/dimens.dart';
 import 'app_text.dart';
 
-class AppTextField extends StatelessWidget {
+class AppTextField extends StatefulWidget {
   final Function()? onTapSuffix, onTapPrefix, onTap;
-  final Function(String)? onChange;
+  final Function(String value)? onChange;
   final Function()? onEditingComplete;
   final bool? isReadOnly;
   final bool showInfoButton;
   final bool? autoFocus;
   final bool? isObscure;
+  final bool showCounterText;
   final int? maxLines;
   final int? minLines;
   final TextEditingController controller;
@@ -70,7 +71,31 @@ class AppTextField extends StatelessWidget {
     this.textInputFormatter,
     this.width,
     this.onTapInfo,
+    this.showCounterText = false,
   });
+
+  @override
+  State<AppTextField> createState() => _AppTextFieldState();
+}
+
+class _AppTextFieldState extends State<AppTextField> {
+  @override
+  void initState() {
+    super.initState();
+    widget.controller.addListener(_handleTextChange);
+  }
+
+  @override
+  void dispose() {
+    widget.controller.removeListener(_handleTextChange);
+    super.dispose();
+  }
+
+  void _handleTextChange() {
+    if (widget.showCounterText) {
+      setState(() {}); // Rebuild on text change to update counter
+    }
+  }
 
   static OutlineInputBorder border = OutlineInputBorder(
     borderRadius: BorderRadius.circular(Dimens.twelve),
@@ -79,35 +104,32 @@ class AppTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: width,
+    width: widget.width,
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: Dimens.eight,
       children: [
-        if (labelText != null && labelText?.isNotEmpty == true) ...[
+        if (widget.labelText != null &&
+            widget.labelText?.isNotEmpty == true) ...[
           Padding(
             padding: Dimens.edgeInsets0.copyWith(left: Dimens.five),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              spacing: Dimens.six,
               children: [
                 AppText(
-                  text: labelText.toString(),
+                  text: widget.labelText.toString(),
                   style: context.textTheme.labelMedium?.copyWith(
                     fontSize: Dimens.thirteen,
                   ),
                   textAlign: TextAlign.left,
                   maxLines: 1,
                 ),
-                if (showInfoButton)
+                if (widget.showInfoButton)
                   InkWell(
-                    onTap: onTapInfo,
+                    onTap: widget.onTapInfo,
                     child: Icon(
                       Icons.info_outline,
-                      color: context.textTheme.labelMedium!.color!.withValues(
-                        alpha: .50,
-                      ),
+                      color: AppColors.colorWhite,
                       size: Dimens.nineteen,
                     ),
                   ),
@@ -117,25 +139,25 @@ class AppTextField extends StatelessWidget {
         ],
         Flexible(
           child: TextField(
-            focusNode: textFieldFocus,
-            inputFormatters: textInputFormatter,
-            textCapitalization: textCapitalization,
-            onTap: onTap,
+            focusNode: widget.textFieldFocus,
+            inputFormatters: widget.textInputFormatter,
+            textCapitalization: widget.textCapitalization,
+            onTap: widget.onTap,
             cursorWidth: Dimens.one,
-            readOnly: isReadOnly ?? false,
-            autofocus: autoFocus ?? false,
-            maxLines: maxLines ?? 1,
-            onEditingComplete: onEditingComplete,
-            minLines: minLines,
-            maxLength: maxLength == 0 ? null : maxLength ?? 35,
+            readOnly: widget.isReadOnly ?? false,
+            autofocus: widget.autoFocus ?? false,
+            maxLines: widget.maxLines ?? 1,
+            onEditingComplete: widget.onEditingComplete,
+            minLines: widget.minLines,
+            maxLength: widget.maxLength == 0 ? null : widget.maxLength ?? 35,
             textAlign: TextAlign.start,
-            obscureText: isObscure ?? false,
-            controller: controller,
-            keyboardType: inputType,
-            onChanged: onChange,
+            obscureText: widget.isObscure ?? false,
+            controller: widget.controller,
+            keyboardType: widget.inputType,
+            onChanged: widget.onChange,
             obscuringCharacter: '*',
             style:
-                inputTextStyle ??
+                widget.inputTextStyle ??
                 TextStyle(
                   fontSize: Dimens.fourteen,
                   fontWeight: FontWeight.w600,
@@ -144,24 +166,31 @@ class AppTextField extends StatelessWidget {
                 ),
             textAlignVertical: TextAlignVertical.center,
             decoration: InputDecoration(
-              suffixIcon: suffixIcon,
-              prefixIcon: prefixIcon,
-              prefix: prefix,
+              suffixIcon: widget.suffixIcon,
+              prefixIcon: widget.prefixIcon,
+              prefix: widget.prefix,
               hintStyle: TextStyle(
-                color: AppColors.colorA2A2A2,
+                color: widget.hintTextColor ?? AppColors.colorA2A2A2,
                 fontWeight: FontWeight.w500,
-                fontSize: Dimens.fourteen,
+                fontSize: widget.hintTextSize ?? Dimens.fourteen,
                 fontFamily: Constants.primaryFontFamily,
               ),
               filled: true,
-              fillColor: fillColor ?? AppColors.color1C1C20,
-              hintText: text ?? '',
-              counterText: '',
+              fillColor: widget.fillColor ?? AppColors.color1C1C20,
+              hintText: widget.text ?? '',
+              counterText: widget.showCounterText
+                  ? '${widget.controller.text.length}/${widget.maxLength ?? 35}'
+                  : '',
               enabled: true,
-              contentPadding: padding ?? Dimens.edgeInsetsSH14V15,
+              contentPadding: widget.padding ?? Dimens.edgeInsetsSH14V15,
               border: border,
               enabledBorder: border,
-
+              counterStyle: TextStyle(
+                color: AppColors.colorWhite,
+                fontSize: Dimens.fourteen,
+                fontWeight: FontWeight.w500,
+                fontFamily: Constants.primaryFontFamily,
+              ),
               disabledBorder: border,
               errorBorder: border,
               focusedBorder: border.copyWith(
@@ -171,10 +200,11 @@ class AppTextField extends StatelessWidget {
                 ),
               ),
               focusedErrorBorder: border,
-              constraints: textFieldWidth != null && texFieldHeight != null
+              constraints:
+                  widget.textFieldWidth != null && widget.texFieldHeight != null
                   ? BoxConstraints(
-                      maxWidth: textFieldWidth!,
-                      maxHeight: texFieldHeight!,
+                      maxWidth: widget.textFieldWidth!,
+                      maxHeight: widget.texFieldHeight!,
                     )
                   : null,
             ),

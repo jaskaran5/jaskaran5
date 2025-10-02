@@ -221,8 +221,10 @@ class CreateProfileView extends GetView<CreateProfileController> {
                     AppTextField(
                       controller: controller.aboutMe,
                       text: TranslationKeys.aboutMe.tr,
+                      minLines: 3,
                       maxLines: 3,
                       maxLength: 250,
+                      showCounterText: true,
                       textInputFormatter: [
                         FilteringTextInputFormatter(
                           RegExp(r'[a-zA-Z ]'),

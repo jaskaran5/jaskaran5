@@ -150,4 +150,6 @@ var fr = <String, String>{
       'Autoriser l’accès à la localisation pour que GATE01 puisse suggérer des propriétés près de vous',
   TranslationKeys.locationDenied:
       'La permission de localisation est définitivement refusée. Veuillez l’activer dans les paramètres de l’application.',
+  TranslationKeys.deleteAccountSubTitle:
+      "Êtes-vous sûr de vouloir supprimer votre compte?Cette action est permanente et ne peut pas être annulée.",
 };
