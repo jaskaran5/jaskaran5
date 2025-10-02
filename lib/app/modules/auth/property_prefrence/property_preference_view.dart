@@ -307,7 +307,13 @@ class PropertyPreferenceView extends StatelessWidget {
                   Padding(
                     padding: Dimens.edgeInsets20,
                     child: CustomButton(
-                      onTapButton: () {},
+                      onTapButton: () {
+                        LocalStorage.instance.write(
+                          keyName: Constants.isLogin,
+                          value: true,
+                        );
+                        Get.offAllNamed(Routes.dashBoardView);
+                      },
                       buttonTitle: TranslationKeys.submit.tr,
                     ),
                   ),
