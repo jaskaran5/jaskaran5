@@ -154,4 +154,6 @@ var de = <String, String>{
       'Der Standortzugriff ist dauerhaft verweigert. Bitte aktivieren Sie ihn in den App‑Einstellungen.',
   TranslationKeys.deleteAccountSubTitle:
       "Sind Sie sicher, dass Sie Ihr Konto löschen möchten?Diese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden.",
+  TranslationKeys.sureLogOut:
+  "Möchten Sie sich wirklich abmelden? Sie müssen sich erneut anmelden, um auf Ihr Konto zuzugreifen.",
 };

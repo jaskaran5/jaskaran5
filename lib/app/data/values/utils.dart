@@ -117,6 +117,7 @@ abstract class Utils {
     double? borderRadius,
     bool shoShadow = true,
     bool isDismissible = true,
+    bool isScroll = false,
   }) {
     return Get.bottomSheet(
       DecoratedBox(
@@ -139,6 +140,7 @@ abstract class Utils {
       ),
       backgroundColor: backGroundColor ?? AppColors.color121214,
       isDismissible: isDismissible,
+      isScrollControlled: isScroll,
       shape: OutlineInputBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(borderRadius ?? Dimens.fifteen),

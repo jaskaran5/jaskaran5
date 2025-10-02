@@ -130,16 +130,22 @@ class CustomCacheNetworkImage extends StatelessWidget {
     double height,
     BorderRadius borderRadius,
   ) {
-    if (userName == null && userName?.isEmpty == true) {
-      return CircleAvatar(
-        radius: width / 2,
-        backgroundColor: AppColors.colorD6FF41,
+    if (userName != null && userName?.isNotEmpty == true) {
+      return Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: AppColors.colorD6FF41,
+          borderRadius: borderRadius,
+        ),
+        alignment: Alignment.center,
         child: AppText(
           text: userName![0].toUpperCase(),
           fontWeight: FontWeight.w700,
           color: AppColors.color121214,
+          textAlign: TextAlign.center,
           maxLines: 1,
-          fontSize: Dimens.sixteen,
+          fontSize: Dimens.twentyFour,
         ),
       );
     }

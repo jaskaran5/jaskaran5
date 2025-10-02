@@ -152,4 +152,6 @@ var fr = <String, String>{
       'La permission de localisation est définitivement refusée. Veuillez l’activer dans les paramètres de l’application.',
   TranslationKeys.deleteAccountSubTitle:
       "Êtes-vous sûr de vouloir supprimer votre compte?Cette action est permanente et ne peut pas être annulée.",
+  TranslationKeys.sureLogOut:
+  "Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez vous reconnecter pour accéder à votre compte.",
 };

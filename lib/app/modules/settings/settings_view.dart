@@ -241,6 +241,7 @@ class SettingsView extends GetView<DashBoardController> {
                       onTapButton: () {
                         Utils.appBottomSheet(
                           borderRadius: Dimens.thirtyTwo,
+                          isScroll: true,
                           content: CustomBottomSheet(
                             title: ''
                                 .capitalizeEachWord(
@@ -266,11 +267,11 @@ class SettingsView extends GetView<DashBoardController> {
                       onTapButton: () {
                         Utils.appBottomSheet(
                           borderRadius: Dimens.thirtyTwo,
+                          isScroll: true,
                           content: CustomBottomSheet(
                             title:
                                 "${''.capitalizeEachWord(TranslationKeys.logOut).tr}?",
-                            subTitle:
-                                'Lorem ipsum dolor sit amet consectetur. Adipiscing maecenas netus non at urna dictum.',
+                            subTitle: TranslationKeys.sureLogOut.tr,
                             svgPath: Assets.logout,
                             actionButtonTitle: TranslationKeys.yes.tr,
                             onTapSuccess: () {
