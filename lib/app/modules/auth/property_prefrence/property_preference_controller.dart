@@ -73,7 +73,6 @@ class PropertyPreferenceController extends GetxController {
           .apiResponse(
             (response) {
               if (response.success == true) {
-                print('Data :${response.data}');
               }
             },
             onError: (error) {

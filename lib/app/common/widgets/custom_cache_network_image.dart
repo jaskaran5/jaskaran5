@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shimmer/shimmer.dart';
 
-import '../../data/values/assets.dart';
 import '../../data/values/styles/app_colors.dart';
 
 class CustomCacheNetworkImage extends StatelessWidget {
@@ -44,11 +43,11 @@ class CustomCacheNetworkImage extends StatelessWidget {
     final BorderRadius borderRadius =
         imageBorderRadius ?? BorderRadius.circular(imageRadius ?? 0);
 
-    if (isSvg == true && img.isEmpty) {
+    if (isSvg == true) {
       return ClipRRect(
         borderRadius: borderRadius,
         child: SvgPicture.asset(
-          Assets.user,
+          img,
           width: finalWidth,
           height: finalHeight,
           fit: fit ?? BoxFit.contain,
