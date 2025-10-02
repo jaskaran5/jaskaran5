@@ -224,87 +224,85 @@ class PropertyPreferenceView extends StatelessWidget {
                     color: AppColors.colorWhite.withValues(alpha: .06),
                     thickness: Dimens.two,
                   ),
-                  Obx(() {
-                    return Padding(
-                      padding: Dimens.edgeInsets20,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: Dimens.eighteen,
-                        children: [
-                          AppText(
-                            text: TranslationKeys.preferredSizeRange.tr,
-                            fontWeight: FontWeight.w600,
-                            maxLines: 1,
+                  Padding(
+                    padding: Dimens.edgeInsets20,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: Dimens.eighteen,
+                      children: [
+                        AppText(
+                          text: TranslationKeys.preferredSizeRange.tr,
+                          fontWeight: FontWeight.w600,
+                          maxLines: 1,
+                        ),
+                        // CustomToggleButton(
+                        //   isSqftSelected: controller.isSqrFeet.value,
+                        //   onToggle: (value) {
+                        //     controller.isSqrFeet.value = value;
+                        //   },
+                        // ),
+                        RangeSlider(
+                          min: 0,
+                          max: 10,
+                          values: RangeValues(4, 8),
+                          onChanged: (value) {},
+                          activeColor: AppColors.colorD6FF41,
+                          inactiveColor: AppColors.colorWhite.withValues(
+                            alpha: .38,
                           ),
-                          // CustomToggleButton(
-                          //   isSqftSelected: controller.isSqrFeet.value,
-                          //   onToggle: (value) {
-                          //     controller.isSqrFeet.value = value;
-                          //   },
-                          // ),
-                          RangeSlider(
-                            min: 0,
-                            max: 10,
-                            values: RangeValues(4, 8),
-                            onChanged: (value) {},
-                            activeColor: AppColors.colorD6FF41,
-                            inactiveColor: AppColors.colorWhite.withValues(
-                              alpha: .38,
+                        ),
+                        Row(
+                          spacing: Dimens.eighteen,
+                          children: [
+                            Expanded(
+                              child: Container(
+                                padding: Dimens.edgeInsetsSH14V15,
+                                decoration: BoxDecoration(
+                                  color: AppColors.color1C1C20,
+                                  borderRadius: BorderRadius.circular(
+                                    Dimens.twelve,
+                                  ),
+                                  border: Border.all(
+                                    color: AppColors.colorWhite.withValues(
+                                      alpha: .06,
+                                    ),
+                                    width: Dimens.one,
+                                  ),
+                                ),
+                                child: AppText(
+                                  text: '\$120 m²',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: Dimens.twelve,
+                                ),
+                              ),
                             ),
-                          ),
-                          Row(
-                            spacing: Dimens.eighteen,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  padding: Dimens.edgeInsetsSH14V15,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.color1C1C20,
-                                    borderRadius: BorderRadius.circular(
-                                      Dimens.twelve,
-                                    ),
-                                    border: Border.all(
-                                      color: AppColors.colorWhite.withValues(
-                                        alpha: .06,
-                                      ),
-                                      width: Dimens.one,
-                                    ),
+                            Expanded(
+                              child: Container(
+                                padding: Dimens.edgeInsetsSH14V15,
+                                decoration: BoxDecoration(
+                                  color: AppColors.color1C1C20,
+                                  borderRadius: BorderRadius.circular(
+                                    Dimens.twelve,
                                   ),
-                                  child: AppText(
-                                    text: '\$120 m²',
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: Dimens.twelve,
+                                  border: Border.all(
+                                    color: AppColors.colorWhite.withValues(
+                                      alpha: .06,
+                                    ),
+                                    width: Dimens.one,
                                   ),
                                 ),
-                              ),
-                              Expanded(
-                                child: Container(
-                                  padding: Dimens.edgeInsetsSH14V15,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.color1C1C20,
-                                    borderRadius: BorderRadius.circular(
-                                      Dimens.twelve,
-                                    ),
-                                    border: Border.all(
-                                      color: AppColors.colorWhite.withValues(
-                                        alpha: .06,
-                                      ),
-                                      width: Dimens.one,
-                                    ),
-                                  ),
-                                  child: AppText(
-                                    text: '\$150 m²',
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: Dimens.twelve,
-                                  ),
+                                child: AppText(
+                                  text: '\$150 m²',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: Dimens.twelve,
                                 ),
                               ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
 
                   Padding(
                     padding: Dimens.edgeInsets20,

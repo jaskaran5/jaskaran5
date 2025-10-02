@@ -85,24 +85,22 @@ class SignUpView extends GetView<SignUpController> {
                           width: Dimens.twentyFour,
                         ),
                       ),
-                      suffixIcon: Obx(() {
-                        return InkWell(
-                          onTap: () {
-                            controller.showPass.value =
-                                !controller.showPass.value;
-                          },
-                          child: Padding(
-                            padding: Dimens.edgeInsets14,
-                            child: SvgPicture.asset(
-                              controller.showPass.value
-                                  ? Assets.eye
-                                  : Assets.eyeSlash,
-                              height: Dimens.twentyFour,
-                              width: Dimens.twentyFour,
-                            ),
+                      suffixIcon: InkWell(
+                        onTap: () {
+                          controller.showPass.value =
+                              !controller.showPass.value;
+                        },
+                        child: Padding(
+                          padding: Dimens.edgeInsets14,
+                          child: SvgPicture.asset(
+                            controller.showPass.value
+                                ? Assets.eye
+                                : Assets.eyeSlash,
+                            height: Dimens.twentyFour,
+                            width: Dimens.twentyFour,
                           ),
-                        );
-                      }),
+                        ),
+                      ),
                     );
                   }),
                   Dimens.boxH20,
@@ -110,7 +108,7 @@ class SignUpView extends GetView<SignUpController> {
                     return AppTextField(
                       controller: controller.confirmPassword,
                       text: TranslationKeys.confirmPassword.tr,
-                      isObscure: !controller.showPass.value,
+                      isObscure: !controller.showConfirmPass.value,
                       prefixIcon: Padding(
                         padding: Dimens.edgeInsets14,
                         child: SvgPicture.asset(
@@ -119,24 +117,22 @@ class SignUpView extends GetView<SignUpController> {
                           width: Dimens.twentyFour,
                         ),
                       ),
-                      suffixIcon: Obx(() {
-                        return InkWell(
-                          onTap: () {
-                            controller.showConfirmPass.value =
-                                !controller.showConfirmPass.value;
-                          },
-                          child: Padding(
-                            padding: Dimens.edgeInsets14,
-                            child: SvgPicture.asset(
-                              controller.showConfirmPass.value
-                                  ? Assets.eye
-                                  : Assets.eyeSlash,
-                              height: Dimens.twentyFour,
-                              width: Dimens.twentyFour,
-                            ),
+                      suffixIcon: InkWell(
+                        onTap: () {
+                          controller.showConfirmPass.value =
+                              !controller.showConfirmPass.value;
+                        },
+                        child: Padding(
+                          padding: Dimens.edgeInsets14,
+                          child: SvgPicture.asset(
+                            controller.showConfirmPass.value
+                                ? Assets.eye
+                                : Assets.eyeSlash,
+                            height: Dimens.twentyFour,
+                            width: Dimens.twentyFour,
                           ),
-                        );
-                      }),
+                        ),
+                      ),
                     );
                   }),
                   Dimens.boxH20,
