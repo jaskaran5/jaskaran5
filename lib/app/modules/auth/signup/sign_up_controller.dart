@@ -55,7 +55,7 @@ class SignUpController extends GetxController {
                 if (response.data != null) {
                   LocalStorage.instance.write(
                     keyName: Constants.authToken,
-                    value: "Bearer${response.data['token'].toString()}",
+                    value: "Bearer ${response.data['token'].toString()}",
                   );
                 }
                 Get.toNamed(Routes.createProfileView);
