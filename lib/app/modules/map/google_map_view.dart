@@ -175,6 +175,7 @@ class GoogleMapView extends StatelessWidget {
                     },
                     style: LocationServices.instance.mapStyleJson(),
                     markers: dashBoardController.markers,
+                    zoomControlsEnabled: false,
                   );
                 },
               ),

@@ -190,7 +190,7 @@ class HomeView extends GetView<DashBoardController> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            // Get.toNamed(Routes.filterView);
+                            Get.toNamed(Routes.filterView);
                           },
                           child: Container(
                             height: Dimens.fifty,

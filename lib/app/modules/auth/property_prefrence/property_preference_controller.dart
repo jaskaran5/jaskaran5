@@ -8,6 +8,7 @@ import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../common/widgets/common_success_view.dart';
@@ -18,6 +19,8 @@ class PropertyPreferenceController extends GetxController {
   ApiHelper apiHelper = ApiHelper.to;
 
   final searchLocation = TextEditingController();
+  Rx<RangeValues> sizeRange = Rx<RangeValues>(RangeValues(50, 300));
+  Rxn<RangeValues> budgetRange = Rxn<RangeValues>(null);
 
   RxBool isSqrFeet = true.obs;
 
@@ -62,6 +65,11 @@ class PropertyPreferenceController extends GetxController {
     for (var item in lookingForList) {
       item.isSelected = (item.title == selectedTitle);
     }
+    if (selectedTitle.toLowerCase() == 'buy') {
+      budgetRange.value = RangeValues(1100000, 3500000);
+    } else {
+      budgetRange.value = RangeValues(1000, 5000);
+    }
     update();
   }
 
@@ -72,8 +80,7 @@ class PropertyPreferenceController extends GetxController {
           .getApi(ApiEndPoints.getPreference)
           .apiResponse(
             (response) {
-              if (response.success == true) {
-              }
+              if (response.success == true) {}
             },
             onError: (error) {
               Utils.toastMessage(message: error ?? '');
@@ -90,16 +97,17 @@ class PropertyPreferenceController extends GetxController {
   /// post the preference data
   Future<void> postPreferenceData() async {
     try {
+      final budgetValue = budgetRange.value ?? RangeValues(1100000, 3500000);
       final body = {
         'purpose': lookingForList
             .firstWhereOrNull((element) => element.isSelected)
             ?.title,
         'cities': '',
-        'budgetRangeMin': '',
-        'budgetRangeMax': '',
+        'budgetRangeMin': budgetValue.start,
+        'budgetRangeMax': budgetValue.end,
         'propertyTypes': '',
-        'sizeRangeMin': '',
-        'sizeRangeMax': '',
+        'sizeRangeMin': sizeRange.value.start,
+        'sizeRangeMax': sizeRange.value.end,
         'rangeType': "m²",
       };
 
