@@ -72,7 +72,7 @@ class CustomPropertySelectTile extends StatelessWidget {
                 onRemove!(title ?? '');
               },
               child: Icon(
-                Icons.add,
+                Icons.clear,
                 size: Dimens.eighteen,
                 color: AppColors.colorD6FF41,
               ),

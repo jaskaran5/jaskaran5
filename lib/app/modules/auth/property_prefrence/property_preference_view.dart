@@ -223,10 +223,10 @@ class PropertyPreferenceView extends StatelessWidget {
                     );
                   }),
 
-                  Divider(
-                    color: AppColors.colorWhite.withValues(alpha: .06),
-                    thickness: Dimens.two,
-                  ),
+                  // Divider(
+                  //   color: AppColors.colorWhite.withValues(alpha: .06),
+                  //   thickness: Dimens.two,
+                  // ),
                   // CustomPropertyView(
                   //   onTap:(selectedData) {
                   //

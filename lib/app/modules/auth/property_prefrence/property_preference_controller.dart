@@ -7,7 +7,6 @@ import 'package:Gate01/app/data/values/internationalization/translation_keys.dar
 import 'package:Gate01/app/data/values/local_storage.dart';
 import 'package:Gate01/app/data/values/utils.dart';
 import 'package:Gate01/app/routes/app_pages.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
