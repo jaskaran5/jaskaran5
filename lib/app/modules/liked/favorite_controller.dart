@@ -58,7 +58,7 @@ class FavoriteController extends GetxController {
                 }
                 isFromPagination.value = false;
                 favoriteList.addAll(fetchedProperties);
-              }else{
+              } else {
                 favoriteHsMoreData.value = false;
                 isFromPagination.value = false;
               }
@@ -81,18 +81,22 @@ class FavoriteController extends GetxController {
       final body = {
         "propertyID": property.id,
         "type": property.isLiked,
-        "id": property.id,
+        "id": property.listingID,
       };
       apiHelper
           .postApi(ApiEndPoints.likeUnlikeProperty, body)
           .apiResponse(
             (response) {
-          if (response.success == true) {}
-        },
-        onError: (error) {
-          Utils.toastMessage(message: error ?? '');
-        },
-      );
+              if (response.success == true) {
+                favoriteList.removeWhere(
+                  (element) => element.id == property.id,
+                );
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
     } catch (e, s) {
       debugPrint('likeDislikePost Error ${e.toString()} and stack $s');
       Utils.toastMessage(message: e.toString());
