@@ -2,6 +2,8 @@ abstract class ApiEndPoints {
   static final String baseUrl = "https://manish.parastechnologies.in/gate01/";
   static final String apiUrl = "${baseUrl}api/v1/";
   static final String imageBaseUrl = "${baseUrl}storage/app/public/users/";
+  static final String propertyImageBaseUrl =
+      "${baseUrl}storage/app/public/properties/";
   static final String register = "users/register";
   static final String login = "users/login";
   static final String forgotPassword = "users/forgot/password/mail";
@@ -21,4 +23,8 @@ abstract class ApiEndPoints {
   static final String changeLanguage = "users/language/change";
   static final String getPreference = "users/property/preference/detail";
   static final String postPreference = "users/property/preference/add";
+  static final String getProperties = "home/properties";
+  static final String favoriteLists = "users/property/favourite/list";
+  static final String likeUnlikeProperty = "users/property/favourite/add";
+  static final String mapData = "home/properties/nearby";
 }

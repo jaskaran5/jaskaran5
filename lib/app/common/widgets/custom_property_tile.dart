@@ -14,12 +14,12 @@ class CustomPropertyTile extends StatelessWidget {
     required this.title,
     required this.subTitle,
     required this.price,
-    required this.priceType,
+
     this.onTapLike,
     this.isLiked = false,
     this.onTapShare,
   });
-  final String imageUrl, title, subTitle, price, priceType;
+  final String imageUrl, title, subTitle, price;
   final bool isLiked;
   final Function()? onTapLike, onTapShare;
 
@@ -89,12 +89,14 @@ class CustomPropertyTile extends StatelessWidget {
                         text: title,
                         fontSize: Dimens.sixteen,
                         fontWeight: FontWeight.w600,
+                        textAlign: TextAlign.start,
                       ),
                       AppText(
                         text: subTitle,
                         fontSize: Dimens.twelve,
                         fontWeight: FontWeight.w500,
                         color: AppColors.colorWhite.withValues(alpha: .6),
+                        textAlign: TextAlign.start,
                       ),
                     ],
                   ),
@@ -106,7 +108,7 @@ class CustomPropertyTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(Dimens.six),
                   ),
                   child: AppText(
-                    text: '$price/$priceType',
+                    text: price,
                     fontWeight: FontWeight.w600,
                     fontSize: Dimens.sixteen,
                     color: AppColors.colorD6FF41,

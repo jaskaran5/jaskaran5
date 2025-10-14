@@ -14,6 +14,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
 import '../../data/api_helper/api_end_points.dart';
+import '../../data/models/property_model.dart';
 import '../../data/values/location_services/location_services.dart'
     show LocationServices;
 import '../../data/values/utils.dart';
@@ -30,9 +31,9 @@ class DashBoardController extends GetxController {
     printInfo(info: 'Selected Tab $index');
     selectedIndex.value = index;
     if (index == 1) {
-      addMarker();
       await Future.delayed(Duration(milliseconds: 250));
-      fetchLocationAndAddress();
+      await fetchLocationAndAddress();
+      getMapData();
     }
   }
 
@@ -53,13 +54,16 @@ class DashBoardController extends GetxController {
     }
   }
 
+  /// used to search the property
+  final searchTextEditingController = TextEditingController();
+
   /// used for show the notification
   RxBool enableNotification = false.obs;
 
   /// used for show the profile data .
   Rx<ProfileModel?> profileData = Rx<ProfileModel?>(null);
 
-  ///delete account api
+  ///get profile api
   Future<void> getProfile({bool showLoading = true}) async {
     try {
       await apiHelper
@@ -110,42 +114,18 @@ class DashBoardController extends GetxController {
 
   RxString selectedMapId = ''.obs;
 
-  final List<Map<String, dynamic>> locationData = [
-    {
-      "latLng": LatLng(30.70699, 76.691372), // Sector 74, Mohali
-      "imageUrl":
-          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
-    },
-    {
-      "latLng": LatLng(30.70894, 76.68755), // Sector 74, Mohali
-      "imageUrl":
-          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
-    },
-    {
-      "latLng": LatLng(30.7099062, 76.704571), // Sector 74A, Mohali
-      "imageUrl":
-          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
-    },
-    {
-      "latLng": LatLng(
-        30.716588,
-        76.701648,
-      ), // Phase 7, Industrial Area, Mohali
-      "imageUrl":
-          "https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A",
-    },
-  ];
-
   /// add customMarker
   Future<void> addMarker() async {
     final Set<Marker> newMarkers = {};
 
-    for (int i = 0; i < locationData.length; i++) {
-      final data = locationData[i];
-      final LatLng latLng = data['latLng'];
-      final String imageUrl = data['imageUrl'];
+    for (int i = 0; i < mapList.length; i++) {
+      final data = mapList[i];
+      // final LatLng latLng = data;
+      final String imageUrl = data.images?.isEmpty == true
+          ? ''
+          : "${ApiEndPoints.propertyImageBaseUrl}${data.images?.first}";
 
-      final bool isSelected = i.toString() == selectedMapId.value;
+      final bool isSelected = data.id.toString() == selectedMapId.value;
 
       final BitmapDescriptor customIcon =
           await CustomMarker(
@@ -159,7 +139,7 @@ class DashBoardController extends GetxController {
       newMarkers.add(
         Marker(
           markerId: MarkerId(i.toString()),
-          position: latLng,
+          // position: ,
           icon: customIcon,
           onTap: () {
             if (selectedMapId.value != i.toString()) {
@@ -173,5 +153,129 @@ class DashBoardController extends GetxController {
 
     markers.addAll(newMarkers);
     update(['mapView']);
+  }
+
+  int pageNo = 0;
+  RxBool propertyHaveMoreData = true.obs;
+  RxBool isFromPagination = false.obs;
+
+  RxList<PropertyModel> propertyList = <PropertyModel>[].obs;
+
+  Future<void> getProperties({
+    bool isRefresh = false,
+    bool isLoading = false,
+  }) async {
+    if (isRefresh) {
+      pageNo = 0;
+      propertyHaveMoreData.value = true;
+      propertyList.clear();
+    }
+
+    isFromPagination.value = isLoading;
+
+    try {
+      final body = {'pageNo': pageNo, 'limit': 10};
+
+      await apiHelper
+          .postApi(ApiEndPoints.getProperties, body)
+          .apiResponse(
+            showLoading: false,
+            (response) {
+              if (response.success == true && response.data != null) {
+                List<PropertyModel> fetchedProperties =
+                    List<PropertyModel>.from(
+                      response.data.map((x) => PropertyModel.fromJson(x)),
+                    );
+
+                /// If less than limit, no more data
+                if (fetchedProperties.length < 10) {
+                  propertyHaveMoreData.value = false;
+                } else {
+                  pageNo++;
+                }
+
+                propertyList.addAll(fetchedProperties);
+                isFromPagination.value = false;
+              } else {
+                propertyHaveMoreData.value = false;
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e, s) {
+      debugPrint('getProperties Error ${e.toString()} and stack $s');
+      propertyHaveMoreData.value = false;
+      isFromPagination.value = false;
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  /// used to like and dislike property.
+  Future<void> likeDislikePost({required PropertyModel property}) async {
+    try {
+      final body = {
+        "propertyID": property.id,
+        "type": property.isLiked,
+        if (property.isLiked == 1) "id": property.listingID,
+      };
+      apiHelper
+          .postApi(ApiEndPoints.likeUnlikeProperty, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true) {
+                final index = propertyList.indexWhere(
+                  (p) => p.id == property.id,
+                );
+                if (index != -1) {
+                  /// Toggle the isLiked value directly
+                  propertyList[index].isLiked = property.isLiked == 1 ? 0 : 1;
+                }
+              }
+            },
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e, s) {
+      debugPrint('likeDislikePost Error ${e.toString()} and stack $s');
+      Utils.toastMessage(message: e.toString());
+    }
+  }
+
+  RxList<PropertyModel> mapList = <PropertyModel>[].obs;
+
+  /// used to get the map data
+  Future<void> getMapData({bool isFromSearch = false}) async {
+    try {
+      final body = {
+        "latitude": currentLatLong?.latitude,
+        "longitude": currentLatLong?.longitude,
+        if (isFromSearch) "search": searchTextEditingController.text.trim(),
+      };
+      mapList.clear();
+      await apiHelper
+          .postApi(ApiEndPoints.mapData, body)
+          .apiResponse(
+            (response) {
+              if (response.success == true && response.data != null) {
+                List<PropertyModel> fetchedProperties =
+                    List<PropertyModel>.from(
+                      response.data.map((x) => PropertyModel.fromJson(x)),
+                    );
+                mapList.addAll(fetchedProperties);
+                addMarker();
+              }
+            },
+
+            onError: (error) {
+              Utils.toastMessage(message: error ?? '');
+            },
+          );
+    } catch (e, s) {
+      debugPrint('getMapData Error ${e.toString()} and stack $s');
+      Utils.toastMessage(message: e.toString());
+    }
   }
 }

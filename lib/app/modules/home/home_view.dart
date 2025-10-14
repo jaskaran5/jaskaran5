@@ -15,8 +15,44 @@ import '../../common/widgets/custom_cache_network_image.dart';
 import '../../data/values/constants.dart';
 import '../../data/values/styles/app_colors.dart';
 
-class HomeView extends GetView<DashBoardController> {
+class HomeView extends StatefulWidget {
   const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  final ScrollController scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    final controller = Get.find<DashBoardController>();
+    WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
+      await controller.fetchLocationAndAddress();
+      if (controller.profileData.value == null) {
+        controller.getProfile();
+      }
+      controller.getProperties(isRefresh: true);
+
+      scrollController.addListener(() {
+        if (scrollController.hasClients &&
+            (scrollController.position.pixels >=
+                scrollController.position.maxScrollExtent)) {
+          if (controller.propertyHaveMoreData.value) {
+            controller.getProperties(isLoading: true);
+          }
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    scrollController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,15 +61,6 @@ class HomeView extends GetView<DashBoardController> {
       body: PopScope(
         canPop: false,
         child: GetBuilder<DashBoardController>(
-          initState: (state) {
-            WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
-              await controller.fetchLocationAndAddress();
-              if (controller.profileData.value == null) {
-                controller.getProfile();
-              }
-            });
-          },
-
           builder: (controller) {
             return SafeArea(
               child: Padding(
@@ -211,31 +238,82 @@ class HomeView extends GetView<DashBoardController> {
                     ),
                     Dimens.boxH16,
                     Expanded(
-                      child: ListView.builder(
-                        padding: Dimens.edgeInsets0.copyWith(
-                          bottom: Dimens.fifty,
-                        ),
-                        itemCount: 10,
-                        physics: AlwaysScrollableScrollPhysics(),
-                        itemBuilder: (context, index) => Padding(
-                          padding: Dimens.edgeInsets0.copyWith(
-                            bottom: Dimens.eighteen,
-                          ),
-                          child: InkWell(
-                            onTap: () {
-                              Get.toNamed(Routes.propertyDetailView);
-                            },
-                            child: CustomPropertyTile(
-                              imageUrl:
-                                  'https://i.ytimg.com/vi/_L6jEtMK8No/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD3Jf8E6GHx6CjfSmFk80hileTi_A',
-                              title: 'The east apartment',
-                              subTitle: '4517 Washington Ave. Manchester',
-                              price: '\$150',
-                              priceType: 'sqft',
-                              onTapLike: () {},
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          controller.getProperties(isRefresh: true);
+                        },
+                        child: Obx(() {
+                          final list = controller.propertyList;
+                          final hasMore = controller.propertyHaveMoreData.value;
+                          final showMoreLoader =
+                              controller.isFromPagination.value;
+
+                          if (controller.propertyList.isEmpty && !hasMore) {
+                            /// Show empty state widget when list is empty
+                            return Center(
+                              child: Text(
+                                'No data found',
+                                style: TextStyle(
+                                  fontSize: Dimens.sixteen,
+                                  color: AppColors.colorA4A4A4,
+                                ),
+                              ),
+                            );
+                          }
+                          return ListView.builder(
+                            controller: scrollController,
+                            padding: Dimens.edgeInsets0.copyWith(
+                              bottom: Dimens.fifty,
                             ),
-                          ),
-                        ),
+                            itemCount: list.length + (hasMore ? 1 : 0),
+                            itemBuilder: (context, index) {
+                              if (index < list.length) {
+                                final property = list[index];
+                                return Padding(
+                                  padding: Dimens.edgeInsets0.copyWith(
+                                    bottom: Dimens.eighteen,
+                                  ),
+                                  child: InkWell(
+                                    onTap: () {
+                                      Get.toNamed(
+                                        Routes.propertyDetailView,
+                                        arguments: property,
+                                      );
+                                    },
+                                    child: CustomPropertyTile(
+                                      imageUrl:
+                                          property.images?.isNotEmpty == true
+                                          ? "${ApiEndPoints.propertyImageBaseUrl}${property.images?.first}"
+                                          : '',
+                                      title: property.title ?? '',
+                                      subTitle: property.location ?? '',
+                                      price: property.price ?? '',
+                                      isLiked: property.isLiked == 1,
+                                      onTapLike: () {
+                                        controller.likeDislikePost(
+                                          property: property,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                );
+                              } else {
+                                /// Pagination loader item
+                                return showMoreLoader &&
+                                        controller.propertyList.isNotEmpty
+                                    ? const Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: 16,
+                                        ),
+                                        child: Center(
+                                          child: CircularProgressIndicator(),
+                                        ),
+                                      )
+                                    : Dimens.box0;
+                              }
+                            },
+                          );
+                        }),
                       ),
                     ),
                   ],
