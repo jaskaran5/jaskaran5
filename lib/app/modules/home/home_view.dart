@@ -277,7 +277,7 @@ class _HomeViewState extends State<HomeView> {
                                     onTap: () {
                                       Get.toNamed(
                                         Routes.propertyDetailView,
-                                        arguments: property,
+                                        arguments: property.id,
                                       );
                                     },
                                     child: CustomPropertyTile(

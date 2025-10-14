@@ -73,7 +73,7 @@ class LikedView extends StatelessWidget {
                             onTap: () {
                               Get.toNamed(
                                 Routes.propertyDetailView,
-                                arguments: favorite,
+                                arguments: favorite.id,
                               );
                             },
                             child: CustomPropertyTile(

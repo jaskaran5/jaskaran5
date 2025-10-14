@@ -15,6 +15,7 @@ import 'package:Gate01/app/modules/auth/signup/sign_up_view.dart';
 import 'package:Gate01/app/modules/auth/susbcription/choose_plan_view.dart';
 import 'package:Gate01/app/modules/dashboard/dashboard_bindings.dart';
 import 'package:Gate01/app/modules/dashboard/dashboard_view.dart';
+import 'package:Gate01/app/modules/property/property_detail_bindings.dart';
 import 'package:Gate01/app/modules/property/property_detail_view.dart';
 import 'package:Gate01/app/modules/settings/views/change_language_view.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
@@ -137,6 +138,7 @@ abstract class AppPages {
     GetPage(
       name: Routes.propertyDetailView,
       page: () => PropertyDetailView(),
+      binding: PropertyDetailBindings(),
       transition: transition,
       transitionDuration: transitionDuration,
     ),
