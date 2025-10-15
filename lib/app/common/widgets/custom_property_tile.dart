@@ -78,6 +78,8 @@ class CustomPropertyTile extends StatelessWidget {
             padding: Dimens.edgeInsetsSH8,
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Dimens.twelve,
               children: [
                 Expanded(
                   child: Column(
