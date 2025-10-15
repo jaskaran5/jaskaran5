@@ -78,7 +78,7 @@ class PropertyDetailView extends StatelessWidget {
                                         children: [
                                           InkWell(
                                             onTap: () {
-                                              Get.back();
+
                                             },
                                             child: SvgPicture.asset(
                                               Assets.postShare,
@@ -135,6 +135,8 @@ class PropertyDetailView extends StatelessWidget {
                               Dimens.boxH20,
                               Row(
                                 mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: Dimens.eight,
                                 children: [
                                   Expanded(
                                     child: AppText(
@@ -144,10 +146,10 @@ class PropertyDetailView extends StatelessWidget {
                                               ?.title ??
                                           '',
                                       fontWeight: FontWeight.w700,
-
-                                      fontSize: Dimens.twentyFour,
+                                      height: 1.1,
+                                      fontSize: Dimens.twentyTwo,
                                       textAlign: TextAlign.start,
-                                      maxLines: 1,
+
                                     ),
                                   ),
                                   AppText(
