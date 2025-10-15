@@ -212,35 +212,41 @@ class DashBoardController extends GetxController {
     }
   }
 
-  /// used to like and dislike property.
+  /// Toggles the like/dislike state of a property.
   Future<void> likeDislikePost({required PropertyModel property}) async {
+    final isLiking = property.isLiked == 0;
+
+    final body = {
+      "propertyID": property.id,
+      "type": isLiking ? 1 : 0,
+      if (!isLiking) "listingID": property.listingID,
+    };
+
     try {
-      final body = {
-        "propertyID": property.id,
-        "type": property.isLiked,
-        if (property.isLiked == 1) "id": property.listingID,
-      };
-      apiHelper
+      await apiHelper
           .postApi(ApiEndPoints.likeUnlikeProperty, body)
           .apiResponse(
+            showLoading: false,
             (response) {
               if (response.success == true) {
                 final index = propertyList.indexWhere(
                   (p) => p.id == property.id,
                 );
                 if (index != -1) {
-                  /// Toggle the isLiked value directly
-                  propertyList[index].isLiked = property.isLiked == 1 ? 0 : 1;
+                  /// Toggle like status
+                  var updatedProperty = propertyList[index];
+                  updatedProperty.isLiked = isLiking ? 1 : 0;
+                  update();
                 }
               }
             },
             onError: (error) {
-              Utils.toastMessage(message: error ?? '');
+              Utils.toastMessage(message: error ?? 'Something went wrong');
             },
           );
     } catch (e, s) {
-      debugPrint('likeDislikePost Error ${e.toString()} and stack $s');
-      Utils.toastMessage(message: e.toString());
+      debugPrint('likeDislikePost Error: $e\nStackTrace: $s');
+      Utils.toastMessage(message: 'Failed to update like status.');
     }
   }
 
@@ -278,7 +284,4 @@ class DashBoardController extends GetxController {
       Utils.toastMessage(message: e.toString());
     }
   }
-
-
-
 }

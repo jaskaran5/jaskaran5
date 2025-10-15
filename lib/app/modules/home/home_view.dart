@@ -240,7 +240,7 @@ class _HomeViewState extends State<HomeView> {
                     Expanded(
                       child: RefreshIndicator(
                         onRefresh: () async {
-                          controller.getProperties(isRefresh: true);
+                          await controller.getProperties(isRefresh: true);
                         },
                         child: Obx(() {
                           final list = controller.propertyList;
@@ -277,7 +277,9 @@ class _HomeViewState extends State<HomeView> {
                                     onTap: () {
                                       Get.toNamed(
                                         Routes.propertyDetailView,
-                                        arguments: property.id,
+                                        arguments: {
+                                          "id":property.id,
+                                        },
                                       );
                                     },
                                     child: CustomPropertyTile(

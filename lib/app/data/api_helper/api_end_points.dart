@@ -27,5 +27,5 @@ abstract class ApiEndPoints {
   static final String favoriteLists = "users/property/favourite/list";
   static final String likeUnlikeProperty = "users/property/favourite/add";
   static final String mapData = "home/properties/nearby";
-  static final String getPropertyDetail = "home/property/detail/id";
+  static final String getPropertyDetail = "home/property/detail/";
 }

@@ -150,4 +150,9 @@ var en = <String, String>{
       "Are you sure you want to delete your account?This action is permanent and cannot be undone.",
   TranslationKeys.sureLogOut:
       "Are you sure you want to log out? You’ll need to sign in again to access your account.",
+
+  TranslationKeys.name: "Name",
+  TranslationKeys.contactNumber: "Contact Number",
+  TranslationKeys.email: "Email",
+  TranslationKeys.address: "Address",
 };

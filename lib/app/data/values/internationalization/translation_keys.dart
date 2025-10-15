@@ -140,4 +140,8 @@ class TranslationKeys {
   static const String locationDenied = 'locationDenied';
   static const String deleteAccountSubTitle = 'deleteAccountSubTitle';
   static const String sureLogOut = 'sureLogOut';
+  static const String name = 'name';
+  static const String contactNumber = 'contactNumber';
+  static const String email = 'email';
+  static const String address = 'address';
 }

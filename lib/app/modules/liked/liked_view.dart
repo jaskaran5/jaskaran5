@@ -25,8 +25,6 @@ class LikedView extends StatelessWidget {
         ),
         body: GetBuilder<FavoriteController>(
           init: FavoriteController(),
-          initState: (state) {},
-
           builder: (controller) {
             return Container(
               decoration: BoxDecoration(
@@ -36,75 +34,85 @@ class LikedView extends StatelessWidget {
                   topLeft: Radius.circular(Dimens.thirtyTwo),
                 ),
               ),
-              child: Padding(
-                padding: Dimens.edgeInsets20,
-                child: Obx(() {
-                  final list = controller.favoriteList;
-                  final hasMore = controller.favoriteHsMoreData.value;
-                  final showMoreLoader = controller.isFromPagination.value;
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  await controller.getFavProperties(isRefresh: true);
+                },
+                child: Padding(
+                  padding: Dimens.edgeInsets20,
+                  child: Obx(() {
+                    final list = controller.favoriteList;
+                    final hasMore = controller.favoriteHsMoreData.value;
+                    final showMoreLoader = controller.isFromPagination.value;
 
-                  if (controller.favoriteList.isEmpty && !hasMore) {
-                    /// Show empty state widget when list is empty
-                    return Center(
-                      child: Text(
-                        'No data found',
-                        style: TextStyle(
-                          fontSize: Dimens.sixteen,
-                          color: AppColors.colorA4A4A4,
+                    if (controller.favoriteList.isEmpty && !hasMore) {
+                      /// Show empty state widget when list is empty
+                      return Center(
+                        child: Text(
+                          'No data found',
+                          style: TextStyle(
+                            fontSize: Dimens.sixteen,
+                            color: AppColors.colorA4A4A4,
+                          ),
                         ),
+                      );
+                    }
+                    return ListView.builder(
+                      padding: Dimens.edgeInsets0.copyWith(
+                        top: Dimens.twentyFour,
+                        bottom: Dimens.fifty,
                       ),
-                    );
-                  }
-                  return ListView.builder(
-                    padding: Dimens.edgeInsets0.copyWith(
-                      top: Dimens.twentyFour,
-                      bottom: Dimens.fifty,
-                    ),
-                    itemCount: list.length + (hasMore ? 1 : 0),
-                    physics: AlwaysScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      if (index < list.length) {
-                        final favorite = list[index];
-                        return Padding(
-                          padding: Dimens.edgeInsets0.copyWith(
-                            bottom: Dimens.eighteen,
-                          ),
-                          child: InkWell(
-                            onTap: () {
-                              Get.toNamed(
-                                Routes.propertyDetailView,
-                                arguments: favorite.id,
-                              );
-                            },
-                            child: CustomPropertyTile(
-                              imageUrl: favorite.images?.isNotEmpty == true
-                                  ? "${ApiEndPoints.propertyImageBaseUrl}${favorite.images?.first}"
-                                  : '',
-                              title: favorite.title ?? '',
-                              subTitle: favorite.location ?? '',
-                              price: favorite.price ?? '',
-                              isLiked: favorite.isLiked == 1,
-                              onTapLike: () {
-                                controller.likeDislikePost(property: favorite);
-                              },
+                      itemCount: list.length + (hasMore ? 1 : 0),
+                      physics: AlwaysScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        if (index < list.length) {
+                          final favorite = list[index];
+                          return Padding(
+                            padding: Dimens.edgeInsets0.copyWith(
+                              bottom: Dimens.eighteen,
                             ),
-                          ),
-                        );
-                      } else {
-                        /// Pagination loader item
-                        return showMoreLoader &&
-                                controller.favoriteList.isNotEmpty
-                            ? const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 16),
-                                child: Center(
-                                  child: CircularProgressIndicator(),
-                                ),
-                              )
-                            : Dimens.box0;
-                      }
-                    },
-                  );
-                }),
+                            child: InkWell(
+                              onTap: () {
+                                Get.toNamed(
+                                  Routes.propertyDetailView,
+                                  arguments: {
+                                    'id':favorite.propertyID,
+                                    'isFromFavorite':true,
+                                  },
+                                );
+                              },
+                              child: CustomPropertyTile(
+                                imageUrl: favorite.images?.isNotEmpty == true
+                                    ? "${ApiEndPoints.propertyImageBaseUrl}${favorite.images?.first}"
+                                    : '',
+                                title: favorite.title ?? '',
+                                subTitle: favorite.location ?? '',
+                                price: favorite.price ?? '',
+                                isLiked: true,
+                                onTapLike: () {
+                                  controller.likeDislikePost(
+                                    property: favorite,
+                                  );
+                                },
+                              ),
+                            ),
+                          );
+                        } else {
+                          /// Pagination loader item
+                          return showMoreLoader &&
+                                  controller.favoriteList.isNotEmpty
+                              ? const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                )
+                              : Dimens.box0;
+                        }
+                      },
+                    );
+                  }),
+                ),
               ),
             );
           },

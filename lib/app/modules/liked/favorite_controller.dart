@@ -79,9 +79,9 @@ class FavoriteController extends GetxController {
   Future<void> likeDislikePost({required PropertyModel property}) async {
     try {
       final body = {
-        "propertyID": property.id,
+        "propertyID": property.propertyID,
         "type": property.isLiked,
-        "id": property.listingID,
+        "listingID": property.propertyListingID,
       };
       apiHelper
           .postApi(ApiEndPoints.likeUnlikeProperty, body)
@@ -89,7 +89,7 @@ class FavoriteController extends GetxController {
             (response) {
               if (response.success == true) {
                 favoriteList.removeWhere(
-                  (element) => element.id == property.id,
+                  (element) => element.propertyID == property.propertyID,
                 );
               }
             },

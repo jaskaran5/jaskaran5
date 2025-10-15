@@ -155,5 +155,10 @@ var de = <String, String>{
   TranslationKeys.deleteAccountSubTitle:
       "Sind Sie sicher, dass Sie Ihr Konto löschen möchten?Diese Aktion ist dauerhaft und kann nicht rückgängig gemacht werden.",
   TranslationKeys.sureLogOut:
-  "Möchten Sie sich wirklich abmelden? Sie müssen sich erneut anmelden, um auf Ihr Konto zuzugreifen.",
+      "Möchten Sie sich wirklich abmelden? Sie müssen sich erneut anmelden, um auf Ihr Konto zuzugreifen.",
+
+  TranslationKeys.name: "Name",
+  TranslationKeys.contactNumber: "Kontaktnummer",
+  TranslationKeys.email: "E-Mail",
+  TranslationKeys.address: "Adresse",
 };

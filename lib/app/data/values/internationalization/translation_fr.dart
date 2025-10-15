@@ -153,5 +153,10 @@ var fr = <String, String>{
   TranslationKeys.deleteAccountSubTitle:
       "Êtes-vous sûr de vouloir supprimer votre compte?Cette action est permanente et ne peut pas être annulée.",
   TranslationKeys.sureLogOut:
-  "Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez vous reconnecter pour accéder à votre compte.",
+      "Êtes-vous sûr de vouloir vous déconnecter ? Vous devrez vous reconnecter pour accéder à votre compte.",
+
+  TranslationKeys.name: "Nom",
+  TranslationKeys.contactNumber: "Numéro de contact",
+  TranslationKeys.email: "E-mail",
+  TranslationKeys.address: "Adresse",
 };
