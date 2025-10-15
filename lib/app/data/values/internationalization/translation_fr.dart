@@ -159,4 +159,5 @@ var fr = <String, String>{
   TranslationKeys.contactNumber: "Numéro de contact",
   TranslationKeys.email: "E-mail",
   TranslationKeys.address: "Adresse",
+  TranslationKeys.pleaseEnterFullNumber: 'Veuillez saisir un numéro valide',
 };

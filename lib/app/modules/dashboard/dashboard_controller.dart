@@ -166,9 +166,9 @@ class DashBoardController extends GetxController {
     bool isLoading = false,
   }) async {
     if (isRefresh) {
+      propertyList.clear();
       pageNo = 0;
       propertyHaveMoreData.value = true;
-      propertyList.clear();
     }
 
     isFromPagination.value = isLoading;
@@ -179,7 +179,7 @@ class DashBoardController extends GetxController {
       await apiHelper
           .postApi(ApiEndPoints.getProperties, body)
           .apiResponse(
-            showLoading: false,
+            showLoading: !isLoading,
             (response) {
               if (response.success == true && response.data != null) {
                 List<PropertyModel> fetchedProperties =

@@ -38,6 +38,7 @@ class CreateProfileController extends GetxController {
     final isValid = Validator.instance.profileValidator(
       firstName: firstName.text.trim(),
       lastName: lastName.text.trim(),
+      phone: mobileNumber.text.trim(),
       location: selectedLocation.value?.fullAddress ?? '',
     );
 

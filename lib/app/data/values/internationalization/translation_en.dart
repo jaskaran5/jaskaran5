@@ -127,6 +127,7 @@ var en = <String, String>{
   TranslationKeys.pleaseEnterFirstName: 'Please enter first name',
   TranslationKeys.pleaseEnterLastName: 'Please enter last name',
   TranslationKeys.pleaseEnterLocation: 'Please enter location',
+  TranslationKeys.pleaseEnterFullNumber: 'Please enter valid number',
   TranslationKeys.chooseImageSource: 'Choose Image Source',
   TranslationKeys.camera: 'Camera',
   TranslationKeys.gallery: 'Gallery',

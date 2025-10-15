@@ -77,9 +77,7 @@ class PropertyDetailView extends StatelessWidget {
                                         spacing: Dimens.eight,
                                         children: [
                                           InkWell(
-                                            onTap: () {
-
-                                            },
+                                            onTap: () {},
                                             child: SvgPicture.asset(
                                               Assets.postShare,
                                               height: Dimens.fortyOne,
@@ -149,17 +147,29 @@ class PropertyDetailView extends StatelessWidget {
                                       height: 1.1,
                                       fontSize: Dimens.twentyTwo,
                                       textAlign: TextAlign.start,
-
                                     ),
                                   ),
-                                  AppText(
-                                    text:
-                                        controller.propertyDetailData?.price ??
-                                        '',
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: Dimens.eighteen,
-                                    color: AppColors.colorD6FF41,
-                                    maxLines: 1,
+                                  Container(
+                                    padding: Dimens.edgeInsets6,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.colorD6FF41.withValues(
+                                        alpha: .28,
+                                      ),
+                                      borderRadius: BorderRadius.circular(
+                                        Dimens.six,
+                                      ),
+                                    ),
+                                    child: AppText(
+                                      text:
+                                          controller
+                                              .propertyDetailData
+                                              ?.price ??
+                                          '',
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: Dimens.eighteen,
+                                      color: AppColors.colorD6FF41,
+                                      maxLines: 1,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -312,8 +322,9 @@ class PropertyDetailView extends StatelessWidget {
                                                 '',
                                           ),
                                           sellerDetailTile(
-                                            title:
-                                                TranslationKeys.contactNumber.tr,
+                                            title: TranslationKeys
+                                                .contactNumber
+                                                .tr,
                                             subTitle:
                                                 controller
                                                     .propertyDetailData
@@ -416,7 +427,7 @@ class PropertyDetailView extends StatelessWidget {
           maxLines: 1,
         ),
         SizedBox(
-          width: Get.width*.37,
+          width: Get.width * .37,
           child: AppText(
             text: subTitle,
             fontWeight: FontWeight.w600,

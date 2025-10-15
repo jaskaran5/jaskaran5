@@ -161,4 +161,5 @@ var de = <String, String>{
   TranslationKeys.contactNumber: "Kontaktnummer",
   TranslationKeys.email: "E-Mail",
   TranslationKeys.address: "Adresse",
+  TranslationKeys.pleaseEnterFullNumber: 'Bitte geben Sie eine gültige Nummer ein',
 };

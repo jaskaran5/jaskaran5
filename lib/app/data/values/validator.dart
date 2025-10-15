@@ -169,6 +169,7 @@ class Validator {
     required String firstName,
     required String lastName,
     required String location,
+    required String phone,
   }) {
     if (firstName.isEmpty) {
       error = TranslationKeys.pleaseEnterFirstName.tr;
@@ -178,6 +179,9 @@ class Validator {
       return false;
     } else if (location.isEmpty) {
       error = TranslationKeys.pleaseEnterLocation.tr;
+      return false;
+    } else if (phone.isNotEmpty && phone.length < 9) {
+      error = TranslationKeys.pleaseEnterFullNumber.tr;
       return false;
     } else {
       return true;

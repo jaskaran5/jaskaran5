@@ -207,6 +207,7 @@ class MyProfileView extends GetView<DashBoardController> {
   }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Dimens.twelve,
       children: [
         SvgPicture.asset(

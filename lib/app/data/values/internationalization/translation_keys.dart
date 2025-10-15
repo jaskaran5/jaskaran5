@@ -121,6 +121,7 @@ class TranslationKeys {
   static const String pleaseEnterFirstName = 'pleaseEnterFirstName';
   static const String pleaseEnterLastName = 'pleaseEnterLastName';
   static const String pleaseEnterLocation = 'pleaseEnterLocation';
+  static const String pleaseEnterFullNumber = 'pleaseEnterFullNumber';
   static const String chooseImageSource = 'chooseImageSource';
   static const String camera = 'camera';
   static const String gallery = 'gallery';
